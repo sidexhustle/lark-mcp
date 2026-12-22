@@ -71,7 +71,7 @@ describe("lark_im_search_messages and chats", () => {
   });
 
   it("uses chat search endpoint and propagates LarkError", async () => {
-    const lark = new FakeLark().on("POST", "/open-apis/im/v2/chats/search", () => {
+    const lark = new FakeLark().on("GET", "/open-apis/im/v1/chats/search", () => {
       throw larkError(99991672, "permission denied");
     });
     const tool = imTools.find((t) => t.name === "lark_im_list_chats")!;

@@ -167,7 +167,7 @@ export const imTools: ToolDefinition[] = [
         start_time: { description: "Optional inclusive start time as ISO 8601 or unix seconds/milliseconds.", oneOf: [{ type: "string" }, { type: "integer" }, { type: "number" }] },
         end_time: { description: "Optional inclusive end time as ISO 8601 or unix seconds/milliseconds.", oneOf: [{ type: "string" }, { type: "integer" }, { type: "number" }] },
         order: { type: "string", enum: ["desc", "asc"], default: "desc", description: "Message order (default desc)." },
-        limit: { type: "integer", minimum: 1, maximum: 100, default: 30, description: "Page size (default 30, hard max 100)." },
+        limit: { type: "integer", minimum: 1, maximum: 50, default: 30, description: "Page size (default 30, hard max 50)." },
         page_token: { type: "string", description: "Optional pagination cursor." },
       },
       additionalProperties: false,
@@ -197,7 +197,7 @@ export const imTools: ToolDefinition[] = [
         if (!chatId) throw new ToolInputError("P2P chat not found for this user");
       }
       const { start, end } = getTimeRange(args);
-      const limit = clampInt(args.limit, 1, 100, 30);
+      const limit = clampInt(args.limit, 1, 50, 30);
       const order = args.order ?? "desc";
       if (order !== "asc" && order !== "desc") throw new ToolInputError("order must be asc or desc");
       const query: any = {
@@ -235,7 +235,7 @@ export const imTools: ToolDefinition[] = [
         sender: { type: "string", description: "Optional sender open_id/user_id/union_id." },
         start_time: { description: "Optional start as ISO 8601 or unix.", oneOf: [{ type: "string" }, { type: "integer" }, { type: "number" }] },
         end_time: { description: "Optional end as ISO 8601 or unix.", oneOf: [{ type: "string" }, { type: "integer" }, { type: "number" }] },
-        limit: { type: "integer", minimum: 1, maximum: 100, default: 30, description: "Page size (default 30, hard max 100)." },
+        limit: { type: "integer", minimum: 1, maximum: 50, default: 30, description: "Page size (default 30, hard max 50)." },
         page_token: { type: "string", description: "Optional pagination cursor." },
       },
       required: ["query"],
@@ -259,7 +259,7 @@ export const imTools: ToolDefinition[] = [
           ...(end !== undefined ? { end_time: String(end) } : {}),
         };
       }
-      const limit = clampInt(args.limit, 1, 100, 30);
+      const limit = clampInt(args.limit, 1, 50, 30);
       const searchResponse = await ctx.lark.request<any>({
         method: "POST",
         path: "/open-apis/im/v1/messages/search",
@@ -309,10 +309,9 @@ export const imTools: ToolDefinition[] = [
       let data: any;
       if (typeof args.query === "string" && args.query.trim()) {
         const response = await ctx.lark.request<any>({
-          method: "POST",
-          path: "/open-apis/im/v2/chats/search",
-          query: { page_size: limit, ...(pageToken ? { page_token: pageToken } : {}) },
-          body: { query: args.query.trim() },
+          method: "GET",
+          path: "/open-apis/im/v1/chats/search",
+          query: { query: args.query.trim(), page_size: limit, user_id_type: "open_id", ...(pageToken ? { page_token: pageToken } : {}) },
           identity: "user",
         });
         data = (response as any).data ?? response;

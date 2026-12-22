@@ -39,11 +39,13 @@ describe("lark_task_create", () => {
       assignee_open_ids: ["ou_1"],
       tasklist_guid: "tl_1",
       section_guid: "sec_1",
+      client_token: "create-ship",
     }, lark.ctx());
     expect(lark.calls[0]!.body).toMatchObject({
       summary: "Ship",
       members: [{ id: "ou_1", role: "assignee", type: "user" }],
       tasklists: [{ tasklist_guid: "tl_1", section_guid: "sec_1" }],
+      client_token: "create-ship",
     });
     expect((lark.calls[0]!.body as any).due.is_all_day).toBe(true);
     expect(res.structuredContent).toEqual({ guid: "task_1", url: "https://example/task_1" });
