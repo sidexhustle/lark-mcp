@@ -86,9 +86,12 @@ const results = [];
 for (const version of versions) {
   console.log(`Running conformance ${version}`);
   const suite = args.suite ? ["--suite", args.suite] : ["--suite", "all"];
+  const versionOutput = join(process.cwd(), "results", version);
+  await mkdir(versionOutput, { recursive: true });
+  const scenario = args.scenario ? ["--scenario", args.scenario] : [];
   const result = spawnSync(
     "npx",
-    ["-y", "@modelcontextprotocol/conformance@0.2.0", "server", "--url", localUrl, "--spec-version", version, "--expected-failures", join(process.cwd(), "scripts/conformance-expected.yaml"), ...suite],
+    ["-y", "@modelcontextprotocol/conformance@0.2.0", "server", "--url", localUrl, "--spec-version", version, "--expected-failures", join(process.cwd(), "scripts/conformance-expected.yaml"), "--output-dir", versionOutput, ...scenario, ...suite],
     { encoding: "utf8", timeout: 600_000, env: process.env },
   );
   if (result.stdout) process.stdout.write(result.stdout.slice(-8000));
@@ -118,17 +121,18 @@ const rows = [];
 for (const file of await walk(join(process.cwd(), "results"))) {
   const checks = JSON.parse(await readFile(file, "utf8"));
   const items = Array.isArray(checks) ? checks : checks.checks || checks.scenarios || [];
-  for (const item of items) {
-    const name = item.name || item.scenario || item.id || file;
-    const ok = item.passed === true || item.status === "passed" || item.success === true;
-    if (ok) passed++;
-    else {
-      failed++;
-      const match = expectedNames.has(name) || expectedFeatures.test(`${name} ${item.message || item.error || ""}`);
-      if (match) continue;
-      unexpected++;
-      rows.push(`| ${name} | unexpected | ${String(item.message || item.error || "failed").replace(/\|/g, "\\|")} |`);
-    }
+  const scenario = file.split(/[/\\]/).at(-2)?.replace(/^server-/, "").replace(/-\d{4}-\d{2}-\d{2}T.*$/, "") || file;
+  const failures = items.filter((item) =>
+    item.passed === false || item.status === "FAILURE" || item.status === "failed" || item.success === false
+  );
+  if (failures.length === 0) passed++;
+  else {
+    failed++;
+    const evidence = failures.map((item) => item.errorMessage || item.message || item.error || item.id || "failed").join("; ");
+    const match = expectedNames.has(scenario) || expectedFeatures.test(`${scenario} ${evidence}`);
+    if (match) continue;
+    unexpected++;
+    rows.push(`| ${scenario} | unexpected | ${evidence.replace(/\|/g, "\\|")} |`);
   }
 }
 
