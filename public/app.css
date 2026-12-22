@@ -42,7 +42,7 @@ button.secondary, .button.secondary { background: transparent; }
 .action-group { display: grid; gap: 8px; margin-top: 12px; }
 .actions { display: flex; gap: 8px; }
 .flow { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
-.flow[hidden] { display: none; }
+[hidden] { display: none !important; }
 .user-code { margin: 10px 0; } .user-code strong { display: block; font-size: 1.35rem; letter-spacing: .12em; }
 .copy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 details { margin-top: 12px; } summary { cursor: pointer; min-height: 40px; font-weight: 700; }

@@ -19,15 +19,20 @@
   }
   var pollTimer = null;
   var pollStarted = 0;
+  var pollErrors = 0;
+  var polling = false;
+  var currentKind = "";
   function stopPolling() {
     if (pollTimer) clearTimeout(pollTimer);
     pollTimer = null;
+    polling = false;
   }
   function showFlow(flow) {
     var panel = document.getElementById("flow");
     if (!panel || !flow) return;
     panel.hidden = false;
     panel.dataset.flow = JSON.stringify(flow);
+    currentKind = flow.kind;
     var step = document.getElementById("flow-step");
     if (step) step.textContent = flow.kind === "register" ? "Step 1 of 2: create the Lark app" : "Step 2 of 2: authorize access";
     var link = document.getElementById("flow-link");
@@ -53,17 +58,27 @@
     if (code) code.textContent = flow.userCode || "";
     if (wrap) wrap.hidden = !flow.userCode;
   }
+  function schedule(delay) {
+    if (!polling) return;
+    if (pollTimer) clearTimeout(pollTimer);
+    pollTimer = setTimeout(poll, delay);
+  }
+  // Keeps polling while the tab is in the background (the owner is approving in the Lark tab);
+  // the server rate-limits upstream polls, so this is cheap.
   async function poll() {
-    if (document.hidden || pollTimer === null) return;
+    pollTimer = null;
+    if (!polling) return;
     if (Date.now() - pollStarted >= 30 * 60 * 1000) {
       stopPolling();
-      setMessage("Authorization timed out");
+      setMessage("This connection attempt timed out. Start again.");
       return;
     }
     try {
       var data = await readResponse(await post("/api/lark/poll", {}));
+      pollErrors = 0;
       if (data.state === "connected" || data.state === "idle") {
         stopPolling();
+        setMessage("Connected. Reloading…");
         location.reload();
         return;
       }
@@ -73,20 +88,35 @@
         return;
       }
       if (data.state === "pending") {
+        var previous = currentKind;
         showFlow(data.flow);
-        if (data.note) setMessage(data.note);
+        if (previous === "register" && data.flow.kind === "authorize") {
+          setMessage("Lark app created. Click “Open Lark” again and approve access (step 2 of 2).");
+        } else if (data.note) {
+          setMessage("Waiting for approval in Lark… (" + data.note + ")");
+        }
       }
-      pollTimer = setTimeout(poll, 3000);
     } catch (error) {
-      stopPolling();
-      setMessage(error.message || "Network error");
+      pollErrors++;
+      if (pollErrors > 10) {
+        stopPolling();
+        setMessage("Lost contact with the server. Reload the page to continue.");
+        return;
+      }
+      setMessage((error.message || "Network error") + " — retrying…");
     }
+    schedule(3000);
   }
   function startPolling(flow) {
     stopPolling();
+    polling = true;
     pollStarted = Date.now();
+    pollErrors = 0;
     showFlow(flow);
-    if (!document.hidden) pollTimer = setTimeout(poll, 3000);
+    setMessage(flow.kind === "register"
+      ? "Click “Open Lark”, sign in if asked and approve creating the app. This page updates by itself."
+      : "Click “Open Lark” and approve access. This page updates by itself.");
+    schedule(3000);
   }
   async function beginConnect(button) {
     button.disabled = true;
@@ -187,9 +217,9 @@
     setupToken.value = decodeURIComponent(location.hash.slice(7));
     history.replaceState(null, "", location.pathname + location.search);
   }
+  // When the owner comes back from the Lark tab, check immediately.
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopPolling();
-    else if (pollStarted && pollTimer === null) pollTimer = setTimeout(poll, 3000);
+    if (!document.hidden && polling) schedule(0);
   });
   var initial = document.getElementById("flow");
   if (initial && initial.dataset.flow) {

@@ -68,20 +68,17 @@ function statusPill(connection: ConnectionView): string {
 }
 
 function flowMarkup(flow: FlowView | null): string {
-  if (!flow) return `<section id="flow" class="flow" hidden></section>`;
-  const step = flow.kind === "register"
-    ? "Step 1 of 2: create the Lark app"
-    : "Step 2 of 2: authorize access";
-  const link = flow.verificationUrl.startsWith("https://")
-    ? `<a class="button primary" id="flow-link" href="${esc(flow.verificationUrl)}" target="_blank" rel="noopener noreferrer">Open Lark</a>`
-    : "";
-  const code = flow.userCode ? `<div class="user-code"><span>User code</span><strong id="flow-code">${esc(flow.userCode)}</strong></div>` : `<div class="user-code" id="flow-code-wrap" hidden><strong id="flow-code"></strong></div>`;
-  const json = esc(JSON.stringify(flow));
-  return `<section id="flow" class="flow" data-flow="${json}">
+  // The panel is always rendered so the script can fill it in when a flow starts.
+  const step = !flow ? "" : flow.kind === "register" ? "Step 1 of 2: create the Lark app" : "Step 2 of 2: authorize access";
+  const url = flow && flow.verificationUrl.startsWith("https://") ? flow.verificationUrl : "";
+  const link = `<a class="button primary" id="flow-link" href="${esc(url || "#")}" target="_blank" rel="noopener noreferrer"${url ? "" : " hidden"}>Open Lark</a>`;
+  const code = `<div class="user-code" id="flow-code-wrap"${flow?.userCode ? "" : " hidden"}><span>User code</span><strong id="flow-code">${esc(flow?.userCode ?? "")}</strong></div>`;
+  const data = flow ? ` data-flow="${esc(JSON.stringify(flow))}"` : " hidden";
+  return `<section id="flow" class="flow"${data}>
   <h3 id="flow-step">${esc(step)}</h3>
   ${link}
   ${code}
-  <p id="flow-status" class="muted" aria-live="polite">Waiting for authorization</p>
+  <p id="flow-status" class="muted" aria-live="polite">Waiting for approval in Lark…</p>
   <button type="button" id="cancel" class="secondary">Cancel</button>
 </section>`;
 }
