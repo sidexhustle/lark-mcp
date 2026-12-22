@@ -90,7 +90,7 @@ export const driveTools: ToolDefinition[] = [
         parent_node_token: { type: "string", description: "Optional parent Wiki node token. Omit to list first-level nodes." },
         wiki_url: { type: "string", description: "Optional Lark Wiki URL to resolve into a space and parent node." },
         url: { type: "string", description: "Alias for wiki_url." },
-        limit: { type: "integer", description: "Maximum items to return. Default 100, maximum 200.", minimum: 1, maximum: 200, default: 100 },
+        limit: { type: "integer", description: "Maximum items to return (Lark allows at most 50 per page). Default 50.", minimum: 1, maximum: 50, default: 50 },
         page_token: { type: "string", description: "Page token returned by a previous call." },
       },
       additionalProperties: false,
@@ -98,7 +98,7 @@ export const driveTools: ToolDefinition[] = [
     annotations: { title: "List Lark Wiki spaces or nodes", readOnlyHint: true, openWorldHint: false },
     write: false,
     async handler(args, ctx) {
-      const limit = clampInt(args.limit, 1, 200, 100);
+      const limit = clampInt(args.limit, 1, 50, 50);
       let spaceId = String(args.space_id ?? "").trim();
       let parentToken = String(args.parent_node_token ?? "").trim();
       const wikiUrl = String(args.wiki_url ?? args.url ?? "").trim();

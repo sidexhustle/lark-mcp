@@ -129,7 +129,9 @@ export const docTools: ToolDefinition[] = [
       }
       const body: Record<string, unknown> = { format: "markdown" };
       if (mode === "append") {
-        body.command = "append";
+        // "append" is not available on every deployment; insert after the document end (-1) like lark-cli.
+        body.command = "block_insert_after";
+        body.block_id = "-1";
         body.content = markdown;
       } else if (mode === "overwrite") {
         body.command = "overwrite";
