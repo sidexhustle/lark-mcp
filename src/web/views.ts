@@ -194,12 +194,13 @@ export function dashboardPage(m: {
     <details>
       <summary>Client setup</summary>
       <h3>ChatGPT</h3>
-      <p>Settings → Apps &amp; Connectors → Advanced → enable Developer mode → Create. Paste the URL above. Authentication: OAuth 2.1.</p>
+      <p>On chatgpt.com open <strong>Plugins → + → Add custom MCP server</strong> (older accounts: Settings → Apps → Create with Developer mode). Paste the URL above, choose OAuth, then approve on this server's consent page.</p>
       <h3>GitHub Copilot CLI</h3>
       <div class="snippet"><pre><code>copilot mcp add --transport http lark ${esc(m.mcpUrl)}</code></pre><button type="button" data-copy="next" class="secondary">Copy</button></div>
       <p>Sign in when prompted.</p>
       <h3>OpenCode</h3>
-      <div class="snippet"><pre><code>opencode.json: {&quot;mcp&quot;:{&quot;lark&quot;:{&quot;type&quot;:&quot;remote&quot;,&quot;url&quot;:&quot;${esc(m.mcpUrl)}&quot;}}}</code></pre><button type="button" data-copy="next" class="secondary">Copy</button></div>
+      <p>Add to <code>opencode.json</code>, then sign in:</p>
+      <div class="snippet"><pre><code>{&quot;mcp&quot;:{&quot;lark&quot;:{&quot;type&quot;:&quot;remote&quot;,&quot;url&quot;:&quot;${esc(m.mcpUrl)}&quot;}}}</code></pre><button type="button" data-copy="next" class="secondary">Copy</button></div>
       <div class="snippet"><pre><code>opencode mcp auth lark</code></pre><button type="button" data-copy="next" class="secondary">Copy</button></div>
       <h3>Other clients</h3>
       <p>Use Streamable HTTP + OAuth 2.1, dynamic client registration, or client ID metadata documents.</p>

@@ -6,7 +6,7 @@ import { READ_SCOPE, WRITE_SCOPE } from "../mcp/registry";
 import { checkPassword, createSession, csrfValid, getSession, isPasswordSet } from "../web/auth";
 import { consentPage, errorPage } from "../web/views";
 import { authenticateClient, formActionSource, getClient, OAuthError, type OAuthClient, redirectUriMatches, registerClient } from "./clients";
-import { exchangeCode, issueCode, normalizeResource, parseScopes, refreshGrant, resourceFor, revokeToken, SCOPES } from "./tokens";
+import { exchangeCode, issueCode, normalizeResource, OFFLINE_SCOPE, parseScopes, refreshGrant, resourceFor, revokeToken, SCOPES } from "./tokens";
 
 const NO_STORE = { "Cache-Control": "no-store", Pragma: "no-cache" };
 
@@ -39,7 +39,7 @@ export function authorizationServerMetadata(origin: string): Response {
       code_challenge_methods_supported: ["S256"],
       token_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
       revocation_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
-      scopes_supported: SCOPES,
+      scopes_supported: [...SCOPES, OFFLINE_SCOPE],
       authorization_response_iss_parameter_supported: true,
       client_id_metadata_document_supported: true,
       service_documentation: "https://github.com/sidexhustle/lark-mcp",
@@ -201,7 +201,11 @@ export async function handleAuthorizePost(request: Request, env: Env, origin: st
   }
   const extra = setCookie ? { "Set-Cookie": setCookie } : undefined;
   const requested = req.sc.split(" ");
-  const scopes = [READ_SCOPE, ...(requested.includes(WRITE_SCOPE) && form.get("allow_write") === "1" ? [WRITE_SCOPE] : [])];
+  const scopes = [
+    READ_SCOPE,
+    ...(requested.includes(WRITE_SCOPE) && form.get("allow_write") === "1" ? [WRITE_SCOPE] : []),
+    ...(requested.includes(OFFLINE_SCOPE) ? [OFFLINE_SCOPE] : []),
+  ];
   const code = await issueCode(env, { clientId: client.client_id, redirectUri: req.r, codeChallenge: req.cc, scope: scopes.join(" "), resource: req.rs });
   return redirect(withParams(req.r, { code, state: req.s, iss: origin }), 303, extra);
 }

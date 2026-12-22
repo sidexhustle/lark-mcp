@@ -14,7 +14,7 @@ The server runs on the owner's Cloudflare account using one Worker and D1. It pr
 - Automatic Lark token refresh and reauthorization status
 - Curated chat, contact, document, drive, wiki, calendar, task, Base, and Sheets tools
 - Generic Lark API search, description, read, and write tools
-- Bundled catalog of 1,271 Open APIs and 1,000 documentation pages
+- Bundled catalog of 1,271 Open APIs and 1,316 server-side documentation pages
 - Stateless JSON MCP responses for legacy and modern protocol versions
 
 ## Architecture
@@ -69,7 +69,9 @@ Use the dashboard's MCP endpoint, normally `<https://your-worker.workers.dev/mcp
 
 ### ChatGPT
 
-Open **Settings → Apps & Connectors → Advanced**, enable **Developer mode**, and choose **Create**. Enter the MCP endpoint as the URL and use OAuth 2.1. Approve read-only or read/write access at the consent page.
+On chatgpt.com (web), open **Plugins**, select **+ → Add custom MCP server**, enter a name and the MCP endpoint URL, choose **OAuth**, accept the risk notice, and create it. Older accounts use **Settings → Apps → Create** with Developer mode enabled. ChatGPT then opens this server's consent page: enter your password and approve read-only or read/write access. Custom MCP servers are subject to your ChatGPT plan and workspace policies (see OpenAI's [Connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)).
+
+ChatGPT can register through a client ID metadata document (`https://chatgpt.com/oauth/client.json`) or dynamic client registration; both are supported. The server advertises `offline_access` and always issues rotating refresh tokens, so the connection stays signed in. The `search` and `fetch` tools follow OpenAI's company-knowledge shape.
 
 ### GitHub Copilot CLI
 
@@ -114,6 +116,13 @@ Configure a remote MCP server with:
 - URL: your `/mcp` endpoint
 - Authentication: OAuth or Dynamic Client Registration
 
+## Compatibility and verification
+
+- MCP Streamable HTTP, stateless JSON responses. Modern protocol `2026-07-28` (`server/discover`, per-request `_meta`, header validation) and legacy `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05` (`initialize`) on the same endpoint.
+- OAuth 2.1 authorization server: protected resource metadata (RFC 9728), authorization server metadata (RFC 8414), PKCE S256, RFC 9207 `iss`, client ID metadata documents, dynamic client registration (RFC 7591), token revocation (RFC 7009), audience-bound tokens.
+- Verified against the official MCP conformance suite (`@modelcontextprotocol/conformance`, `scripts/conformance.mjs`): all lifecycle, transport, header-validation, caching, stateless and DNS-rebinding scenarios pass; the remaining scenarios require the reference server's test fixtures (`test_*` tools, sample prompts/resources, sampling, elicitation, logging).
+- `scripts/e2e.mjs` exercises discovery, DCR and CIMD (ChatGPT's real metadata document) authorization, consent, PKCE, token rotation and revocation, read-only grants, and both MCP protocol eras against a deployment.
+
 ## Tools
 
 The server exposes read and write tools across Lark chat, contacts, documents, drive, wiki, calendar, tasks, Base, Sheets, catalog search, and generic Open API calls. See [Tool reference](docs/tools.md).
@@ -125,7 +134,7 @@ Write tools are hidden and rejected for read-only OAuth grants.
 - Cloudflare account: 100,000 Worker requests per day
 - Worker: 10 ms CPU time and 50 subrequests per request
 - D1: 5 million reads and 100,000 writes per day
-- Cloudflare cron: the server uses the account's daily cron trigger
+- Cloudflare cron: the server uses one of the account's five cron triggers (daily)
 - D1 and Worker usage are account-wide, not per database or Worker
 - MCP OAuth access tokens expire after one hour
 - OAuth refresh tokens expire after 90 days and rotate when used
@@ -157,7 +166,7 @@ Wait for the fixed window to reset. The server applies per-IP and global login t
 
 ### `MASTER_KEY` configuration
 
-Never replace or rotate `MASTER_KEY` while Lark credentials exist unless the connection will be reauthorized. The old encrypted credentials become unreadable. Back up the key securely and keep it unchanged.
+Do not replace `MASTER_KEY` once the server is in use: it encrypts the stored Lark credentials and peppers the password hash. If it is ever lost or replaced, run `npm run reset-password` and reconnect Lark from the dashboard; MCP clients must sign in again.
 
 ## FAQ
 

@@ -25,7 +25,7 @@ The server assumes Cloudflare is a trusted hosting provider and a committed D1 d
 - Authorization codes valid for 10 minutes and usable once
 - RFC 9207 issuer parameters on authorization responses
 - Access tokens valid for one hour
-- Refresh tokens valid for 90 days, with rotation
+- Refresh tokens valid for 90 days, with rotation (issued to every grant; `offline_access` is advertised for clients that request it)
 - 30-second refresh reuse grace; later reuse revokes the grant
 - Per-grant read/write scopes
 - Read-only grants hide and reject write tools
@@ -39,9 +39,10 @@ The server assumes Cloudflare is a trusted hosting provider and a committed D1 d
 - HttpOnly, Secure, SameSite=Lax cookie attributes
 - 30-day session lifetime
 - Per-session CSRF token
-- Origin checks on state-changing browser requests
-- Strict CSP and `frame-ancestors 'none'`
-- No referrer policy
+- Origin checks on state-changing browser requests; `Origin: null` (sent by some privacy settings) is accepted only when Fetch Metadata reports `Sec-Fetch-Site: same-origin`
+- Strict CSP (no inline script), `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`
+- `Referrer-Policy: same-origin`: URLs never leak to other sites
+- HSTS, `X-Content-Type-Options: nosniff`, restrictive `Permissions-Policy`
 
 ### Password and abuse limits
 
@@ -55,7 +56,7 @@ One `MASTER_KEY` secret is the root for:
 
 - AES-256-GCM data-encryption keys
 - HMAC password-pepper keys
-- HMAC signed OAuth state keys
+- HMAC key that signs pending authorization requests carried by the consent page
 
 The implementation uses AES-256-GCM with purpose-bound additional authenticated data for Lark app secrets, user and tenant tokens, and device-flow codes. Lark refresh tokens are single-use and serialized across concurrent refresh attempts.
 
@@ -91,7 +92,7 @@ The database schema is defined in [migrations/0001_init.sql](migrations/0001_ini
 - Never place it in source, logs, or deployment variables.
 - Never casually rotate or overwrite it.
 
-Changing or losing `MASTER_KEY` makes existing encrypted Lark app credentials, user/tenant tokens, and device codes unreadable. The server can no longer refresh or call Lark with those records. Reconnect Lark to create new encrypted credentials after changing the key.
+Changing or losing `MASTER_KEY` makes existing encrypted Lark app credentials, user/tenant tokens, and device codes unreadable, and the stored password hash can no longer be verified. Recover with `npm run reset-password` (sets a new setup link), choose a new password, and reconnect Lark from the dashboard.
 
 `SETUP_TOKEN` is a one-time bootstrap secret. It should be random and removed or ignored after the password is set.
 

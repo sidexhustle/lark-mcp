@@ -26,11 +26,16 @@ export function normalizeResource(origin: string, value: string | null): string 
   return v === origin || v === resourceFor(origin) ? resourceFor(origin) : null;
 }
 
-/** Known scopes from a request (unknown ones ignored); defaults to all scopes. */
+/** Standard scope clients use to ask for refresh tokens; refresh tokens are always issued here. */
+export const OFFLINE_SCOPE = "offline_access";
+
+/** Known scopes from a request (unknown ones ignored); defaults to all Lark scopes; keeps offline_access when asked. */
 export function parseScopes(value: string | null): string[] {
   const requested = (value ?? "").split(/\s+/).filter(Boolean);
   const known = SCOPES.filter((s) => requested.includes(s));
-  return known.length ? known : [...SCOPES];
+  const result = known.length ? known : [...SCOPES];
+  if (requested.includes(OFFLINE_SCOPE)) result.push(OFFLINE_SCOPE);
+  return result;
 }
 
 export async function issueCode(

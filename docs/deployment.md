@@ -151,7 +151,7 @@ While signed out, use:
 npm run reset-password
 ```
 
-Follow the script's prompts. The password reset changes only the website password in D1; it does not revoke OAuth grants or disconnect Lark.
+After confirmation, the script clears the password and all website sessions, revokes every MCP client grant (clients must sign in again), stores a new `SETUP_TOKEN`, and prints a new setup link. The Lark connection is kept. Use `--yes` to skip the prompt.
 
 The dashboard also provides a **Change password** form for users who already know the current password.
 

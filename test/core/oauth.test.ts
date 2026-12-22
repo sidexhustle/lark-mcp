@@ -47,6 +47,25 @@ describe("OAuth server security", () => {
     expect(m.issuer).toBe(testOrigin);
     expect(m.code_challenge_methods_supported).toContain("S256");
     expect(m.authorization_response_iss_parameter_supported).toBe(true);
+    expect(m.scopes_supported).toEqual(expect.arrayContaining(["lark.read", "lark.write", "offline_access"]));
+  });
+
+  it("keeps a requested offline_access scope through consent and refresh", async () => {
+    const cookie = await setupPassword();
+    const c = await register("none");
+    const verifier = "o".repeat(64);
+    const redirect = "http://127.0.0.1/callback";
+    const page = await callWorker(`/oauth/authorize?client_id=${c.client_id}&redirect_uri=${encodeURIComponent(redirect)}&response_type=code&code_challenge=${await pkceChallenge(verifier)}&code_challenge_method=S256&scope=lark.read%20offline_access`, {
+      headers: { Cookie: cookie },
+    });
+    const html = await page.text();
+    const approved = await callWorker("/oauth/authorize", form({ request: hidden(html, "request"), csrf: hidden(html, "csrf"), decision: "approve" }, { Cookie: cookie }));
+    const code = new URL(approved.headers.get("Location")!).searchParams.get("code")!;
+    const tokens = await (await callWorker("/oauth/token", form({ grant_type: "authorization_code", client_id: c.client_id, code, redirect_uri: redirect, code_verifier: verifier }))).json() as any;
+    expect(tokens.scope).toBe("lark.read offline_access");
+    expect(tokens.refresh_token).toBeTruthy();
+    const refreshed = await (await callWorker("/oauth/token", form({ grant_type: "refresh_token", client_id: c.client_id, refresh_token: tokens.refresh_token }))).json() as any;
+    expect(refreshed.scope).toBe("lark.read offline_access");
   });
 
   it("rejects unsafe DCR redirects and unknown auth methods", async () => {

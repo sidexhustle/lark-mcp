@@ -64,7 +64,7 @@ Calls any Lark Open API endpoint with POST, PUT, PATCH or DELETE and returns its
 
 **Access:** Write (`lark.write`)
 
-Batch-deletes up to 500 Bitable records by record_id. This action is destructive.
+Batch-deletes up to 500 v3 Base records by record_id. This action is destructive.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ Batch-deletes up to 500 Bitable records by record_id. This action is destructive
 
 **Access:** Read (`lark.read`)
 
-Lists tables and fields for a Base URL, wiki URL or app_token. Lists fields for table_id or for all tables when there are 5 or fewer.
+Lists v3 Base tables and fields. Lists fields for table_id or for all tables when there are 5 or fewer.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Lists tables and fields for a Base URL, wiki URL or app_token. Lists fields for 
 
 **Access:** Read (`lark.read`)
 
-Searches records in a Base table. filter passes the API filter object: conjunction "and"/"or" plus conditions [{field_name,operator,value}]. Example: {conjunction:"and",conditions:[{field_name:"Status",operator:"is",value:["Done"]}]}. Supports pagination.
+Lists or searches v3 Base records and returns readable fields. Filter: {logic:"and",conditions:[["Field","intersects",["Done"]]]}. Sort: [{field:"Field",desc:true}] (max 10). Writes keyword, search_fields, select_fields/field_names, view_id and offset/limit.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
@@ -97,17 +97,19 @@ Searches records in a Base table. filter passes the API filter object: conjuncti
 | `base_url` | No | string | Alias for app_token: Base or wiki URL. |
 | `base` | No | string | Alias for app_token: Base URL, wiki URL, or bare app_token. |
 | `table_id` | No | string | Table ID. May also come from the Base URL's table query parameter. |
-| `filter` | No | object | Pass-through Bitable filter object. conjunction is "and" or "or"; conditions use field_name, operator (is/isNot/contains/doesNotContain/isEmpty/isNotEmpty/isGreater/isGreaterEqual/isLess/isLessEqual/in), and value string array. |
-| `sort` | No | array | Sort clauses: [{field_name:string,desc:boolean}]. |
-| `field_names` | No | array | Field names to return. |
-| `view_id` | No | string | Optional Bitable view ID. |
-| `limit` | No | integer | Maximum records across pages, default 50, max 500. |
-| `page_token` | No | string | Optional continuation token for the next page. |
+| `keyword` | No | string | Optional search keyword. When set, search fields are required and POST search is used. |
+| `search_fields` | No | array | 1-20 field names or IDs to search when keyword is set. |
+| `filter` | No | object | V3 filter object: {logic:"and"\|"or",conditions:[[field,operator,value],...]}. Operators: ==, !=, >, >=, <, <=, intersects, disjoint, empty, non_empty. |
+| `sort` | No | array | Sort clauses in priority order: [{field:string,desc:boolean}], max 10. |
+| `field_names` | No | array | Field names or IDs to return (projection). |
+| `view_id` | No | string | Optional view ID to scope records. |
+| `limit` | No | integer | Records per page, default 50, maximum 200. |
+| `page_token` | No | string | Offset token returned by a previous call. |
 ### `lark_base_upsert_records`
 
 **Access:** Write (`lark.write`)
 
-Upserts up to 500 Base records. Items with record_id are batch-updated; items without record_id are batch-created.
+Upserts up to 500 v3 Base records. Items without record_id are batch-created; items with record_id are batch-updated. Field values accept strings, numbers, booleans, option-name arrays, user objects, ISO dates, links or arrays.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
@@ -322,28 +324,28 @@ _No parameters._
 
 **Access:** Read (`lark.read`)
 
-Reads a spreadsheet range or lists sheets and reads the first sheet's used range. Supports <sheetId>!A1:D50 and plain A1 ranges.
+Reads plain spreadsheet values and TSV. Omit range to list sheets and read the first or selected sheet's bounded used range.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | `spreadsheet` | No | string | Spreadsheet URL, /sheets/<token> or /wiki/<token> URL, or bare spreadsheet token. |
 | `spreadsheet_token` | No | string | Alias for spreadsheet: bare spreadsheet token. |
 | `url` | No | string | Alias for spreadsheet: spreadsheet or wiki URL. |
-| `sheet_id` | No | string | Sheet ID. May come from the spreadsheet URL or use workbook structure to obtain it. |
-| `range` | No | string | Optional A1 range, or <sheetId>!A1:D50. Omit to list sheets and read the first sheet's bounded used range. |
+| `sheet_id` | No | string | Sheet ID. May come from the spreadsheet URL or workbook sheet query. |
+| `range` | No | string | Optional A1 range, or <sheetId>!A1:D50. Omit to list sheets and read the used range. |
 ### `lark_sheet_write`
 
 **Access:** Write (`lark.write`)
 
-Overwrites a range with a 2D values array, or appends rows after the last row using mode append.
+Overwrites a range or appends rows in a spreadsheet. Overwrite defaults to the first sheet at A1 sized to the values.
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | `spreadsheet` | No | string | Spreadsheet URL, /sheets/<token> or /wiki/<token> URL, or bare spreadsheet token. |
 | `spreadsheet_token` | No | string | Alias for spreadsheet: bare spreadsheet token. |
 | `url` | No | string | Alias for spreadsheet: spreadsheet or wiki URL. |
-| `sheet_id` | No | string | Target sheet ID; alternatively include <sheetId>! in range. |
-| `range` | No | string | Target A1 range or <sheetId>!A1:D50. Required for overwrite; optional as append anchor. |
+| `sheet_id` | No | string | Sheet ID. May come from the spreadsheet URL or workbook sheet query. |
+| `range` | No | string | Target A1 range or <sheetId>!A1:D50. Omit overwrite to default to A1 sized to values. |
 | `values` | Yes | array | 2D array of cell values. |
 | `mode` | No | string | overwrite (default) or append. |
 ### `lark_task_create`
@@ -406,7 +408,7 @@ Without arguments, list Wiki spaces accessible to the user and include my_librar
 | `parent_node_token` | No | string | Optional parent Wiki node token. Omit to list first-level nodes. |
 | `wiki_url` | No | string | Optional Lark Wiki URL to resolve into a space and parent node. |
 | `url` | No | string | Alias for wiki_url. |
-| `limit` | No | integer | Maximum items to return. Default 100, maximum 200. |
+| `limit` | No | integer | Maximum items to return (Lark allows at most 50 per page). Default 50. |
 | `page_token` | No | string | Page token returned by a previous call. |
 ### `search`
 
