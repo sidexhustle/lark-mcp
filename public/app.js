@@ -189,17 +189,28 @@
       copyText(target ? (target.value !== undefined ? target.value : target.textContent) : "", button);
     });
   });
+  function relative(diff) {
+    var abs = Math.abs(diff);
+    var units = [[86400000, "day"], [3600000, "hour"], [60000, "minute"]];
+    for (var i = 0; i < units.length; i++) {
+      var amount = Math.round(abs / units[i][0]);
+      if (amount >= 1) return (diff >= 0 ? "in " : "") + amount + " " + units[i][1] + (amount === 1 ? "" : "s") + (diff < 0 ? " ago" : "");
+    }
+    return "just now";
+  }
   document.querySelectorAll("[data-ts]").forEach(function (element) {
     var seconds = Number(element.dataset.ts);
     if (!Number.isFinite(seconds)) return;
     var date = new Date(seconds * 1000);
-    var text = date.toLocaleString();
+    var full = date.toLocaleString();
     var diff = date.getTime() - Date.now();
-    var abs = Math.abs(diff);
-    var unit = abs >= 86400000 ? [86400000, "day"] : [3600000, "hour"];
-    var amount = Math.round(abs / unit[0]);
-    if (amount > 0 && amount < 365) text += " (" + (diff >= 0 ? "in " : "") + amount + " " + unit[1] + (amount === 1 ? "" : "s") + (diff < 0 ? " ago" : "") + ")";
-    element.textContent = text;
+    if (element.dataset.tsStyle === "relative") {
+      element.textContent = relative(diff);
+      element.title = full;
+      return;
+    }
+    var days = Math.abs(diff) / 86400000;
+    element.textContent = days < 365 ? full + " (" + relative(diff) + ")" : full;
   });
   document.querySelectorAll("form").forEach(function (form) {
     form.addEventListener("submit", function (event) {

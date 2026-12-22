@@ -142,17 +142,16 @@ export function dashboardPage(m: {
     : "";
 
   const clients = m.clients.length
-    ? `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Host</th><th>Kind</th><th>Access</th><th>Authorized</th><th>Last used</th><th></th></tr></thead><tbody>${m.clients.map((client) => {
-      const access = client.scopes.includes("lark.write") ? "read & write" : "read-only";
+    ? `<p class="muted">Applications you authorized to use this server. Revoke any you no longer use.</p>
+<div class="table-wrap"><table class="clients"><thead><tr><th>Application</th><th>Access</th><th>Authorized</th><th>Last used</th><th></th></tr></thead><tbody>${m.clients.map((client) => {
+      const access = client.scopes.includes("lark.write") ? "Read & write" : "Read-only";
       const lastUsed = client.lastUsedAt
-        ? `<span data-ts="${String(client.lastUsedAt)}"></span>`
+        ? `<span data-ts="${String(client.lastUsedAt)}" data-ts-style="relative"></span>`
         : "Never";
       return `<tr>
-        <td>${esc(client.name)}</td>
-        <td>${esc(client.host || "—")}</td>
-        <td>${esc(client.kind === "cimd" ? "CIMD" : "DCR")}</td>
+        <td class="client-name">${esc(client.name)}${client.host ? `<span class="label">${esc(client.host)}</span>` : ""}</td>
         <td>${esc(access)}</td>
-        <td><span data-ts="${String(client.createdAt)}"></span></td>
+        <td><span data-ts="${String(client.createdAt)}" data-ts-style="relative"></span></td>
         <td>${lastUsed}</td>
         <td><button type="button" class="secondary" data-revoke="${esc(client.clientId)}">Revoke</button></td>
       </tr>`;
