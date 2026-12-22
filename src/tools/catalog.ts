@@ -40,37 +40,54 @@ async function loadIndex(ctx: ToolContext): Promise<CatalogIndex> {
   return await pending;
 }
 
+const STOP_WORDS = new Set(["a", "an", "the", "to", "of", "for", "in", "on", "by", "and", "or", "with", "api", "lark", "feishu", "open", "apis", "v1", "v2", "v3", "v4", "v5", "v6"]);
+
 function tokens(query: string): string[] {
   const parts: string[] = query.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  const compactName = query.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (compactName && !parts.includes(compactName)) parts.push(compactName);
-  return parts;
+  const words = parts.filter((p) => !STOP_WORDS.has(p));
+  return [...new Set(words.length ? words : parts)];
 }
 
-function scoreApi(row: ApiIndexRow, words: string[]): number {
+/** Word plus its singular form ("messages" → "message"). */
+function forms(word: string): string[] {
+  return word.length > 3 && word.endsWith("s") ? [word, word.slice(0, -1)] : [word];
+}
+
+// Frequently used business domains get a small ranking prior.
+const CORE_PROJECTS = new Set(["im", "contact", "calendar", "docx", "drive", "wiki", "task", "bitable", "sheets", "approval", "search", "vc", "minutes", "attendance", "okr", "board", "authen"]);
+
+function scoreApi(row: ApiIndexRow, words: string[], phrase: string): number {
   const [name, , path, description] = row;
   const hayName = name.toLowerCase();
+  const nameSegments = hayName.split(".");
   const hayPath = path.toLowerCase();
+  const pathSegments = hayPath.split("/");
   const hayDescription = description.toLowerCase();
+  const title = hayDescription.split(" - ")[0] ?? "";
   let score = 0;
-  let nameOrPathMatches = 0;
-  for (const word of words) {
-    if (hayName.includes(word)) {
-      score += 8;
-      nameOrPathMatches++;
+  let matched = 0;
+  for (const raw of words) {
+    let best = 0;
+    for (const word of forms(raw)) {
+      if (nameSegments.includes(word)) best = Math.max(best, 6);
+      else if (hayName.includes(word)) best = Math.max(best, 4);
+      if (pathSegments.includes(word) || pathSegments.includes(`${word}s`)) best = Math.max(best, 5);
+      else if (hayPath.includes(word)) best = Math.max(best, 3);
+      if (title.includes(word)) best = Math.max(best, 4);
+      else if (hayDescription.includes(word)) best = Math.max(best, 2);
     }
-    if (hayPath.includes(word)) {
-      score += 6;
-      nameOrPathMatches++;
-    }
+    if (best > 0) matched++;
+    score += best;
   }
-  if (nameOrPathMatches === 0) {
-    for (const word of words) if (hayDescription.includes(word)) score += 2;
+  if (matched === 0) return 0;
+  score *= 0.5 + matched / words.length;
+  if (phrase.includes(" ")) {
+    if (title === phrase) score += 10;
+    else if (title.includes(phrase) || hayDescription.includes(phrase)) score += 5;
   }
-  if (words.length > 1) {
-    const phrase = words.join(".");
-    if (hayName.includes(phrase)) score += 12;
-  }
+  const dotted = phrase.replace(/\s+/g, ".");
+  if (hayName === dotted || hayName.endsWith(`.${dotted}`) || hayPath.includes(phrase.replace(/\s+/g, "/"))) score += 8;
+  if (CORE_PROJECTS.has(nameSegments[0] ?? "")) score += 2;
   return score;
 }
 
@@ -172,10 +189,11 @@ export const catalogTools: ToolDefinition[] = [
       const index = await loadIndex(ctx);
       const words = tokens(query);
       if (!words.length) throw new ToolInputError("query must contain letters or numbers.");
+      const phrase = words.join(" ");
 
       const apis = words.length
         ? index.apis
-            .map((row) => ({ row, score: scoreApi(row, words) }))
+            .map((row) => ({ row, score: scoreApi(row, words, phrase) }))
             .filter((item) => item.score > 0)
             .sort((a, b) => b.score - a.score || a.row[0].localeCompare(b.row[0]))
             .slice(0, limit)
@@ -184,12 +202,14 @@ export const catalogTools: ToolDefinition[] = [
 
       const docs: Array<{ title: string; url: string }> = [];
       if (includeDocs) {
-        const lowerWords = words.map((word) => word.toLowerCase());
         const matches = index.docs
           .map((row) => {
             const title = row[0].toLowerCase();
-            let score = 0;
-            for (const word of lowerWords) if (title.includes(word)) score += 2;
+            let matched = 0;
+            for (const word of words) if (forms(word).some((f) => title.includes(f))) matched++;
+            let score = matched === 0 ? 0 : matched * (0.5 + matched / words.length);
+            if (score > 0 && title === phrase) score += 3;
+            if (score > 0 && row[1].includes("/server-docs/")) score += 0.5;
             return { title: row[0], url: row[1], score };
           })
           .filter((doc) => doc.score > 0)

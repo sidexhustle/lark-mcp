@@ -110,7 +110,8 @@ async function fetchDocs() {
         for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/open\.larksuite\.com\/[^)]+)\)/g)) {
           const title = match[1].replace(/\s+/g, " ").trim();
           const docUrl = match[2].trim();
-          if (title && docUrl) docs.push({ title, url: docUrl, module: moduleName });
+          // Client-side frameworks (web apps, blocks, add-ons) are irrelevant for Open API calls.
+          if (title && docUrl && !docUrl.includes("/client-docs/") && !CLIENT_MODULES.has(moduleName)) docs.push({ title, url: docUrl, module: moduleName });
         }
       } catch (error) {
         console.warn(`[catalog] docs module ${moduleName} failed: ${error.message}`);
@@ -126,8 +127,10 @@ async function fetchDocs() {
       seen.add(doc.url);
       return true;
     })
-    .slice(0, 1000);
+    .slice(0, 4000);
 }
+
+const CLIENT_MODULES = new Set(["web-app", "blocks", "docs-add-ons", "base-extension"]);
 
 async function main() {
   const tempDir = await mkdtemp(join(tmpdir(), "lark-catalog-"));
