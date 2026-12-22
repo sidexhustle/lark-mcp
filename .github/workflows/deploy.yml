@@ -33,7 +33,7 @@ jobs:
             echo "Cloudflare deployment skipped: CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not configured."
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.credentials.outputs.enabled == 'true'
         with:
           node-version: 22
