@@ -22,7 +22,9 @@
     "catalog": "node scripts/build-catalog.mjs",
     "db:migrate": "wrangler d1 migrations apply lark-mcp --remote",
     "setup": "node scripts/setup.mjs",
-    "reset-password": "node scripts/reset-password.mjs"
+    "reset-password": "node scripts/reset-password.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "conformance": "node scripts/conformance.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",

@@ -1,0 +1,3 @@
+# Local-only Wrangler development secrets. Generate new random values.
+MASTER_KEY=<base64-of-32-random-bytes>
+SETUP_TOKEN=<base64url-of-32-random-bytes>
