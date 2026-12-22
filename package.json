@@ -1,0 +1,37 @@
+{
+  "name": "lark-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal remote MCP server for Lark / Feishu, running on Cloudflare Workers and D1",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sidexhustle/lark-mcp.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "cf-typegen": "wrangler types --include-env=false src/worker-runtime.d.ts",
+    "catalog": "node scripts/build-catalog.mjs",
+    "db:migrate": "wrangler d1 migrations apply lark-mcp --remote",
+    "setup": "node scripts/setup.mjs",
+    "reset-password": "node scripts/reset-password.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}

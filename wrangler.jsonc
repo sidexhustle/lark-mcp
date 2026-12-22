@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lark-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lark-mcp",
+      "database_id": "b11617b0-e56d-49f0-a0b3-5db78563207d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Static files (stylesheet, script, API catalog). The Worker runs first for
+  // every request so security headers and access rules always apply.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Per-location request limits applied before any D1 access.
+  "ratelimits": [
+    { "name": "RL_AUTH", "namespace_id": "7101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_API", "namespace_id": "7102", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Daily keep-alive for the Lark refresh token (~7 day lifetime) and cleanup.
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  }
+}
