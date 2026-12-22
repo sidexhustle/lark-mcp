@@ -2,10 +2,12 @@ import type { JsonSchema, ToolDefinition, ToolContext } from "../mcp/types";
 import { compact, clampInt, ok, ToolInputError, truncate } from "./_shared";
 
 type ApiIndexRow = [string, string, string, string, string[]];
-type DocIndexRow = [string, string, string];
+/** [title, url] in v1 indexes, [title, url suffix relative to `doc_base`] in v2. */
+type DocIndexRow = [string, string, ...string[]];
 interface CatalogIndex {
   v: number;
   source: string;
+  doc_base?: string;
   apis: ApiIndexRow[];
   docs: DocIndexRow[];
 }
@@ -21,17 +23,20 @@ interface ApiDetail {
 
 interface PreparedApi {
   row: ApiIndexRow;
+  /** Lower-cased name wrapped in dots: ".im.v1.message.create." (segment test = includes(".word.")). */
   name: string;
-  nameSegs: Set<string>;
+  /** Lower-cased path with a trailing slash: "/open-apis/im/v1/messages/". */
   path: string;
-  pathSegs: Set<string>;
   title: string;
   desc: string;
+  /** name + path + description, for a cheap candidate pre-filter. */
+  all: string;
   core: boolean;
 }
 interface PreparedDoc {
-  row: DocIndexRow;
   title: string;
+  lower: string;
+  url: string;
   server: boolean;
 }
 interface PreparedIndex {
@@ -46,24 +51,28 @@ const CORE_PROJECTS = new Set(["im", "contact", "calendar", "docx", "drive", "wi
 const indexCache = new WeakMap<object, Promise<PreparedIndex>>();
 
 function prepare(index: CatalogIndex): PreparedIndex {
+  const base = index.doc_base ?? "";
   return {
     apis: index.apis.map((row) => {
-      const name = row[0].toLowerCase();
-      const path = row[2].toLowerCase();
+      const lowerName = row[0].toLowerCase();
       const desc = row[3].toLowerCase();
-      const nameSegs = name.split(".");
+      const cut = desc.indexOf(" - ");
+      const name = `.${lowerName}.`;
+      const path = `${row[2].toLowerCase()}/`;
       return {
         row,
         name,
-        nameSegs: new Set(nameSegs),
         path,
-        pathSegs: new Set(path.split("/")),
-        title: desc.split(" - ")[0] ?? "",
+        title: cut >= 0 ? desc.slice(0, cut) : desc,
         desc,
-        core: CORE_PROJECTS.has(nameSegs[0] ?? ""),
+        all: `${name} ${path} ${desc}`,
+        core: CORE_PROJECTS.has(lowerName.slice(0, lowerName.indexOf("."))),
       };
     }),
-    docs: index.docs.map((row) => ({ row, title: row[0].toLowerCase(), server: row[1].includes("/server-docs/") })),
+    docs: index.docs.map((row) => {
+      const url = base + row[1];
+      return { title: row[0], lower: row[0].toLowerCase(), url, server: url.includes("/server-docs/") };
+    }),
   };
 }
 
@@ -113,15 +122,26 @@ function forms(word: string): string[] {
   return word.length > 3 && word.endsWith("s") ? [word, word.slice(0, -1)] : [word];
 }
 
-function scoreApi(api: PreparedApi, words: string[], phrase: string, dotted: string, slashed: string): number {
+function scoreApi(api: PreparedApi, wordForms: string[][], phrase: string, dotted: string, slashed: string): number {
+  let candidate = false;
+  for (const fs of wordForms) {
+    for (const f of fs) {
+      if (api.all.includes(f)) {
+        candidate = true;
+        break;
+      }
+    }
+    if (candidate) break;
+  }
+  if (!candidate) return 0;
   let score = 0;
   let matched = 0;
-  for (const raw of words) {
+  for (const fs of wordForms) {
     let best = 0;
-    for (const word of forms(raw)) {
-      if (api.nameSegs.has(word)) best = Math.max(best, 6);
+    for (const word of fs) {
+      if (api.name.includes(`.${word}.`)) best = Math.max(best, 6);
       else if (api.name.includes(word)) best = Math.max(best, 4);
-      if (api.pathSegs.has(word) || api.pathSegs.has(`${word}s`)) best = Math.max(best, 5);
+      if (api.path.includes(`/${word}/`) || api.path.includes(`/${word}s/`)) best = Math.max(best, 5);
       else if (api.path.includes(word)) best = Math.max(best, 3);
       if (api.title.includes(word)) best = Math.max(best, 4);
       else if (api.desc.includes(word)) best = Math.max(best, 2);
@@ -130,12 +150,12 @@ function scoreApi(api: PreparedApi, words: string[], phrase: string, dotted: str
     score += best;
   }
   if (matched === 0) return 0;
-  score *= 0.5 + matched / words.length;
-  if (words.length > 1) {
+  score *= 0.5 + matched / wordForms.length;
+  if (wordForms.length > 1) {
     if (api.title === phrase) score += 10;
     else if (api.title.includes(phrase) || api.desc.includes(phrase)) score += 5;
   }
-  if (api.name === dotted || api.name.endsWith(`.${dotted}`) || api.path.includes(slashed)) score += 8;
+  if (api.name.endsWith(`.${dotted}.`) || api.path.includes(slashed)) score += 8;
   if (api.core) score += 2;
   return score;
 }
@@ -241,10 +261,11 @@ export const catalogTools: ToolDefinition[] = [
       const phrase = words.join(" ");
       const dotted = words.join(".");
       const slashed = words.join("/");
+      const wordForms = words.map(forms);
 
       const apis = words.length
         ? index.apis
-            .map((api) => ({ row: api.row, score: scoreApi(api, words, phrase, dotted, slashed) }))
+            .map((api) => ({ row: api.row, score: scoreApi(api, wordForms, phrase, dotted, slashed) }))
             .filter((item) => item.score > 0)
             .sort((a, b) => b.score - a.score || a.row[0].localeCompare(b.row[0]))
             .slice(0, limit)
@@ -256,11 +277,11 @@ export const catalogTools: ToolDefinition[] = [
         const matches = index.docs
           .map((doc) => {
             let matched = 0;
-            for (const word of words) if (forms(word).some((f) => doc.title.includes(f))) matched++;
-            let score = matched === 0 ? 0 : matched * (0.5 + matched / words.length);
-            if (score > 0 && doc.title === phrase) score += 3;
+            for (const fs of wordForms) if (fs.some((f) => doc.lower.includes(f))) matched++;
+            let score = matched === 0 ? 0 : matched * (0.5 + matched / wordForms.length);
+            if (score > 0 && doc.lower === phrase) score += 3;
             if (score > 0 && doc.server) score += 0.5;
-            return { title: doc.row[0], url: doc.row[1], score };
+            return { title: doc.title, url: doc.url, score };
           })
           .filter((doc) => doc.score > 0)
           .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))

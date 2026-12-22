@@ -130,6 +130,7 @@ async function fetchDocs() {
     .slice(0, 4000);
 }
 
+const DOC_BASE = "https://open.larksuite.com/document/";
 const CLIENT_MODULES = new Set(["web-app", "blocks", "docs-add-ons", "base-extension"]);
 
 async function main() {
@@ -182,10 +183,12 @@ async function main() {
     }
 
     const docs = await fetchDocs();
-    const docRows = docs.map((doc) => [doc.title, doc.url, doc.module]);
+    // Doc URLs share a long prefix; store only the suffix to keep the index small and fast to parse.
+    const docRows = docs.filter((doc) => doc.url.startsWith(DOC_BASE)).map((doc) => [doc.title, doc.url.slice(DOC_BASE.length)]);
     const index = {
-      v: 1,
+      v: 2,
       source: `${PACKAGE_NAME}@${VERSION} (MIT); Lark English documentation`,
+      doc_base: DOC_BASE,
       apis: [...searchApis].sort((a, b) => a[0].localeCompare(b[0])),
       docs: docRows,
     };
