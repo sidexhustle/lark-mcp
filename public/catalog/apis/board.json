@@ -1,0 +1,1 @@
+{"board.v1.whiteboardNode.list":{"method":"GET","path":"/open-apis/board/v1/whiteboards/:whiteboard_id/nodes","description":"Obtain all nodes of a board","identities":["bot","user"],"path_params":{"type":"object","properties":{"whiteboard_id":{"type":"string","description":"The unique identification of the board"}},"required":["whiteboard_id"]}}}

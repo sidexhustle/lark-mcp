@@ -1,0 +1,1 @@
+{"event.v1.outboundIp.list":{"method":"GET","path":"/open-apis/event/v1/outbound_ip","description":"Get event's outbound IP - When Feishu Open Platform pushes events to the callback address configured","identities":["bot"],"query":{}}}
