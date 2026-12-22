@@ -98,7 +98,7 @@ describe("MCP endpoint", () => {
     const meta = { io: "modelcontextprotocol/protocolVersion" };
     const discover = await mcp(access, {
       jsonrpc: "2.0", id: 1, method: "server/discover",
-      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } },
+      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } },
     }, {
       "MCP-Protocol-Version": "2026-07-28",
       "Mcp-Method": "server/discover",
@@ -108,21 +108,21 @@ describe("MCP endpoint", () => {
 
     const missing = await mcp(access, {
       jsonrpc: "2.0", id: 2, method: "server/discover",
-      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } },
+      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } },
     }, { "Mcp-Method": "server/discover" });
     expect(missing.status).toBe(400);
     expect(await missing.json()).toMatchObject({ error: { code: -32020 } });
 
     const unknown = await mcp(access, {
       jsonrpc: "2.0", id: 3, method: "unknown",
-      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } },
+      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } },
     }, { "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "unknown" });
     expect(unknown.status).toBe(404);
     expect(await unknown.json()).toMatchObject({ error: { code: -32601 } });
 
     const unsupported = await mcp(access, {
       jsonrpc: "2.0", id: 4, method: "server/discover",
-      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2099-01-01" } },
+      params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2099-01-01", "io.modelcontextprotocol/clientCapabilities": {} } },
     }, { "MCP-Protocol-Version": "2099-01-01", "Mcp-Method": "server/discover" });
     expect(unsupported.status).toBe(400);
     expect(await unsupported.json()).toMatchObject({ error: { code: -32022, data: { supported: expect.any(Array) } } });
@@ -133,7 +133,7 @@ describe("MCP endpoint", () => {
     const call = await mcp(access, {
       jsonrpc: "2.0", id: 5, method: "tools/call",
       params: {
-        _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" },
+        _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} },
         name: "lark_me",
         arguments: { unexpected: true },
       },
@@ -160,5 +160,35 @@ describe("MCP endpoint", () => {
     for (const bad of ["null", "http://evil.example", "file://", "chrome-extension://abc", "not a url"]) {
       expect((await call(bad)).status).toBe(403);
     }
+  });
+
+  it("2026-07-28: missing _meta fields are -32602/400, initialize is a removed method, and empty prompt/resource lists are served", async () => {
+    const access = await grant();
+    const modern = (body: unknown, method: string) =>
+      callWorker("/mcp", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json", "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": method },
+        body: JSON.stringify(body),
+      });
+    const v = "io.modelcontextprotocol/protocolVersion";
+    const caps = "io.modelcontextprotocol/clientCapabilities";
+    for (const params of [{}, { _meta: { [caps]: {} } }, { _meta: { [v]: "2026-07-28" } }]) {
+      const r = await modern({ jsonrpc: "2.0", id: 1, method: "server/discover", params }, "server/discover");
+      expect(r.status).toBe(400);
+      expect(((await r.json()) as any).error.code).toBe(-32602);
+    }
+    const init = await modern({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "2026-07-28", _meta: { [v]: "2026-07-28", [caps]: {} } } }, "initialize");
+    expect(init.status).toBe(404);
+    expect(((await init.json()) as any).error.code).toBe(-32601);
+    const prompts = await modern({ jsonrpc: "2.0", id: 3, method: "prompts/list", params: { _meta: { [v]: "2026-07-28", [caps]: {} } } }, "prompts/list");
+    expect(prompts.status).toBe(200);
+    expect(((await prompts.json()) as any).result).toMatchObject({ resultType: "complete", prompts: [], cacheScope: "private" });
+    // Legacy initialize (no modern metadata) still works.
+    const legacy = await callWorker("/mcp", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 4, method: "initialize", params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "t", version: "1" } } }),
+    });
+    expect(((await legacy.json()) as any).result.protocolVersion).toBe("2025-11-25");
   });
 });

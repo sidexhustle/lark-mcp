@@ -16,6 +16,7 @@ const FIRST_MODERN = "2026-07-28";
 
 const META_VERSION = "io.modelcontextprotocol/protocolVersion";
 const META_SERVER_INFO = "io.modelcontextprotocol/serverInfo";
+const META_CLIENT_CAPS = "io.modelcontextprotocol/clientCapabilities";
 
 export const INSTRUCTIONS = [
   "Tools for the owner's Lark (Feishu) workspace through the Lark Open API, acting as the connected Lark user.",
@@ -109,7 +110,9 @@ export async function handleMcpPost(request: Request, env: Env, ctx: ExecutionCo
 
   const metaVersion = m.params?._meta?.[META_VERSION];
   const headerVersion = request.headers.get("MCP-Protocol-Version");
-  const modern = m.method !== "initialize" && (typeof metaVersion === "string" || (headerVersion !== null && headerVersion >= FIRST_MODERN));
+  // Modern (2026-07-28+) requests carry per-request _meta and/or a modern MCP-Protocol-Version header;
+  // legacy clients open with `initialize` and send neither.
+  const modern = typeof metaVersion === "string" || (headerVersion !== null && headerVersion >= FIRST_MODERN);
 
   if (modern) {
     const out = await handleModern(m, request, env, ctx, auth, origin);
@@ -167,6 +170,10 @@ async function handleLegacy(m: JsonRpcMessage, _req: Request, env: Env, ctx: Exe
       const out = await callTool(m.params, env, ctx, auth, origin);
       return { status: 200, body: "error" in out ? rpcError(m.id, out.error.code, out.error.message) : rpcResult(m.id, out.result) };
     }
+    case "prompts/list":
+    case "resources/list":
+    case "resources/templates/list":
+      return { status: 200, body: rpcResult(m.id, EMPTY_LISTS[m.method]) };
     default:
       return { status: 200, body: rpcError(m.id, -32601, `Method not found: ${m.method}`) };
   }
@@ -177,7 +184,18 @@ async function handleModern(m: JsonRpcMessage, req: Request, env: Env, ctx: Exec
   if (bad) return bad;
   // 2026-07-28 defines no client notifications over HTTP; accept and ignore any.
   if (m.id === undefined) return { status: 202 };
-  const metaVersion = m.params?._meta?.[META_VERSION];
+  const reqMeta = m.params?._meta;
+  if (!reqMeta || typeof reqMeta !== "object" || Array.isArray(reqMeta)) {
+    return { status: 400, body: rpcError(m.id, -32602, "Invalid params: _meta with io.modelcontextprotocol/protocolVersion and clientCapabilities is required") };
+  }
+  const metaVersion = reqMeta[META_VERSION];
+  if (typeof metaVersion !== "string" || !metaVersion) {
+    return { status: 400, body: rpcError(m.id, -32602, `Invalid params: _meta.${META_VERSION} is required`) };
+  }
+  const caps = reqMeta[META_CLIENT_CAPS];
+  if (!caps || typeof caps !== "object" || Array.isArray(caps)) {
+    return { status: 400, body: rpcError(m.id, -32602, `Invalid params: _meta.${META_CLIENT_CAPS} is required`) };
+  }
   const headerVersion = req.headers.get("MCP-Protocol-Version");
   if (!headerVersion) return { status: 400, body: rpcError(m.id, -32020, "Header mismatch: MCP-Protocol-Version header is required") };
   if (headerVersion !== metaVersion) {
@@ -228,6 +246,10 @@ async function handleModern(m: JsonRpcMessage, req: Request, env: Env, ctx: Exec
       if ("error" in out) return { status: 200, body: rpcError(m.id, out.error.code, out.error.message) };
       return { status: 200, body: rpcResult(m.id, { resultType: "complete", ...out.result, _meta: meta }) };
     }
+    case "prompts/list":
+    case "resources/list":
+    case "resources/templates/list":
+      return { status: 200, body: rpcResult(m.id, { resultType: "complete", ...EMPTY_LISTS[m.method], ttlMs: 3_600_000, cacheScope: "private", _meta: meta }) };
     default:
       return { status: 404, body: rpcError(m.id, -32601, `Method not found: ${String(m.method)}`) };
   }
@@ -242,6 +264,13 @@ function assetReader(env: Env): AssetReader {
   }
   return cachedReader.reader;
 }
+
+// This server only offers tools; some clients list prompts/resources regardless of capabilities.
+const EMPTY_LISTS: Record<string, Record<string, unknown[]>> = {
+  "prompts/list": { prompts: [] },
+  "resources/list": { resources: [] },
+  "resources/templates/list": { resourceTemplates: [] },
+};
 
 type CallOutcome = { result: ToolResult } | { error: { code: number; message: string } };
 

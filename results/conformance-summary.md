@@ -1,33 +1,21 @@
 # MCP Conformance Summary
 
-| Protocol | Passed scenarios | Failed scenarios | Unexpected failures |
-|---|---:|---:|---:|
-| 2026-07-28 | 3 | 37 | 8 |
-| 2025-11-25 | 0 | 23 | 8 |
+| Protocol | Suite exit |
+|---|---:|
+| 2026-07-28 | 1 |
+| 2025-11-25 | 1 |
+
+Passed: 15
+Failed: 58
+Unexpected: 6
 
 ## Unexpected failures
 
-| Protocol | Scenario | Evidence |
+| Scenario | Class | Evidence |
 |---|---|---|
-| 2026-07-28 | json-schema-2020-12 | Failed: This operation was aborted |
-| 2026-07-28 | caching | Scenario 'caching' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2026-07-28 | server-stateless | Scenario 'server-stateless' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2026-07-28 | http-header-validation | Failed to set up tests: This operation was aborted |
-| 2026-07-28 | tools-call-error | Failed: This operation was aborted |
-| 2026-07-28 | dns-rebinding-protection | Scenario 'dns-rebinding-protection' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2026-07-28 | tools-list | Failed: This operation was aborted |
-| 2026-07-28 | http-custom-header-server-validation | Failed: This operation was aborted; Check was not observed: custom-header validation setup failed before this case ran.; Check was not observed: custom-header validation setup failed before this case ran.; Check was not observed: custom-header validation setup failed before this case ran.; Check was not observed: custom-header validation setup failed before this case ran. |
-| 2025-11-25 | tools-call-error | Scenario 'tools-call-error' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | ping | Scenario 'ping' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | ping | Scenario 'ping' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | server-initialize | Scenario 'server-initialize' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | server-session-lifecycle | Scenario 'server-session-lifecycle' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | json-schema-2020-12 | Scenario 'json-schema-2020-12' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | ping | Scenario 'ping' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-| 2025-11-25 | tools-list | Scenario 'tools-list' did not complete within 30000ms. The server under test accepted the connection but did not finish the exchange. |
-
-## Classification
-
-Expected failures cover resources, prompts, sampling, elicitation, logging/completions, SSE streaming, and other intentionally unsupported features.
-
-Unexpected failures are non-transport protocol/lifecycle/schema scenarios that fall outside the baseline.
+| dns-rebinding-protection | unexpected | Expected HTTP 2xx for valid localhost Host/Origin headers, got 429 |
+| json-schema-2020-12 | unexpected | Tool 'json_schema_2020_12_tool' not found. Available tools: fetch, lark_api_describe, lark_api_read, lark_api_search, lark_api_write, lark_base_delete_records, lark_base_get_schema, lark_base_search_records, lark_base_upsert_records, lark_calendar_create_event, lark_calendar_delete_event, lark_calendar_freebusy, lark_calendar_list_events, lark_calendar_update_event, lark_contact_get_user, lark_contact_search, lark_doc_create, lark_doc_update, lark_drive_list, lark_im_list_chats, lark_im_list_messages, lark_im_search_messages, lark_im_send_message, lark_me, lark_sheet_read, lark_sheet_write, lark_task_create, lark_task_list, lark_task_update, lark_wiki_list, search |
+| tools-call-error | unexpected | Failed: Unknown tool: test_error_handling |
+| http-custom-header-server-validation | unexpected | Not testable: server exposes no tool with x-mcp-header annotations, so none of the custom-header validation requirements could be exercised; Not testable: server exposes no tool with x-mcp-header annotations; Not testable: server exposes no tool with x-mcp-header annotations; Not testable: server exposes no tool with x-mcp-header annotations; Not testable: server exposes no tool with x-mcp-header annotations |
+| json-schema-2020-12 | unexpected | Tool 'json_schema_2020_12_tool' not found. Available tools: fetch, lark_api_describe, lark_api_read, lark_api_search, lark_api_write, lark_base_delete_records, lark_base_get_schema, lark_base_search_records, lark_base_upsert_records, lark_calendar_create_event, lark_calendar_delete_event, lark_calendar_freebusy, lark_calendar_list_events, lark_calendar_update_event, lark_contact_get_user, lark_contact_search, lark_doc_create, lark_doc_update, lark_drive_list, lark_im_list_chats, lark_im_list_messages, lark_im_search_messages, lark_im_send_message, lark_me, lark_sheet_read, lark_sheet_write, lark_task_create, lark_task_list, lark_task_update, lark_wiki_list, search |
+| tools-call-error | unexpected | Failed: Unknown tool: test_error_handling |

@@ -3,10 +3,10 @@
  * Usage: node scripts/conformance.mjs --base <B> --grant-file <path> [--port <port>] [--spec-version <v>] [--suite all]
  * Starts a local authenticated proxy and runs the official MCP conformance suite.
  */
-import { createServer, request as httpRequest } from "node:http";
+import { createServer } from "node:http";
 import { readFile, writeFile, mkdir, readdir, stat, chmod } from "node:fs/promises";
 import { join } from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { parseArgs } from "./lib/oauth.mjs";
 
 const args = parseArgs(process.argv.slice(2));
@@ -37,33 +37,52 @@ async function refresh() {
 
 let accessToken = grant.access_token;
 const upstream = new URL(`${base}/mcp`);
+// Forwards to the upstream MCP endpoint (http or https) with the bearer token. Uses fetch so it works
+// for remote HTTPS deployments; responses are buffered (the server only returns JSON).
 const proxy = createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
-  req.on("end", () => {
+  req.on("end", async () => {
     const body = Buffer.concat(chunks);
     const target = new URL(upstream);
-    target.pathname = "/mcp";
     target.search = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
-    const forward = (token, isRetry = false) => {
-      const headers = { ...req.headers, host: target.host, authorization: `Bearer ${token}` };
-      delete headers.connection;
-      const proxyReq = httpRequest(target, { method: req.method, headers }, (proxyRes) => {
-        if (proxyRes.statusCode === 401 && !isRetry) {
-          proxyRes.resume();
-          refresh().then((newToken) => forward(newToken, true)).catch((error) => res.writeHead(502, { "Content-Type": "text/plain" }).end(error.message));
-          return;
-        }
-        res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
-        proxyRes.pipe(res);
-      });
-      proxyReq.on("error", (error) => res.writeHead(502, { "Content-Type": "text/plain" }).end(error.message));
-      if (body.length) proxyReq.write(body);
-      proxyReq.end();
+    const forward = async (token) => {
+      const headers = new Headers();
+      for (const [key, value] of Object.entries(req.headers)) {
+        if (["host", "connection", "content-length", "authorization", "accept-encoding"].includes(key) || value === undefined) continue;
+        headers.set(key, Array.isArray(value) ? value.join(", ") : value);
+      }
+      headers.set("authorization", `Bearer ${token}`);
+      return fetch(target, { method: req.method, headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : body, redirect: "manual" });
     };
-    forward(accessToken);
+    try {
+      let upstreamRes = await forward(accessToken);
+      if (upstreamRes.status === 401) upstreamRes = await forward(await refresh());
+      const out = Buffer.from(await upstreamRes.arrayBuffer());
+      const headers = {};
+      upstreamRes.headers.forEach((value, key) => {
+        if (!["content-encoding", "content-length", "transfer-encoding", "connection"].includes(key)) headers[key] = value;
+      });
+      res.writeHead(upstreamRes.status, headers);
+      res.end(out);
+    } catch (error) {
+      res.writeHead(502, { "Content-Type": "text/plain" }).end(String(error?.message || error));
+    }
   });
 });
+
+/** Runs a command without blocking the event loop (the proxy lives in this process). */
+function runAsync(command, argv, options = {}) {
+  return new Promise((resolve) => {
+    const child = spawn(command, argv, { ...options, stdio: ["ignore", "pipe", "pipe"] });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (d) => { stdout += d; });
+    child.stderr.on("data", (d) => { stderr += d; });
+    const timer = setTimeout(() => child.kill("SIGTERM"), options.timeout ?? 600_000);
+    child.on("close", (status) => { clearTimeout(timer); resolve({ status, stdout, stderr }); });
+  });
+}
 
 const port = Number(args.port || 0);
 await new Promise((resolve, reject) => {
@@ -89,10 +108,10 @@ for (const version of versions) {
   const versionOutput = join(process.cwd(), "results", version);
   await mkdir(versionOutput, { recursive: true });
   const scenario = args.scenario ? ["--scenario", args.scenario] : [];
-  const result = spawnSync(
+  const result = await runAsync(
     "npx",
     ["-y", "@modelcontextprotocol/conformance@0.2.0", "server", "--url", localUrl, "--spec-version", version, "--expected-failures", join(process.cwd(), "scripts/conformance-expected.yaml"), "--output-dir", versionOutput, ...scenario, ...suite],
-    { encoding: "utf8", timeout: 600_000, env: process.env },
+    { timeout: 900_000, env: process.env },
   );
   if (result.stdout) process.stdout.write(result.stdout.slice(-8000));
   if (result.stderr) process.stderr.write(result.stderr.slice(-3000));

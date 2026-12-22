@@ -249,21 +249,21 @@ await check("MCP legacy tools and lark_me", async () => {
 });
 
 await check("MCP modern discovery and tools", async () => {
-  const discover = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 5, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } } }, { "Mcp-Method": "server/discover" }, "2026-07-28");
+  const discover = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 5, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } }, { "Mcp-Method": "server/discover" }, "2026-07-28");
   if (discover.response.status !== 200 || discover.body.result?.resultType !== "complete") throw new Error(`Discover: ${discover.response.status} ${JSON.stringify(discover.body)}`);
   if (!discover.body.result?.supportedVersions?.includes("2026-07-28") || !discover.body.result?.supportedVersions?.includes("2025-11-25")) throw new Error("Discovery missing supported versions");
-  const list = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 6, method: "tools/list", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } } }, { "Mcp-Method": "tools/list" }, "2026-07-28");
+  const list = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 6, method: "tools/list", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } }, { "Mcp-Method": "tools/list" }, "2026-07-28");
   if (list.response.status !== 200 || list.body.result?.resultType !== "complete") throw new Error(`Modern tools/list: ${list.response.status} ${JSON.stringify(list.body)}`);
-  const search = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 7, method: "tools/call", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" }, name: "lark_api_search", arguments: { query: "send message" } } }, { "Mcp-Method": "tools/call", "Mcp-Name": "lark_api_search" }, "2026-07-28");
+  const search = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 7, method: "tools/call", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} }, name: "lark_api_search", arguments: { query: "send message" } } }, { "Mcp-Method": "tools/call", "Mcp-Name": "lark_api_search" }, "2026-07-28");
   if (search.response.status !== 200 || search.body.error) throw new Error(`lark_api_search: ${search.response.status} ${JSON.stringify(search.body).slice(0, 500)}`);
 });
 
 await check("MCP modern protocol errors", async () => {
-  const mismatch = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 8, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } } }, { "Mcp-Method": "server/discover" }, "2025-11-25");
+  const mismatch = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 8, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } }, { "Mcp-Method": "server/discover" }, "2025-11-25");
   if (mismatch.response.status !== 400 || mismatch.body.error?.code !== -32020) throw new Error(`Mismatch: ${mismatch.response.status} ${JSON.stringify(mismatch.body)}`);
-  const unsupported = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 9, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2099-01-01" } } }, { "Mcp-Method": "server/discover" }, "2099-01-01");
+  const unsupported = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 9, method: "server/discover", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2099-01-01", "io.modelcontextprotocol/clientCapabilities": {} } } }, { "Mcp-Method": "server/discover" }, "2099-01-01");
   if (unsupported.response.status !== 400 || unsupported.body.error?.code !== -32022) throw new Error(`Unsupported: ${unsupported.response.status} ${JSON.stringify(unsupported.body)}`);
-  const unknown = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 10, method: "unknown/method", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } } }, { "Mcp-Method": "unknown/method" }, "2026-07-28");
+  const unknown = await mcp(primary.body.access_token, { jsonrpc: "2.0", id: 10, method: "unknown/method", params: { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } } }, { "Mcp-Method": "unknown/method" }, "2026-07-28");
   if (unknown.response.status !== 404 || unknown.body.error?.code !== -32601) throw new Error(`Unknown: ${unknown.response.status} ${JSON.stringify(unknown.body)}`);
 });
 
