@@ -4,7 +4,7 @@ import { LarkClient } from "../lark/client";
 import { LarkError, LarkNotConnectedError } from "../lark/types";
 import { ToolInputError } from "../tools/_shared";
 import { getTool, listTools, WRITE_SCOPE } from "./registry";
-import type { ToolContext, ToolResult } from "./types";
+import type { AssetReader, ToolContext, ToolResult } from "./types";
 import { validate } from "./validate";
 
 export const SERVER_INFO = { name: "lark-mcp", title: "Lark MCP", version: "1.0.0" };
@@ -233,6 +233,16 @@ async function handleModern(m: JsonRpcMessage, req: Request, env: Env, ctx: Exec
   }
 }
 
+let cachedReader: { env: Env; reader: AssetReader } | undefined;
+
+/** One reader per isolate so tools can cache parsed assets (the catalog) across requests. */
+function assetReader(env: Env): AssetReader {
+  if (cachedReader?.env !== env) {
+    cachedReader = { env, reader: { fetch: (path: string) => env.ASSETS.fetch(new Request(new URL(path, "https://assets.invalid").toString())) } };
+  }
+  return cachedReader.reader;
+}
+
 type CallOutcome = { result: ToolResult } | { error: { code: number; message: string } };
 
 async function callTool(params: any, env: Env, ctx: ExecutionContext, auth: McpAuth, origin: string): Promise<CallOutcome> {
@@ -253,7 +263,7 @@ async function callTool(params: any, env: Env, ctx: ExecutionContext, auth: McpA
     const toolCtx: ToolContext = {
       lark: await LarkClient.create(env, ctx, origin),
       origin,
-      assets: { fetch: (path: string) => env.ASSETS.fetch(new Request(new URL(path, origin).toString())) },
+      assets: assetReader(env),
     };
     return { result: await tool.handler(args, toolCtx) };
   } catch (e) {

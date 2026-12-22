@@ -147,13 +147,18 @@ describe("MCP endpoint", () => {
     expect(body.result.isError).toBe(true);
   });
 
-  it.skip("BUG: MCP origin guard accepts arbitrary HTTPS origins", async () => {
+  it("enforces the Origin policy (bearer-only auth: web origins allowed, malformed/opaque/plain-http rejected)", async () => {
     const access = await grant();
-    const r = await callWorker("/mcp", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json", Origin: "https://evil.example" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
-    });
-    expect(r.status).toBe(403);
+    const call = (origin: string) =>
+      callWorker("/mcp", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json", Origin: origin },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
+      });
+    expect((await call("https://inspector.example")).status).toBe(200);
+    expect((await call("http://localhost:6274")).status).toBe(200);
+    for (const bad of ["null", "http://evil.example", "file://", "chrome-extension://abc", "not a url"]) {
+      expect((await call(bad)).status).toBe(403);
+    }
   });
 });

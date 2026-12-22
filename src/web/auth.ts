@@ -1,5 +1,5 @@
 import type { Env } from "../env";
-import { getKeys, hashPassword, randomToken, safeEqual, sha256Hex, verifyPassword } from "../lib/crypto";
+import { getKeys, hashPassword, passwordNeedsRehash, randomToken, safeEqual, sha256Hex, verifyPassword } from "../lib/crypto";
 import { nowSec } from "../lib/encoding";
 import { clientIp, getCookie } from "../lib/http";
 
@@ -92,6 +92,10 @@ export async function checkPassword(env: Env, request: Request, password: string
   const row = await env.DB.prepare("SELECT value FROM settings WHERE key = ?").bind(PASSWORD_KEY).first<{ value: string }>();
   if (row && password && password.length <= MAX_PASSWORD && (await verifyPassword(await getKeys(env), password, row.value))) {
     if (ipFails) await env.DB.prepare("DELETE FROM throttle WHERE key = ?").bind(ipKey).run();
+    if (passwordNeedsRehash(row.value)) {
+      const hash = await hashPassword(await getKeys(env), password);
+      await env.DB.prepare("UPDATE settings SET value = ?, updated_at = ? WHERE key = ? AND value = ?").bind(hash, nowSec(), PASSWORD_KEY, row.value).run();
+    }
     return "ok";
   }
   await env.DB.batch([await recordFailure(env, ipKey, IP_FAILURES.window), await recordFailure(env, "pw:all", GLOBAL_FAILURES.window)]);

@@ -19,23 +19,83 @@ interface ApiDetail {
   body?: JsonSchema;
 }
 
-let indexCache: WeakMap<object, Promise<CatalogIndex>> | undefined;
-
-function getIndexCache(): WeakMap<object, Promise<CatalogIndex>> {
-  if (!indexCache) indexCache = new WeakMap();
-  return indexCache;
+interface PreparedApi {
+  row: ApiIndexRow;
+  name: string;
+  nameSegs: Set<string>;
+  path: string;
+  pathSegs: Set<string>;
+  title: string;
+  desc: string;
+  core: boolean;
+}
+interface PreparedDoc {
+  row: DocIndexRow;
+  title: string;
+  server: boolean;
+}
+interface PreparedIndex {
+  apis: PreparedApi[];
+  docs: PreparedDoc[];
 }
 
-async function loadIndex(ctx: ToolContext): Promise<CatalogIndex> {
-  const cache = getIndexCache();
+// Frequently used business domains get a small ranking prior.
+const CORE_PROJECTS = new Set(["im", "contact", "calendar", "docx", "drive", "wiki", "task", "bitable", "sheets", "approval", "search", "vc", "minutes", "attendance", "okr", "board", "authen"]);
+
+// Parsed once per isolate and per asset reader (the MCP layer reuses one reader per isolate).
+const indexCache = new WeakMap<object, Promise<PreparedIndex>>();
+
+function prepare(index: CatalogIndex): PreparedIndex {
+  return {
+    apis: index.apis.map((row) => {
+      const name = row[0].toLowerCase();
+      const path = row[2].toLowerCase();
+      const desc = row[3].toLowerCase();
+      const nameSegs = name.split(".");
+      return {
+        row,
+        name,
+        nameSegs: new Set(nameSegs),
+        path,
+        pathSegs: new Set(path.split("/")),
+        title: desc.split(" - ")[0] ?? "",
+        desc,
+        core: CORE_PROJECTS.has(nameSegs[0] ?? ""),
+      };
+    }),
+    docs: index.docs.map((row) => ({ row, title: row[0].toLowerCase(), server: row[1].includes("/server-docs/") })),
+  };
+}
+
+const projectCache = new WeakMap<object, Map<string, Promise<Record<string, ApiDetail> | null>>>();
+
+/** Per-project API details, cached per isolate. */
+function loadProject(ctx: ToolContext, project: string): Promise<Record<string, ApiDetail> | null> {
   const reader = ctx.assets as unknown as object;
-  let pending = cache.get(reader);
+  let byProject = projectCache.get(reader);
+  if (!byProject) {
+    byProject = new Map();
+    projectCache.set(reader, byProject);
+  }
+  let pending = byProject.get(project);
+  if (!pending) {
+    pending = ctx.assets.fetch(`/catalog/apis/${project}.json`).then(async (response) => (response.ok ? ((await response.json()) as Record<string, ApiDetail>) : null));
+    pending.catch(() => byProject!.delete(project));
+    byProject.set(project, pending);
+  }
+  return pending;
+}
+
+async function loadIndex(ctx: ToolContext): Promise<PreparedIndex> {
+  const reader = ctx.assets as unknown as object;
+  let pending = indexCache.get(reader);
   if (!pending) {
     pending = ctx.assets.fetch("/catalog/index.json").then(async (response) => {
       if (!response.ok) throw new Error(`Catalog index unavailable (HTTP ${response.status})`);
-      return await response.json() as CatalogIndex;
+      return prepare((await response.json()) as CatalogIndex);
     });
-    cache.set(reader, pending);
+    pending.catch(() => indexCache.delete(reader));
+    indexCache.set(reader, pending);
   }
   return await pending;
 }
@@ -53,41 +113,30 @@ function forms(word: string): string[] {
   return word.length > 3 && word.endsWith("s") ? [word, word.slice(0, -1)] : [word];
 }
 
-// Frequently used business domains get a small ranking prior.
-const CORE_PROJECTS = new Set(["im", "contact", "calendar", "docx", "drive", "wiki", "task", "bitable", "sheets", "approval", "search", "vc", "minutes", "attendance", "okr", "board", "authen"]);
-
-function scoreApi(row: ApiIndexRow, words: string[], phrase: string): number {
-  const [name, , path, description] = row;
-  const hayName = name.toLowerCase();
-  const nameSegments = hayName.split(".");
-  const hayPath = path.toLowerCase();
-  const pathSegments = hayPath.split("/");
-  const hayDescription = description.toLowerCase();
-  const title = hayDescription.split(" - ")[0] ?? "";
+function scoreApi(api: PreparedApi, words: string[], phrase: string, dotted: string, slashed: string): number {
   let score = 0;
   let matched = 0;
   for (const raw of words) {
     let best = 0;
     for (const word of forms(raw)) {
-      if (nameSegments.includes(word)) best = Math.max(best, 6);
-      else if (hayName.includes(word)) best = Math.max(best, 4);
-      if (pathSegments.includes(word) || pathSegments.includes(`${word}s`)) best = Math.max(best, 5);
-      else if (hayPath.includes(word)) best = Math.max(best, 3);
-      if (title.includes(word)) best = Math.max(best, 4);
-      else if (hayDescription.includes(word)) best = Math.max(best, 2);
+      if (api.nameSegs.has(word)) best = Math.max(best, 6);
+      else if (api.name.includes(word)) best = Math.max(best, 4);
+      if (api.pathSegs.has(word) || api.pathSegs.has(`${word}s`)) best = Math.max(best, 5);
+      else if (api.path.includes(word)) best = Math.max(best, 3);
+      if (api.title.includes(word)) best = Math.max(best, 4);
+      else if (api.desc.includes(word)) best = Math.max(best, 2);
     }
     if (best > 0) matched++;
     score += best;
   }
   if (matched === 0) return 0;
   score *= 0.5 + matched / words.length;
-  if (phrase.includes(" ")) {
-    if (title === phrase) score += 10;
-    else if (title.includes(phrase) || hayDescription.includes(phrase)) score += 5;
+  if (words.length > 1) {
+    if (api.title === phrase) score += 10;
+    else if (api.title.includes(phrase) || api.desc.includes(phrase)) score += 5;
   }
-  const dotted = phrase.replace(/\s+/g, ".");
-  if (hayName === dotted || hayName.endsWith(`.${dotted}`) || hayPath.includes(phrase.replace(/\s+/g, "/"))) score += 8;
-  if (CORE_PROJECTS.has(nameSegments[0] ?? "")) score += 2;
+  if (api.name === dotted || api.name.endsWith(`.${dotted}`) || api.path.includes(slashed)) score += 8;
+  if (api.core) score += 2;
   return score;
 }
 
@@ -190,10 +239,12 @@ export const catalogTools: ToolDefinition[] = [
       const words = tokens(query);
       if (!words.length) throw new ToolInputError("query must contain letters or numbers.");
       const phrase = words.join(" ");
+      const dotted = words.join(".");
+      const slashed = words.join("/");
 
       const apis = words.length
         ? index.apis
-            .map((row) => ({ row, score: scoreApi(row, words, phrase) }))
+            .map((api) => ({ row: api.row, score: scoreApi(api, words, phrase, dotted, slashed) }))
             .filter((item) => item.score > 0)
             .sort((a, b) => b.score - a.score || a.row[0].localeCompare(b.row[0]))
             .slice(0, limit)
@@ -203,14 +254,13 @@ export const catalogTools: ToolDefinition[] = [
       const docs: Array<{ title: string; url: string }> = [];
       if (includeDocs) {
         const matches = index.docs
-          .map((row) => {
-            const title = row[0].toLowerCase();
+          .map((doc) => {
             let matched = 0;
-            for (const word of words) if (forms(word).some((f) => title.includes(f))) matched++;
+            for (const word of words) if (forms(word).some((f) => doc.title.includes(f))) matched++;
             let score = matched === 0 ? 0 : matched * (0.5 + matched / words.length);
-            if (score > 0 && title === phrase) score += 3;
-            if (score > 0 && row[1].includes("/server-docs/")) score += 0.5;
-            return { title: row[0], url: row[1], score };
+            if (score > 0 && doc.title === phrase) score += 3;
+            if (score > 0 && doc.server) score += 0.5;
+            return { title: doc.row[0], url: doc.row[1], score };
           })
           .filter((doc) => doc.score > 0)
           .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
@@ -254,13 +304,10 @@ export const catalogTools: ToolDefinition[] = [
 
       const name = String(args.name).trim();
       const index = await loadIndex(ctx);
-      const found = index.apis.find((row) => row[0] === name);
+      const found = index.apis.find((api) => api.row[0] === name);
       if (!found) throw new ToolInputError(`Unknown API name '${name}'. Use lark_api_search to find an exact API name.`);
-      const project = name.split(".")[0];
-      const response = await ctx.assets.fetch(`/catalog/apis/${project}.json`);
-      if (!response.ok) throw new ToolInputError(`API detail unavailable for '${name}'.`);
-      const details = await response.json() as Record<string, ApiDetail>;
-      const detail = details[name];
+      const details = await loadProject(ctx, name.split(".")[0] ?? "");
+      const detail = details?.[name];
       if (!detail) throw new ToolInputError(`Unknown API name '${name}'. Use lark_api_search to find an exact API name.`);
       return ok(compact({
         name,

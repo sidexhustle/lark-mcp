@@ -118,11 +118,17 @@ export async function verifyState<T>(keys: Keys, token: string): Promise<T | nul
 }
 
 /**
- * Password hashing: PBKDF2-SHA256 over HMAC(pepper, password). The pepper lives only in the
- * Worker secret, so a database leak alone does not allow offline guessing. The iteration count is
- * sized for the Workers Free 10 ms CPU budget; online guessing is throttled separately.
+ * Password hashing: PBKDF2-SHA256 over HMAC(pepper, password). The 256-bit pepper lives only in the
+ * Worker secret, so a database leak alone does not allow offline guessing at any iteration count;
+ * the iteration count is a second layer sized for the Workers Free 10 ms CPU budget (~2 ms).
+ * Online guessing is throttled separately.
  */
-export const PASSWORD_ITERATIONS = 20_000;
+export const PASSWORD_ITERATIONS = 5_000;
+
+/** True when a stored hash uses different parameters than the current ones. */
+export function passwordNeedsRehash(stored: string): boolean {
+  return stored.split("$")[1] !== String(PASSWORD_ITERATIONS);
+}
 
 export async function hashPassword(keys: Keys, password: string, iterations = PASSWORD_ITERATIONS): Promise<string> {
   const salt = randomBytes(16);
