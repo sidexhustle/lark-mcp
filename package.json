@@ -24,7 +24,8 @@
     "setup": "node scripts/setup.mjs",
     "reset-password": "node scripts/reset-password.mjs",
     "e2e": "node scripts/e2e.mjs",
-    "conformance": "node scripts/conformance.mjs"
+    "conformance": "node scripts/conformance.mjs",
+    "docs:tools": "node scripts/gen-tools-doc.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",

@@ -252,7 +252,7 @@ export const calendarTools: ToolDefinition[] = [
       if (!eventId) throw new ToolInputError("Calendar API returned no event_id");
       const attendees: Record<string, unknown>[] = [];
       for (const openId of (args.open_ids as string[] | undefined) ?? []) attendees.push({ type: "user", user_id: openId });
-      for (const email of (args.emails as string[] | undefined) ?? []) attendees.push({ type: "user", email });
+      for (const email of (args.emails as string[] | undefined) ?? []) attendees.push({ type: "third_party", third_party_email: email });
       for (const chatId of (args.chat_ids as string[] | undefined) ?? []) attendees.push({ type: "chat", chat_id: chatId });
       if (attendees.length) {
         await ctx.lark.request({
@@ -319,7 +319,7 @@ export const calendarTools: ToolDefinition[] = [
       const removeIds = (args.remove_attendee_ids as string[] | undefined) ?? [];
       if (removeIds.length) {
         const deleteIds = removeIds.map((attendeeId) => {
-          if (attendeeId.includes("@")) return { type: "user", email: attendeeId };
+          if (attendeeId.includes("@")) return { type: "third_party", third_party_email: attendeeId };
           if (attendeeId.startsWith("oc_")) return { type: "chat", chat_id: attendeeId };
           return { type: "user", user_id: attendeeId };
         });
@@ -332,7 +332,7 @@ export const calendarTools: ToolDefinition[] = [
       }
       const attendees: Record<string, unknown>[] = [];
       for (const openId of (args.add_open_ids as string[] | undefined) ?? []) attendees.push({ type: "user", user_id: openId });
-      for (const email of (args.add_emails as string[] | undefined) ?? []) attendees.push({ type: "user", email });
+      for (const email of (args.add_emails as string[] | undefined) ?? []) attendees.push({ type: "third_party", third_party_email: email });
       for (const chatId of (args.add_chat_ids as string[] | undefined) ?? []) attendees.push({ type: "chat", chat_id: chatId });
       if (attendees.length) {
         await ctx.lark.request({

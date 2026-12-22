@@ -110,6 +110,7 @@ export const taskTools: ToolDefinition[] = [
         all_day: { type: "boolean", default: false, description: "Whether start and due represent dates rather than exact times." },
         assignee_open_ids: { type: "array", items: { type: "string" }, maxItems: 50, description: "Open IDs of assignees; use lark_me for the current user's open_id." },
         follower_open_ids: { type: "array", items: { type: "string" }, maxItems: 50, description: "Open IDs of followers." },
+        client_token: { type: "string", description: "Optional idempotency token for create retries; maximum 50 characters.", maxLength: 50 },
         tasklist_guid: { type: "string", description: "Optional tasklist GUID; use lark task list/search tooling to obtain one." },
         section_guid: { type: "string", description: "Optional section GUID within tasklist_guid." },
       },
@@ -121,8 +122,12 @@ export const taskTools: ToolDefinition[] = [
     async handler(args, ctx) {
       const summary = typeof args.summary === "string" ? args.summary.trim() : "";
       if (!summary) throw new ToolInputError("summary is required");
+      if (typeof args.client_token === "string" && args.client_token.length > 50) {
+        throw new ToolInputError("client_token: maximum 50 characters");
+      }
       const allDay = args.all_day === true;
       const body: Record<string, unknown> = { summary };
+      if (typeof args.client_token === "string" && args.client_token.trim()) body.client_token = args.client_token.trim();
       if (typeof args.description === "string") body.description = args.description;
       if (args.start !== undefined) body.start = taskTime(args.start, "start", allDay);
       if (args.due !== undefined) body.due = taskTime(args.due, "due", allDay);

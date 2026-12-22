@@ -106,7 +106,7 @@ export const docTools: ToolDefinition[] = [
       required: ["id", "markdown"],
       additionalProperties: false,
     },
-    annotations: { title: "Update Lark document", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    annotations: { title: "Update Lark document", readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     write: true,
     async handler(args, ctx) {
       const ref = parseDocRef(String(args.id ?? "").trim());
@@ -129,8 +129,7 @@ export const docTools: ToolDefinition[] = [
       }
       const body: Record<string, unknown> = { format: "markdown" };
       if (mode === "append") {
-        body.command = "block_insert_after";
-        body.block_id = "-1";
+        body.command = "append";
         body.content = markdown;
       } else if (mode === "overwrite") {
         body.command = "overwrite";
