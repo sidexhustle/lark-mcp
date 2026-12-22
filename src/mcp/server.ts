@@ -156,7 +156,7 @@ async function handleLegacy(m: JsonRpcMessage, _req: Request, env: Env, ctx: Exe
         status: 200,
         body: rpcResult(m.id, {
           protocolVersion: version,
-          capabilities: { tools: { listChanged: false } },
+          capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
           serverInfo: SERVER_INFO,
           instructions: INSTRUCTIONS,
         }),
@@ -174,6 +174,10 @@ async function handleLegacy(m: JsonRpcMessage, _req: Request, env: Env, ctx: Exe
     case "resources/list":
     case "resources/templates/list":
       return { status: 200, body: rpcResult(m.id, EMPTY_LISTS[m.method]) };
+    case "prompts/get":
+      return { status: 200, body: rpcError(m.id, -32602, `Unknown prompt: ${String(m.params?.name ?? "")}`) };
+    case "resources/read":
+      return { status: 200, body: rpcError(m.id, -32002, "Resource not found", { uri: m.params?.uri }) };
     default:
       return { status: 200, body: rpcError(m.id, -32601, `Method not found: ${m.method}`) };
   }
@@ -229,7 +233,7 @@ async function handleModern(m: JsonRpcMessage, req: Request, env: Env, ctx: Exec
         body: rpcResult(m.id, {
           resultType: "complete",
           supportedVersions: SUPPORTED_VERSIONS,
-          capabilities: { tools: {} },
+          capabilities: { tools: {}, prompts: {}, resources: {} },
           instructions: INSTRUCTIONS,
           ttlMs: 3_600_000,
           cacheScope: "private",
@@ -250,6 +254,10 @@ async function handleModern(m: JsonRpcMessage, req: Request, env: Env, ctx: Exec
     case "resources/list":
     case "resources/templates/list":
       return { status: 200, body: rpcResult(m.id, { resultType: "complete", ...EMPTY_LISTS[m.method], ttlMs: 3_600_000, cacheScope: "private", _meta: meta }) };
+    case "prompts/get":
+      return { status: 200, body: rpcError(m.id, -32602, `Unknown prompt: ${String(m.params?.name ?? "")}`) };
+    case "resources/read":
+      return { status: 200, body: rpcError(m.id, -32602, "Resource not found", { uri: m.params?.uri }) };
     default:
       return { status: 404, body: rpcError(m.id, -32601, `Method not found: ${String(m.method)}`) };
   }
@@ -265,7 +273,7 @@ function assetReader(env: Env): AssetReader {
   return cachedReader.reader;
 }
 
-// This server only offers tools; some clients list prompts/resources regardless of capabilities.
+// This server's functionality is in tools; prompts and resources are declared but empty.
 const EMPTY_LISTS: Record<string, Record<string, unknown[]>> = {
   "prompts/list": { prompts: [] },
   "resources/list": { resources: [] },
