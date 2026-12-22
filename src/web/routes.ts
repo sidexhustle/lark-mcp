@@ -24,7 +24,7 @@ const NOTICES: Record<string, Notice> = {
   password_changed: { kind: "ok", text: "Password changed. Other sessions were signed out." },
   password_wrong: { kind: "error", text: "The current password is incorrect." },
   password_throttled: { kind: "error", text: "Too many attempts. Wait a few minutes and try again." },
-  password_invalid: { kind: "error", text: "The new password must have 12–256 characters and both entries must match." },
+  password_invalid: { kind: "error", text: "Enter a new password (up to 256 characters) and type it the same way twice." },
   welcome: { kind: "ok", text: "Password set. Next, connect your Lark account." },
 };
 

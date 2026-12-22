@@ -126,6 +126,19 @@ describe("Website authentication", () => {
     expect((await callWorker("/", { headers: { Cookie: firstCookie } })).status).toBe(200);
   });
 
+  it("accepts passwords of any length but rejects an empty one", async () => {
+    const cookie = await setupPassword("nine-char");
+    expect(cookie).toContain("__Host-lmcp_session=");
+    const html = await (await callWorker("/", { headers: { Cookie: cookie } })).text();
+    expect(html).not.toContain("minlength");
+    const csrf = /name="csrf" value="([^"]+)"/.exec(html)?.[1]!;
+    const change = (password: string) =>
+      callWorker("/password", form({ csrf, current: "nine-char", password, confirm: password }, { Cookie: cookie }));
+    expect((await change("")).headers.get("Location")).toContain("password_invalid");
+    expect((await change("abc")).headers.get("Location")).toContain("password_changed");
+    expect(cookieFrom(await callWorker("/login", form({ password: "abc" })))).toContain("__Host-lmcp_session=");
+  });
+
   it("dashboard renders and security headers/catalog rules are enforced", async () => {
     await setupPassword();
     const login = await callWorker("/login", form({ password: "correct-horse-123" }));

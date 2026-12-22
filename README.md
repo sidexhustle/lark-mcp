@@ -46,7 +46,7 @@ npm ci
 npm run setup
 ```
 
-`npm run setup` creates `lark-mcp` in D1 if needed, applies migrations, creates `MASTER_KEY` and `SETUP_TOKEN` secrets, deploys the Worker, and prints the first-run setup URL. Open the URL, set a password of at least 12 characters, and keep the setup link private.
+`npm run setup` creates `lark-mcp` in D1 if needed, applies migrations, creates `MASTER_KEY` and `SETUP_TOKEN` secrets, deploys the Worker, and prints the first-run setup URL. Open the URL, set a password (any length), and keep the setup link private.
 
 For a manual deployment, secrets, custom domains, migration, backup, and uninstall details, see [Deployment](docs/deployment.md).
 

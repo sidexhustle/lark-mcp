@@ -7,7 +7,6 @@ import { countAttempts, ipBucket } from "../lib/throttle";
 export const SESSION_COOKIE = "__Host-lmcp_session";
 const SESSION_TTL = 30 * 86_400;
 const PASSWORD_KEY = "password_hash";
-export const MIN_PASSWORD = 12;
 export const MAX_PASSWORD = 256;
 
 const IP_FAILURES = { limit: 10, window: 15 * 60 };
@@ -56,7 +55,7 @@ export async function isPasswordSet(env: Env): Promise<boolean> {
 }
 
 export function passwordProblem(password: string | null, confirm?: string | null): string | null {
-  if (!password || password.length < MIN_PASSWORD) return `Use at least ${MIN_PASSWORD} characters.`;
+  if (!password) return "Enter a password.";
   if (password.length > MAX_PASSWORD) return `Use at most ${MAX_PASSWORD} characters.`;
   if (confirm !== undefined && password !== confirm) return "The passwords do not match.";
   return null;

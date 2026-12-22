@@ -26,9 +26,9 @@ export function setupPage(o: { error?: string; tokenConfigured: boolean }): stri
     <label for="setup_token">Setup token</label>
     <input id="setup_token" name="setup_token" type="password" autocomplete="off" required>
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+    <input id="password" name="password" type="password" autocomplete="new-password" required>
     <label for="confirm">Confirm password</label>
-    <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" required>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
     <button type="submit" class="primary">Set password</button>
   </form>
 </main>`
@@ -217,9 +217,9 @@ export function dashboardPage(m: {
       <label for="current">Current password</label>
       <input id="current" name="current" type="password" autocomplete="current-password" required>
       <label for="password">New password</label>
-      <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+      <input id="password" name="password" type="password" autocomplete="new-password" required>
       <label for="confirm">Confirm password</label>
-      <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" required>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
       <button type="submit" class="primary">Change password</button>
     </form>
   </section>
