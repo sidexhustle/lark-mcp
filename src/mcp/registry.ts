@@ -1,6 +1,7 @@
 import { apiTools } from "../tools/api";
 import { baseTools } from "../tools/base";
 import { calendarTools } from "../tools/calendar";
+import { catalogTools } from "../tools/catalog";
 import { contactTools } from "../tools/contact";
 import { docTools } from "../tools/doc";
 import { driveTools } from "../tools/drive";
@@ -25,6 +26,7 @@ const ALL: ToolDefinition[] = [
   ...taskTools,
   ...baseTools,
   ...sheetTools,
+  ...catalogTools,
   ...apiTools,
 ].sort((a, b) => a.name.localeCompare(b.name));
 

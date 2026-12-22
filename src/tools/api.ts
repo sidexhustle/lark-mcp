@@ -1,26 +1,26 @@
 import type { LarkRequest, QueryValue } from "../lark/types";
-import type { ToolDefinition } from "../mcp/types";
+import type { JsonSchema, ToolDefinition } from "../mcp/types";
 import { clampInt, ok, ToolInputError } from "./_shared";
 
-const identityProp = {
+const identityProp: JsonSchema = {
   type: "string",
   enum: ["user", "bot"],
   description: "Call as the connected user (default) or as the Lark app's bot (tenant token). Check `identities` from lark_api_describe.",
-} as const;
+};
 
-const queryProp = {
+const queryProp: JsonSchema = {
   type: "object",
   description: 'Query parameters, e.g. {"user_id_type":"open_id","page_size":50}. Arrays become repeated parameters.',
   additionalProperties: { type: ["string", "number", "boolean", "array"] },
-} as const;
+};
 
-const pathProp = {
+const pathProp: JsonSchema = {
   type: "string",
   description:
     "Open API path starting with /open-apis/, with path parameters filled in and URL-encoded, e.g. /open-apis/im/v1/chats/oc_123/members. Find paths with lark_api_search.",
   minLength: 11,
   maxLength: 2048,
-} as const;
+};
 
 function asQuery(q: unknown): Record<string, QueryValue> | undefined {
   if (q === undefined || q === null) return undefined;
