@@ -60,6 +60,7 @@ export const searchTools: ToolDefinition[] = [
         query: { type: "string", description: "Search keywords or a phrase.", minLength: 1 },
         limit: { type: "integer", description: "Maximum results to return. Default 10, maximum 20.", minimum: 1, maximum: 20, default: 10 },
         types: { type: "array", description: "Optional result type filter, for example docx, wiki, sheet or bitable.", items: { type: "string" }, maxItems: 10 },
+        page_token: { type: "string", description: "Optional continuation token returned by a previous search." },
       },
       required: ["query"],
       additionalProperties: false,
@@ -72,6 +73,7 @@ export const searchTools: ToolDefinition[] = [
       const limit = clampInt(args.limit, 1, 20, 10);
       const types = Array.isArray(args.types) ? args.types.map((v: unknown) => String(v).trim()).filter(Boolean) : [];
       const body: Record<string, unknown> = { query, page_size: limit, doc_filter: {}, wiki_filter: {} };
+      if (typeof args.page_token === "string" && args.page_token.trim()) body.page_token = args.page_token.trim();
       if (types.length) {
         body.doc_filter = { doc_types: types };
         body.wiki_filter = { obj_types: types };

@@ -40,7 +40,7 @@ describe("lark_calendar tools", () => {
         expect(req.body).toEqual({
           attendees: [
             { type: "user", user_id: "ou_a" },
-            { type: "user", email: "a@example.com" },
+            { type: "third_party", third_party_email: "a@example.com" },
             { type: "chat", chat_id: "oc_b" },
           ],
           need_notification: true,

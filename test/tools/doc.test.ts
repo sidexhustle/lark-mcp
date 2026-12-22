@@ -35,11 +35,11 @@ describe("lark_doc_create", () => {
 });
 
 describe("lark_doc_update", () => {
-  it("appends Markdown with block_insert_after", async () => {
+  it("appends Markdown with the append command", async () => {
     const lark = new FakeLark().on("PUT", "/open-apis/docs_ai/v1/documents/Dx123456789", () => ({ status: "success" }));
     const tool = docTools.find((t) => t.name === "lark_doc_update")!;
     const res = await tool.handler({ id: "Dx123456789", markdown: "More", mode: "append" }, lark.ctx());
-    expect(lark.calls[0]?.body).toEqual({ format: "markdown", command: "block_insert_after", block_id: "-1", content: "More" });
+    expect(lark.calls[0]?.body).toEqual({ format: "markdown", command: "append", content: "More" });
     expect(res.structuredContent).toMatchObject({ document_id: "Dx123456789", url: "https://www.larksuite.com/docx/Dx123456789" });
   });
 

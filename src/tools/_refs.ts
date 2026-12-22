@@ -66,6 +66,16 @@ export interface WikiNode {
 
 /** Resolves a wiki node token to the underlying object (docx, sheet, bitable, ...). */
 export async function resolveWikiNode(lark: LarkApi, nodeToken: string): Promise<WikiNode> {
+  const nodeByToken = await lark.request<{ node?: WikiNode } | WikiNode>({
+    method: "GET",
+    path: "/open-apis/wiki/v2/spaces/node_by_token",
+    query: { token: nodeToken },
+  }).catch(() => undefined);
+  if (nodeByToken) {
+    const data = nodeByToken.data as { node?: WikiNode } | WikiNode;
+    const node = ("node" in data && data.node) ? data.node : data as WikiNode;
+    if (node?.node_token || node?.obj_token || node?.space_id) return node;
+  }
   const res = await lark.request<{ node: WikiNode }>({
     method: "GET",
     path: "/open-apis/wiki/v2/spaces/get_node",
