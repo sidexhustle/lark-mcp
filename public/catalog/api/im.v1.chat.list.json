@@ -1,0 +1,1 @@
+{"name":"im.v1.chat.list","method":"GET","path":"/open-apis/im/v1/chats","description":"Obtain groups where the user or bot is a member - Get the list of groups where the user or bot repre","identities":["bot","user"],"query":{}}

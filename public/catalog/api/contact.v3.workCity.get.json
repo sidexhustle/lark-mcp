@@ -1,0 +1,1 @@
+{"name":"contact.v3.workCity.get","method":"GET","path":"/open-apis/contact/v3/work_cities/:work_city_id","description":"Call this interface to obtain the information of a specified work city, including the work city's ID","identities":["bot","user"],"path_params":{}}

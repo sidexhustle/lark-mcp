@@ -1,0 +1,1 @@
+{"name":"hire.v1.terminationReason.list","method":"GET","path":"/open-apis/hire/v1/termination_reasons","description":"Get the reason for terminating delivery - Gets the default application termination reason in the sys","identities":["bot"],"query":{}}

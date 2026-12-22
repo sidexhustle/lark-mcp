@@ -1,17 +1,8 @@
 import type { JsonSchema, ToolDefinition, ToolContext } from "../mcp/types";
 import { compact, clampInt, ok, ToolInputError, truncate } from "./_shared";
 
-type ApiIndexRow = [string, string, string, string, string[]];
-/** [title, url] in v1 indexes, [title, url suffix relative to `doc_base`] in v2. */
-type DocIndexRow = [string, string, ...string[]];
-interface CatalogIndex {
-  v: number;
-  source: string;
-  doc_base?: string;
-  apis: ApiIndexRow[];
-  docs: DocIndexRow[];
-}
 interface ApiDetail {
+  name?: string;
   method: string;
   path: string;
   description: string;
@@ -21,92 +12,80 @@ interface ApiDetail {
   body?: JsonSchema;
 }
 
-interface PreparedApi {
-  row: ApiIndexRow;
-  /** Lower-cased name wrapped in dots: ".im.v1.message.create." (segment test = includes(".word.")). */
-  name: string;
-  /** Lower-cased path with a trailing slash: "/open-apis/im/v1/messages/". */
-  path: string;
-  title: string;
-  desc: string;
-  /** name + path + description, for a cheap candidate pre-filter. */
-  all: string;
-  core: boolean;
-}
-interface PreparedDoc {
-  title: string;
+/**
+ * A TSV catalog held as one string. Searching scans the lower-cased copy with native `indexOf`
+ * and parses only the matching lines, which keeps cold-isolate CPU low (no JSON.parse of the
+ * whole catalog, no per-row objects).
+ */
+interface Corpus {
+  /** Original text with a leading "\n" so every line starts after a newline. */
+  text: string;
   lower: string;
-  url: string;
-  server: boolean;
+  /** Start offset (in `text`) of each line. */
+  starts: number[];
 }
-interface PreparedIndex {
-  apis: PreparedApi[];
-  docs: PreparedDoc[];
-}
+
+const DOC_BASE = "https://open.larksuite.com/document/";
 
 // Frequently used business domains get a small ranking prior.
 const CORE_PROJECTS = new Set(["im", "contact", "calendar", "docx", "drive", "wiki", "task", "bitable", "sheets", "approval", "search", "vc", "minutes", "attendance", "okr", "board", "authen"]);
 
-// Parsed once per isolate and per asset reader (the MCP layer reuses one reader per isolate).
-const indexCache = new WeakMap<object, Promise<PreparedIndex>>();
+// Cached per isolate and per asset reader (the MCP layer reuses one reader per isolate).
+const corpusCache = new WeakMap<object, Map<string, Promise<Corpus>>>();
 
-function prepare(index: CatalogIndex): PreparedIndex {
-  const base = index.doc_base ?? "";
-  return {
-    apis: index.apis.map((row) => {
-      const lowerName = row[0].toLowerCase();
-      const desc = row[3].toLowerCase();
-      const cut = desc.indexOf(" - ");
-      const name = `.${lowerName}.`;
-      const path = `${row[2].toLowerCase()}/`;
-      return {
-        row,
-        name,
-        path,
-        title: cut >= 0 ? desc.slice(0, cut) : desc,
-        desc,
-        all: `${name} ${path} ${desc}`,
-        core: CORE_PROJECTS.has(lowerName.slice(0, lowerName.indexOf("."))),
-      };
-    }),
-    docs: index.docs.map((row) => {
-      const url = base + row[1];
-      return { title: row[0], lower: row[0].toLowerCase(), url, server: url.includes("/server-docs/") };
-    }),
-  };
-}
-
-const projectCache = new WeakMap<object, Map<string, Promise<Record<string, ApiDetail> | null>>>();
-
-/** Per-project API details, cached per isolate. */
-function loadProject(ctx: ToolContext, project: string): Promise<Record<string, ApiDetail> | null> {
+function loadCorpus(ctx: ToolContext, file: "apis" | "docs"): Promise<Corpus> {
   const reader = ctx.assets as unknown as object;
-  let byProject = projectCache.get(reader);
-  if (!byProject) {
-    byProject = new Map();
-    projectCache.set(reader, byProject);
+  let files = corpusCache.get(reader);
+  if (!files) {
+    files = new Map();
+    corpusCache.set(reader, files);
   }
-  let pending = byProject.get(project);
+  let pending = files.get(file);
   if (!pending) {
-    pending = ctx.assets.fetch(`/catalog/apis/${project}.json`).then(async (response) => (response.ok ? ((await response.json()) as Record<string, ApiDetail>) : null));
-    pending.catch(() => byProject!.delete(project));
-    byProject.set(project, pending);
+    pending = ctx.assets.fetch(`/catalog/${file}.tsv`).then(async (response) => {
+      if (!response.ok) throw new Error(`Catalog unavailable (HTTP ${response.status})`);
+      const text = `\n${(await response.text()).replace(/\n+$/, "")}`;
+      const starts: number[] = [];
+      for (let i = text.indexOf("\n"); i !== -1; i = text.indexOf("\n", i + 1)) starts.push(i + 1);
+      return { text, lower: text.toLowerCase(), starts };
+    });
+    pending.catch(() => files!.delete(file));
+    files.set(file, pending);
   }
   return pending;
 }
 
-async function loadIndex(ctx: ToolContext): Promise<PreparedIndex> {
-  const reader = ctx.assets as unknown as object;
-  let pending = indexCache.get(reader);
-  if (!pending) {
-    pending = ctx.assets.fetch("/catalog/index.json").then(async (response) => {
-      if (!response.ok) throw new Error(`Catalog index unavailable (HTTP ${response.status})`);
-      return prepare((await response.json()) as CatalogIndex);
-    });
-    pending.catch(() => indexCache.delete(reader));
-    indexCache.set(reader, pending);
+function lineAt(c: Corpus, row: number): string {
+  const start = c.starts[row]!;
+  const end = row + 1 < c.starts.length ? c.starts[row + 1]! - 1 : c.text.length;
+  return c.text.slice(start, end);
+}
+
+/** Index of the line containing `offset`. */
+function rowOf(c: Corpus, offset: number): number {
+  let lo = 0;
+  let hi = c.starts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (c.starts[mid]! <= offset) lo = mid;
+    else hi = mid - 1;
   }
-  return await pending;
+  return lo;
+}
+
+/** Rows containing any of the given strings, found with native indexOf over the whole corpus. */
+function candidateRows(c: Corpus, needles: string[]): Set<number> {
+  const rows = new Set<number>();
+  for (const needle of needles) {
+    let i = c.lower.indexOf(needle);
+    while (i !== -1) {
+      const row = rowOf(c, i);
+      rows.add(row);
+      const next = row + 1 < c.starts.length ? c.starts[row + 1]! : c.lower.length;
+      i = c.lower.indexOf(needle, next);
+    }
+  }
+  return rows;
 }
 
 const STOP_WORDS = new Set(["a", "an", "the", "to", "of", "for", "in", "on", "by", "and", "or", "with", "api", "lark", "feishu", "open", "apis", "v1", "v2", "v3", "v4", "v5", "v6"]);
@@ -122,29 +101,36 @@ function forms(word: string): string[] {
   return word.length > 3 && word.endsWith("s") ? [word, word.slice(0, -1)] : [word];
 }
 
-function scoreApi(api: PreparedApi, wordForms: string[][], phrase: string, dotted: string, slashed: string): number {
-  let candidate = false;
-  for (const fs of wordForms) {
-    for (const f of fs) {
-      if (api.all.includes(f)) {
-        candidate = true;
-        break;
-      }
-    }
-    if (candidate) break;
-  }
-  if (!candidate) return 0;
+interface ApiRow {
+  name: string;
+  method: string;
+  path: string;
+  identities: string[];
+  description: string;
+}
+
+function parseApiLine(line: string): ApiRow {
+  const [name = "", method = "", path = "", identities = "", description = ""] = line.split("\t");
+  return { name, method, path, identities: identities ? identities.split(",") : [], description };
+}
+
+function scoreApi(api: ApiRow, wordForms: string[][], phrase: string, dotted: string, slashed: string): number {
+  const name = `.${api.name.toLowerCase()}.`;
+  const path = `${api.path.toLowerCase()}/`;
+  const desc = api.description.toLowerCase();
+  const cut = desc.indexOf(" - ");
+  const title = cut >= 0 ? desc.slice(0, cut) : desc;
   let score = 0;
   let matched = 0;
   for (const fs of wordForms) {
     let best = 0;
     for (const word of fs) {
-      if (api.name.includes(`.${word}.`)) best = Math.max(best, 6);
-      else if (api.name.includes(word)) best = Math.max(best, 4);
-      if (api.path.includes(`/${word}/`) || api.path.includes(`/${word}s/`)) best = Math.max(best, 5);
-      else if (api.path.includes(word)) best = Math.max(best, 3);
-      if (api.title.includes(word)) best = Math.max(best, 4);
-      else if (api.desc.includes(word)) best = Math.max(best, 2);
+      if (name.includes(`.${word}.`)) best = Math.max(best, 6);
+      else if (name.includes(word)) best = Math.max(best, 4);
+      if (path.includes(`/${word}/`) || path.includes(`/${word}s/`)) best = Math.max(best, 5);
+      else if (path.includes(word)) best = Math.max(best, 3);
+      if (title.includes(word)) best = Math.max(best, 4);
+      else if (desc.includes(word)) best = Math.max(best, 2);
     }
     if (best > 0) matched++;
     score += best;
@@ -152,12 +138,18 @@ function scoreApi(api: PreparedApi, wordForms: string[][], phrase: string, dotte
   if (matched === 0) return 0;
   score *= 0.5 + matched / wordForms.length;
   if (wordForms.length > 1) {
-    if (api.title === phrase) score += 10;
-    else if (api.title.includes(phrase) || api.desc.includes(phrase)) score += 5;
+    if (title === phrase) score += 10;
+    else if (title.includes(phrase) || desc.includes(phrase)) score += 5;
   }
-  if (api.name.endsWith(`.${dotted}.`) || api.path.includes(slashed)) score += 8;
-  if (api.core) score += 2;
+  if (name.endsWith(`.${dotted}.`) || path.includes(slashed)) score += 8;
+  if (CORE_PROJECTS.has(api.name.slice(0, api.name.indexOf(".")))) score += 2;
   return score;
+}
+
+/** Finds the catalog line for an exact API name. */
+function findApi(c: Corpus, name: string): ApiRow | null {
+  const i = c.text.indexOf(`\n${name}\t`);
+  return i === -1 ? null : parseApiLine(lineAt(c, rowOf(c, i + 1)));
 }
 
 function placeholder(schema: JsonSchema | undefined): unknown {
@@ -237,7 +229,7 @@ export const catalogTools: ToolDefinition[] = [
     name: "lark_api_search",
     title: "Search Lark Open API catalog",
     description:
-      "Searches the bundled Lark/Feishu Open API catalog and documentation index. Returns ranked API names, methods, paths, descriptions and user/bot identities. Workflow: search here, inspect one API with lark_api_describe, then call it with lark_api_read for GET or lark_api_write for other methods. Identities indicate whether user access, bot access, or both are supported.",
+      "Searches the bundled catalog of 1,271 Lark/Feishu Open APIs and the English documentation index. Returns ranked API names, methods, paths, descriptions and user/bot identities. Workflow: search here, inspect one API with lark_api_describe, then call it with lark_api_read for GET or lark_api_write for other methods. Identities indicate whether user access, bot access, or both are supported.",
     inputSchema: {
       type: "object",
       properties: {
@@ -255,33 +247,38 @@ export const catalogTools: ToolDefinition[] = [
       if (!query) throw new ToolInputError("query is required and cannot be empty.");
       const limit = clampInt(args.limit, 1, 30, 10);
       const includeDocs = args.include_docs !== false;
-      const index = await loadIndex(ctx);
       const words = tokens(query);
       if (!words.length) throw new ToolInputError("query must contain letters or numbers.");
       const phrase = words.join(" ");
       const dotted = words.join(".");
       const slashed = words.join("/");
       const wordForms = words.map(forms);
+      const needles = [...new Set(wordForms.flat())];
 
-      const apis = words.length
-        ? index.apis
-            .map((api) => ({ row: api.row, score: scoreApi(api, wordForms, phrase, dotted, slashed) }))
-            .filter((item) => item.score > 0)
-            .sort((a, b) => b.score - a.score || a.row[0].localeCompare(b.row[0]))
-            .slice(0, limit)
-            .map(({ row }) => ({ name: row[0], method: row[1], path: row[2], description: row[3], identities: row[4] }))
-        : [];
+      const corpus = await loadCorpus(ctx, "apis");
+      const apis = [...candidateRows(corpus, needles)]
+        .map((row) => {
+          const api = parseApiLine(lineAt(corpus, row));
+          return { api, score: scoreApi(api, wordForms, phrase, dotted, slashed) };
+        })
+        .filter((item) => item.score > 0)
+        .sort((a, b) => b.score - a.score || a.api.name.localeCompare(b.api.name))
+        .slice(0, limit)
+        .map(({ api }) => api);
 
       const docs: Array<{ title: string; url: string }> = [];
       if (includeDocs) {
-        const matches = index.docs
-          .map((doc) => {
+        const docCorpus = await loadCorpus(ctx, "docs");
+        const matches = [...candidateRows(docCorpus, needles)]
+          .map((row) => {
+            const [title = "", suffix = ""] = lineAt(docCorpus, row).split("\t");
+            const lower = title.toLowerCase();
             let matched = 0;
-            for (const fs of wordForms) if (fs.some((f) => doc.lower.includes(f))) matched++;
+            for (const fs of wordForms) if (fs.some((f) => lower.includes(f))) matched++;
             let score = matched === 0 ? 0 : matched * (0.5 + matched / wordForms.length);
-            if (score > 0 && doc.lower === phrase) score += 3;
-            if (score > 0 && doc.server) score += 0.5;
-            return { title: doc.title, url: doc.url, score };
+            if (score > 0 && lower === phrase) score += 3;
+            if (score > 0 && suffix.startsWith("server-docs/")) score += 0.5;
+            return { title, url: DOC_BASE + suffix, score };
           })
           .filter((doc) => doc.score > 0)
           .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
@@ -324,11 +321,11 @@ export const catalogTools: ToolDefinition[] = [
       }
 
       const name = String(args.name).trim();
-      const index = await loadIndex(ctx);
-      const found = index.apis.find((api) => api.row[0] === name);
+      if (!/^[A-Za-z0-9_.]{3,120}$/.test(name)) throw new ToolInputError(`Invalid API name '${name}'. Use lark_api_search to find an exact API name.`);
+      const found = findApi(await loadCorpus(ctx, "apis"), name);
       if (!found) throw new ToolInputError(`Unknown API name '${name}'. Use lark_api_search to find an exact API name.`);
-      const details = await loadProject(ctx, name.split(".")[0] ?? "");
-      const detail = details?.[name];
+      const response = await ctx.assets.fetch(`/catalog/api/${name}.json`);
+      const detail = response.ok ? ((await response.json()) as ApiDetail) : null;
       if (!detail) throw new ToolInputError(`Unknown API name '${name}'. Use lark_api_search to find an exact API name.`);
       return ok(compact({
         name,

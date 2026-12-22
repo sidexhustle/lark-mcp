@@ -1,0 +1,1 @@
+{"name":"corehr.v1.nationalIdType.get","method":"GET","path":"/open-apis/corehr/v1/national_id_types/:national_id_type_id","description":"Get national ID type - Obtain national ID type information with ID","identities":["bot"],"path_params":{"type":"object","properties":{"national_id_type_id":{"type":"string","description":"Type ID"}},"required":["national_id_type_id"]}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v1.offboarding.query","method":"POST","path":"/open-apis/corehr/v1/offboardings/query","description":"Query the list of reasons for employees offboarding - This interface is used to query the option inf","identities":["bot"],"body":{}}

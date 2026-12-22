@@ -1,0 +1,1 @@
+{"name":"drive.v1.file.list","method":"GET","path":"/open-apis/drive/v1/files","description":"Get the list of files under the specified folder in the user's cloud space. List item types include ","identities":["bot","user"],"query":{}}

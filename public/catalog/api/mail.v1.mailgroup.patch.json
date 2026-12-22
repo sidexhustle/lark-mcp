@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroup.patch","method":"PATCH","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id","description":"Modify Some Information Of Mail Group - Updates some fields of a mailing list. The fields not specif","identities":["bot"],"path_params":{},"body":{}}

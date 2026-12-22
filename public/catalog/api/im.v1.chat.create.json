@@ -1,0 +1,1 @@
+{"name":"im.v1.chat.create","method":"POST","path":"/open-apis/im/v1/chats","description":"Create a group - Create a group chat. When creating a group chat, you can set the group avatar, grou","identities":["bot"],"query":{},"body":{}}

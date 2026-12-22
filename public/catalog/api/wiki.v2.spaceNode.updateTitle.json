@@ -1,0 +1,1 @@
+{"name":"wiki.v2.spaceNode.updateTitle","method":"POST","path":"/open-apis/wiki/v2/spaces/:space_id/nodes/:node_token/update_title","description":"Update title - This interface is used for updating node title","identities":["bot","user"],"path_params":{},"body":{"type":"object","properties":{"title":{"type":"string","description":"New title of the node"}},"required":["title"]}}

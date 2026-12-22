@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheet.patch","method":"PATCH","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token","description":"This interface is used to modify the properties of the spreadsheet. Currently, modifying spreadsheet","identities":["bot","user"],"path_params":{},"body":{}}

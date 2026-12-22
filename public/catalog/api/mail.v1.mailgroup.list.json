@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroup.list","method":"GET","path":"/open-apis/mail/v1/mailgroups","description":"Obtain Mailing Lists In Batch - Obtains mailing lists by pages","identities":["bot"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupManager.batchCreate","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/managers/batch_create","description":"Create Mailing List Managers In Batch - Adds managers to a mailing list","identities":["bot"],"path_params":{},"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"hire.v1.jobType.list","method":"GET","path":"/open-apis/hire/v1/job_types","description":"Obtain a list of job categories preset by the recruitment system, which can be used to operate posit","identities":["bot"],"query":{}}

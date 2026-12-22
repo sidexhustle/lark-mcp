@@ -1,0 +1,1 @@
+{"name":"corehr.v2.preHire.patch","method":"PATCH","path":"/open-apis/corehr/v2/pre_hires/:pre_hire_id","description":"update prehire (recommend) - update the value of prehire object","identities":["bot"],"path_params":{"type":"object","properties":{"pre_hire_id":{"type":"string","description":"prehireID"}},"required":["pre_hire_id"]},"body":{}}

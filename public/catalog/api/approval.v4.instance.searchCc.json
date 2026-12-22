@@ -1,0 +1,1 @@
+{"name":"approval.v4.instance.searchCc","method":"POST","path":"/open-apis/approval/v4/instances/search_cc","description":"The interface queries the qualified review cc list in the review system through different conditions","identities":["bot"],"query":{},"body":{}}

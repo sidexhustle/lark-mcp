@@ -1,0 +1,1 @@
+{"name":"calendar.v4.exchangeBinding.create","method":"POST","path":"/open-apis/calendar/v4/exchange_bindings","description":"Synchronize Exchange calendar information - Bind Exchange account to Feishu account - Call this inte","identities":["user"],"query":{},"body":{}}

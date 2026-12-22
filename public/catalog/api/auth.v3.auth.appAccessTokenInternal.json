@@ -1,0 +1,1 @@
+{"name":"auth.v3.auth.appAccessTokenInternal","method":"POST","path":"/open-apis/auth/v3/app_access_token/internal","description":"Get Access Tokens - Get custom app app_access_token","identities":[],"body":{"type":"object","properties":{"app_id":{"type":"string"},"app_secret":{"type":"string"}},"required":["app_id","app_secret"]}}

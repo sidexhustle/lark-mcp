@@ -1,0 +1,1 @@
+{"name":"acs.v1.user.list","method":"GET","path":"/open-apis/acs/v1/users","description":"User Management - Get user list","identities":["bot"],"query":{}}

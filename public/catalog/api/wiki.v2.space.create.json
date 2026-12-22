@@ -1,0 +1,1 @@
+{"name":"wiki.v2.space.create","method":"POST","path":"/open-apis/wiki/v2/spaces","description":"Create Wiki space - This interface is used to create a Wiki space","identities":["user"],"body":{}}

@@ -1,0 +1,1 @@
+{"name":"hire.v1.interviewFeedbackForm.list","method":"GET","path":"/open-apis/hire/v1/interview_feedback_forms","description":"Get Interview Feedback Form Details - Retrieve detailed information of the interview feedback form b","identities":["bot"],"query":{}}

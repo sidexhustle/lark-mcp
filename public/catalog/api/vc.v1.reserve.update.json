@@ -1,0 +1,1 @@
+{"name":"vc.v1.reserve.update","method":"PUT","path":"/open-apis/vc/v1/reserves/:reserve_id","description":"Update a schedule - Updates a schedule","identities":["bot","user"],"path_params":{},"query":{},"body":{}}

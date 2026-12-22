@@ -1,0 +1,1 @@
+{"name":"hire.v1.talent.get","method":"GET","path":"/open-apis/hire/v1/talents/:talent_id","description":"Get talent V1 - Get talent by ID","identities":["bot"],"path_params":{"type":"object","properties":{"talent_id":{"type":"string","description":"Talent ID , which can be queried through the [Get talent list] interface"}},"required":["talent_id"]},"query":{}}

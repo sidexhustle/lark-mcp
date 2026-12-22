@@ -1,0 +1,1 @@
+{"name":"contact.v3.department.delete","method":"DELETE","path":"/open-apis/contact/v3/departments/:department_id","description":"Delete a department - Call this interface to delete the specified department from the contacts","identities":["bot"],"path_params":{},"query":{}}

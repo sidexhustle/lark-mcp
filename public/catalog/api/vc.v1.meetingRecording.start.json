@@ -1,0 +1,1 @@
+{"name":"vc.v1.meetingRecording.start","method":"PATCH","path":"/open-apis/vc/v1/meetings/:meeting_id/recording/start","description":"Video Conferencing-Meeting record-Start recording-Start recording in a meeting.","identities":["user"],"path_params":{},"body":{}}

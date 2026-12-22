@@ -1,0 +1,1 @@
+{"name":"acs.v1.ruleExternal.delete","method":"DELETE","path":"/open-apis/acs/v1/rule_external","description":"Delete rule - rule delete","identities":["user"],"query":{"type":"object","properties":{"rule_id":{"type":"string"}},"required":["rule_id"]}}

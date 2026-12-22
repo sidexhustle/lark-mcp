@@ -1,0 +1,1 @@
+{"name":"im.v1.chatMenuTree.get","method":"GET","path":"/open-apis/im/v1/chats/:chat_id/menu_tree","description":"Get chat menus - Get the chat menu information in the specified group, including the names, jump lin","identities":["bot"],"path_params":{}}

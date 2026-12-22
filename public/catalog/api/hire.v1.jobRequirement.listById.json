@@ -1,0 +1,1 @@
+{"name":"hire.v1.jobRequirement.listById","method":"POST","path":"/open-apis/hire/v1/job_requirements/search","description":"Obtain recruitment demand information according to \"Recruitment Demand ID\", support batch inquiry","identities":["bot"],"query":{},"body":{}}

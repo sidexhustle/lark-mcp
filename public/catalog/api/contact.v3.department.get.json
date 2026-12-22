@@ -1,0 +1,1 @@
+{"name":"contact.v3.department.get","method":"GET","path":"/open-apis/contact/v3/departments/:department_id","description":"Obtain single department information - Call this interface to obtain information about a single depa","identities":["bot","user"],"path_params":{},"query":{}}

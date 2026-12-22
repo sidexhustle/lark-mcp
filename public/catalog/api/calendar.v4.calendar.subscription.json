@@ -1,0 +1,1 @@
+{"name":"calendar.v4.calendar.subscription","method":"POST","path":"/open-apis/calendar/v4/calendars/subscription","description":"Call this interface to subscribe the current user identity to the [Calendar Change Event]","identities":["user"]}

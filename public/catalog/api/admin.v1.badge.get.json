@@ -1,0 +1,1 @@
+{"name":"admin.v1.badge.get","method":"GET","path":"/open-apis/admin/v1/badges/:badge_id","description":"Get the badge detail - You can query the detail of the badge through this API","identities":["bot"],"path_params":{"type":"object","properties":{"badge_id":{"type":"string","description":"Badge id"}},"required":["badge_id"]}}

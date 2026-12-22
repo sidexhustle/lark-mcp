@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailboxMember.delete","method":"DELETE","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id/members/:member_id","description":"Delete A Public Mailbox Member - Deletes a member of a public mailbox","identities":["bot"],"path_params":{}}

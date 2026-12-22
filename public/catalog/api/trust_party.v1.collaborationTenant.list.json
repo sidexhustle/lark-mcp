@@ -1,0 +1,1 @@
+{"name":"trust_party.v1.collaborationTenant.list","method":"GET","path":"/open-apis/trust_party/v1/collaboration_tenants","description":"Query a list of trusted parties visible to the user. When using the user_access_token, the permissio","identities":["bot","user"],"query":{}}

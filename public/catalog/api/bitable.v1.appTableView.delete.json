@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appTableView.delete","method":"DELETE","path":"/open-apis/bitable/v1/apps/:app_token/tables/:table_id/views/:view_id","description":"Delete View - Delete views from data tables","identities":["bot","user"],"path_params":{}}

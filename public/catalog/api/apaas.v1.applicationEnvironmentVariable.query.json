@@ -1,0 +1,1 @@
+{"name":"apaas.v1.applicationEnvironmentVariable.query","method":"POST","path":"/open-apis/apaas/v1/applications/:namespace/environment_variables/query","description":"Query a list of environment variables in an app built on Feishu aPaaS","identities":["bot"],"path_params":{"type":"object","properties":{"namespace":{"type":"string"}},"required":["namespace"]},"body":{}}

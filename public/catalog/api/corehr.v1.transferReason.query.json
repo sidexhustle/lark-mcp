@@ -1,0 +1,1 @@
+{"name":"corehr.v1.transferReason.query","method":"GET","path":"/open-apis/corehr/v1/transfer_reasons/query","description":"Get a list of reasons for the change - Get a list of reasons for the change","identities":["bot"],"query":{}}

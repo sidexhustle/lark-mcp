@@ -1,0 +1,1 @@
+{"name":"apaas.v1.applicationObject.search","method":"POST","path":"/open-apis/apaas/v1/applications/:namespace/objects/search","description":"Searches recourds in app","identities":["bot"],"path_params":{"type":"object","properties":{"namespace":{"type":"string"}},"required":["namespace"]},"body":{}}

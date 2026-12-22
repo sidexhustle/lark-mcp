@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupAlias.create","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/aliases","description":"Create A Mailing List Alias - Creates a mailing list alias","identities":["bot"],"path_params":{},"body":{}}

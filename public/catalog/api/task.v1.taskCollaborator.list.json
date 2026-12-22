@@ -1,0 +1,1 @@
+{"name":"task.v1.taskCollaborator.list","method":"GET","path":"/open-apis/task/v1/tasks/:task_id/collaborators","description":"Obtain a collaborator list - This API is used to obtain a task list. The result can be displayed by ","identities":["bot","user"],"path_params":{},"query":{}}

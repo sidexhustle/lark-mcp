@@ -1,0 +1,1 @@
+{"name":"okr.v1.periodRule.list","method":"GET","path":"/open-apis/okr/v1/period_rules","description":"Get OKR period rules - Get a list of periodic rules for your tenant","identities":["bot"]}

@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailbox.update","method":"PUT","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id","description":"Modify All Information Of Public Mailbox - Updates all information of a public mailbox","identities":["bot"],"path_params":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appRole.delete","method":"DELETE","path":"/open-apis/bitable/v1/apps/:app_token/roles/:role_id","description":"Delete role - Delete a role","identities":["bot","user"],"path_params":{}}

@@ -2,22 +2,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { catalogTools } from "../../src/tools/catalog";
 import { FakeLark } from "../helpers/fake-lark";
 
-const indexFixture = {
-  v: 1,
-  source: "test",
-  apis: [
-    ["im.v1.message.create", "POST", "/open-apis/im/v1/messages", "Send a message to a user or group chat", ["bot"]],
-    ["im.v1.message.list", "GET", "/open-apis/im/v1/messages", "List messages in a chat", ["user", "bot"]],
-    ["calendar.v4.event.create", "POST", "/open-apis/calendar/v4/calendars/:calendar_id/events", "Create a calendar event", ["user"]],
-  ],
-  docs: [
-    ["Send messages", "https://open.larksuite.com/document/server-docs/im-v1/message/create", "messaging"],
-    ["Create calendar event", "https://open.larksuite.com/document/server-docs/calendar-v4/event/create", "calendar"],
-  ],
-};
+// Catalog fixtures in the generated TSV format (see scripts/build-catalog.mjs).
+const apisTsv = [
+  ["calendar.v4.event.create", "POST", "/open-apis/calendar/v4/calendars/:calendar_id/events", "user", "Create a calendar event"],
+  ["im.v1.message.create", "POST", "/open-apis/im/v1/messages", "bot", "Send message - Send a message to a user or group chat"],
+  ["im.v1.message.list", "GET", "/open-apis/im/v1/messages", "bot,user", "List messages in a chat"],
+].map((r) => r.join("\t")).join("\n") + "\n";
+const docsTsv = [
+  ["Create calendar event", "server-docs/calendar-v4/event/create"],
+  ["Send messages", "server-docs/im-v1/message/create"],
+].map((r) => r.join("\t")).join("\n") + "\n";
 
 const apiFixture = {
   "im.v1.message.create": {
+    name: "im.v1.message.create",
     method: "POST",
     path: "/open-apis/im/v1/messages",
     description: "Send a message to a user or group chat",
@@ -55,19 +53,23 @@ afterEach(() => {
 describe("lark_api_search", () => {
   it("ranks name and path matches above description matches and applies limits", async () => {
     const lark = new FakeLark();
-    const ctx = lark.ctx({
-      "/catalog/index.json": indexFixture,
-      "/catalog/apis/im.json": apiFixture,
-    });
+    const ctx = lark.ctx({ "/catalog/apis.tsv": apisTsv, "/catalog/docs.tsv": docsTsv });
     const res = await tools().search.handler({ query: "im/v1/messages", limit: 2 }, ctx);
     const data = res.structuredContent as any;
     expect(data.apis[0].name).toBe("im.v1.message.create");
     expect(data.apis.length).toBe(2);
   });
 
+  it("ranks a title match above incidental matches and returns doc pages", async () => {
+    const ctx = new FakeLark().ctx({ "/catalog/apis.tsv": apisTsv, "/catalog/docs.tsv": docsTsv });
+    const data = (await tools().search.handler({ query: "send message" }, ctx)).structuredContent as any;
+    expect(data.apis[0]).toEqual({ name: "im.v1.message.create", method: "POST", path: "/open-apis/im/v1/messages", identities: ["bot"], description: "Send message - Send a message to a user or group chat" });
+    expect(data.docs[0]).toEqual({ title: "Send messages", url: "https://open.larksuite.com/document/server-docs/im-v1/message/create" });
+  });
+
   it("defaults and caps limits", async () => {
     const lark = new FakeLark();
-    const ctx = lark.ctx({ "/catalog/index.json": indexFixture });
+    const ctx = lark.ctx({ "/catalog/apis.tsv": apisTsv });
     const res = await tools().search.handler({ query: "message", limit: 99, include_docs: false }, ctx);
     const data = res.structuredContent as any;
     expect(data.apis.length).toBeLessThanOrEqual(30);
@@ -77,8 +79,8 @@ describe("lark_api_describe", () => {
   it("returns schemas and a ready-to-adapt call example", async () => {
     const lark = new FakeLark();
     const ctx = lark.ctx({
-      "/catalog/index.json": indexFixture,
-      "/catalog/apis/im.json": apiFixture,
+      "/catalog/apis.tsv": apisTsv,
+      "/catalog/api/im.v1.message.create.json": apiFixture["im.v1.message.create"],
     });
     const res = await tools().describe.handler({ name: "im.v1.message.create" }, ctx);
     expect(res.structuredContent).toMatchObject({
@@ -99,10 +101,15 @@ describe("lark_api_describe", () => {
 
   it("throws an actionable error for an unknown name", async () => {
     const lark = new FakeLark();
-    const ctx = lark.ctx({ "/catalog/index.json": indexFixture });
+    const ctx = lark.ctx({ "/catalog/apis.tsv": apisTsv });
     await expect(tools().describe.handler({ name: "im.v1.unknown" }, ctx)).rejects.toThrow(
       "Unknown API name",
     );
+  });
+
+  it("rejects names that are not catalog identifiers", async () => {
+    const ctx = new FakeLark().ctx({ "/catalog/apis.tsv": apisTsv });
+    await expect(tools().describe.handler({ name: "../../secret" }, ctx)).rejects.toThrow("Invalid API name");
   });
 
   it("rejects non-allowed doc URLs", async () => {

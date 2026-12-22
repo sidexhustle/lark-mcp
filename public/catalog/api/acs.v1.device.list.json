@@ -1,0 +1,1 @@
+{"name":"acs.v1.device.list","method":"GET","path":"/open-apis/acs/v1/devices","description":"Get device list","identities":["bot"]}

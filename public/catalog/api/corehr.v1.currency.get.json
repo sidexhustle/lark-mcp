@@ -1,0 +1,1 @@
+{"name":"corehr.v1.currency.get","method":"GET","path":"/open-apis/corehr/v1/currencies/:currency_id","description":"Deprecated Version (Not Recommended)-Feishu People-basic data-Currency information-Query single curr","identities":["bot"],"path_params":{"type":"object","properties":{"currency_id":{"type":"string","description":"Currency ID"}},"required":["currency_id"]}}

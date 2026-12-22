@@ -1,0 +1,1 @@
+{"name":"task.v2.task.list","method":"GET","path":"/open-apis/task/v2/tasks","description":"List all tasks of a specific type based on the calling identity. Paging is supported.Currently, only","identities":["user"],"query":{}}

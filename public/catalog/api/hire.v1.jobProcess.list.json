@@ -1,0 +1,1 @@
+{"name":"hire.v1.jobProcess.list","method":"GET","path":"/open-apis/hire/v1/job_processes","description":"Get recruitment process information - Obtain all recruitment process information. Such as \"Process N","identities":["bot"],"query":{}}

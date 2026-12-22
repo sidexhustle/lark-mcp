@@ -1,0 +1,1 @@
+{"name":"corehr.v1.employment.patch","method":"PATCH","path":"/open-apis/corehr/v1/employments/:employment_id","description":"Update employment information - Update employment information","identities":["bot"],"path_params":{"type":"object","properties":{"employment_id":{"type":"string","description":"Employee ID"}},"required":["employment_id"]},"query":{},"body":{}}

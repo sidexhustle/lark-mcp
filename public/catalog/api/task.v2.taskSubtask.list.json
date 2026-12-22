@@ -1,0 +1,1 @@
+{"name":"task.v2.taskSubtask.list","method":"GET","path":"/open-apis/task/v2/tasks/:task_guid/subtasks","description":"Get all subtasks of a task.Paging is supported, and data is returned in the order in which subtasks ","identities":["bot","user"],"path_params":{},"query":{}}

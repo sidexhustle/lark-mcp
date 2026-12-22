@@ -1,0 +1,1 @@
+{"name":"corehr.v2.employeesInternationalAssignment.list","method":"GET","path":"/open-apis/corehr/v2/employees/international_assignments","description":"Employee International Assignment Information - Query International Assignment Information - Query E","identities":["bot"],"query":{}}

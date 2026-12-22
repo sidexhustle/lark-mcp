@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterViewCondition.delete","method":"DELETE","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views/:filter_view_id/conditions/:condition_id","description":"Delete Filter Condition - This API is used to delete filter conditions for a specified column in the","identities":["bot","user"],"path_params":{}}

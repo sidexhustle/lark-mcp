@@ -1,0 +1,1 @@
+{"name":"corehr.v2.jobLevel.batchGet","method":"POST","path":"/open-apis/corehr/v2/job_levels/batch_get","description":"Get job level information in batches according to conditions - This interface supports batch query o","identities":["bot"],"body":{}}

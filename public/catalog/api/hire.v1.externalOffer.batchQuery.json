@@ -1,0 +1,1 @@
+{"name":"hire.v1.externalOffer.batchQuery","method":"POST","path":"/open-apis/hire/v1/external_offers/batch_query","description":"Get candidates - External system information - External offer info - Query external offer list - Acc","identities":["bot"],"query":{},"body":{}}

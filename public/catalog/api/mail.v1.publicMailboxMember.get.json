@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailboxMember.get","method":"GET","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id/members/:member_id","description":"Get A Public Mailbox Member - Obtains the information of a public mailbox member","identities":["bot"],"path_params":{},"query":{}}

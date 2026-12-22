@@ -1,0 +1,1 @@
+{"name":"hire.v1.application.list","method":"GET","path":"/open-apis/hire/v1/applications","description":"Get application list - Get application list by query condition","identities":["bot"],"query":{}}

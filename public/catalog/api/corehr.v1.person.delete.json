@@ -1,0 +1,1 @@
+{"name":"corehr.v1.person.delete","method":"DELETE","path":"/open-apis/corehr/v1/persons/:person_id","description":"Delete personal information - Delete personal information","identities":["bot"],"path_params":{"type":"object","properties":{"person_id":{"type":"string","description":"Person ID to be deleted"}},"required":["person_id"]}}

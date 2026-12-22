@@ -1,0 +1,1 @@
+{"name":"mail.v1.user.query","method":"POST","path":"/open-apis/mail/v1/users/query","description":"Using the query API, you can enter an email address to query the type and status corresponding to th","identities":["bot"],"body":{"type":"object","properties":{"email_list":{"type":"array","items":{"type":"string"},"description":"email list for query"}},"required":["email_list"]}}

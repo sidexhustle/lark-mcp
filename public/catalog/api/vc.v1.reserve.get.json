@@ -1,0 +1,1 @@
+{"name":"vc.v1.reserve.get","method":"GET","path":"/open-apis/vc/v1/reserves/:reserve_id","description":"Obtain a schedule - Obtains details about a schedule","identities":["bot","user"],"path_params":{},"query":{}}

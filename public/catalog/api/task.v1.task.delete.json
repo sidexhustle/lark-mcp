@@ -1,0 +1,1 @@
+{"name":"task.v1.task.delete","method":"DELETE","path":"/open-apis/task/v1/tasks/:task_id","description":"Delete a task - This API is used to delete a task","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_id":{"type":"string","description":"Task ID"}},"required":["task_id"]}}

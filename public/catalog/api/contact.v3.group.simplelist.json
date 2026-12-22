@@ -1,0 +1,1 @@
+{"name":"contact.v3.group.simplelist","method":"GET","path":"/open-apis/contact/v3/group/simplelist","description":"User group - Query the list of user groups - Call this interface to query the list of user groups un","identities":["bot"],"query":{}}

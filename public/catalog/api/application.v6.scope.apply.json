@@ -1,0 +1,1 @@
+{"name":"application.v6.scope.apply","method":"POST","path":"/open-apis/application/v6/scopes/apply","description":"Call this interface to apply to the tenant administrator for the API permissions that need to be rev","identities":["bot"]}

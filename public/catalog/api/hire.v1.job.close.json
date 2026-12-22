@@ -1,0 +1,1 @@
+{"name":"hire.v1.job.close","method":"POST","path":"/open-apis/hire/v1/jobs/:job_id/close","description":"It supports closing positions. After closing, positions will be synchronized offline from the offici","identities":["bot"],"path_params":{"type":"object","properties":{"job_id":{"type":"string","description":"Job ID"}},"required":["job_id"]}}

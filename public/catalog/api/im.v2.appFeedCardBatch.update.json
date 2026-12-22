@@ -1,0 +1,1 @@
+{"name":"im.v2.appFeedCardBatch.update","method":"PUT","path":"/open-apis/im/v2/app_feed_card/batch","description":"Update app feed card - This interface is used to update the avatar, title, preview, label status, bu","identities":["bot"],"query":{},"body":{}}

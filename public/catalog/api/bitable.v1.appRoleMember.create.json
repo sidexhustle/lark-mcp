@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appRoleMember.create","method":"POST","path":"/open-apis/bitable/v1/apps/:app_token/roles/:role_id/members","description":"Create member - Create a member","identities":["bot","user"],"path_params":{},"query":{},"body":{"type":"object","properties":{"member_id":{"type":"string","description":"Member id"}},"required":["member_id"]}}

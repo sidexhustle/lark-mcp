@@ -1,0 +1,1 @@
+{"name":"okr.v1.period.list","method":"GET","path":"/open-apis/okr/v1/periods","description":"Get the OKR cycle list - Get the OKR cycle list","identities":["bot"],"query":{}}

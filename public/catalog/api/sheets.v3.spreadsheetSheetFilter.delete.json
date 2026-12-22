@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilter.delete","method":"DELETE","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter","description":"Delete Filter - This API is used to delete the filter of a sheet","identities":["bot","user"],"path_params":{}}

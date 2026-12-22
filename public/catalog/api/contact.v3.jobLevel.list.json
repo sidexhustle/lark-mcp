@@ -1,0 +1,1 @@
+{"name":"contact.v3.jobLevel.list","method":"GET","path":"/open-apis/contact/v3/job_levels","description":"Call this interface to obtain the job level information of the current tenant, including job level n","identities":["bot"],"query":{}}

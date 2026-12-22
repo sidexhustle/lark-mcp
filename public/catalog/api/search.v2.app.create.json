@@ -1,0 +1,1 @@
+{"name":"search.v2.app.create","method":"POST","path":"/open-apis/search/v2/app","description":"users can search for visible applications by keyword, and the visibility of applications is consiste","identities":["user"],"query":{},"body":{"type":"object","properties":{"query":{"type":"string","description":"Search keywords"}},"required":["query"]}}

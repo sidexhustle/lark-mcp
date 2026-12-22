@@ -1,0 +1,1 @@
+{"name":"approval.v4.approval.unsubscribe","method":"POST","path":"/open-apis/approval/v4/approvals/:approval_code/unsubscribe","description":"After unsubscribing approval_code, you can no longer receive event notifications for the correspondi","identities":["bot"],"path_params":{}}

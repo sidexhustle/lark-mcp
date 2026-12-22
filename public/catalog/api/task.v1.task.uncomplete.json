@@ -1,0 +1,1 @@
+{"name":"task.v1.task.uncomplete","method":"POST","path":"/open-apis/task/v1/tasks/:task_id/uncomplete","description":"This API is used to cancel the \"Completed\" status of a task","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_id":{"type":"string","description":"Task ID"}},"required":["task_id"]}}

@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailbox.get","method":"GET","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id","description":"Obtains public mailbox information","identities":["bot"],"path_params":{}}

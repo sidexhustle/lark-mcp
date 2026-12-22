@@ -1,0 +1,1 @@
+{"name":"bitable.v1.app.update","method":"PUT","path":"/open-apis/bitable/v1/apps/:app_token","description":"Update App Name - Update app information according to app_token","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_token":{"type":"string","description":"Base unique App identifier"}},"required":["app_token"]},"body":{}}

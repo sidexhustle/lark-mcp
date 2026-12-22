@@ -1,0 +1,1 @@
+{"name":"performance.v2.metricTag.list","method":"GET","path":"/open-apis/performance/v2/metric_tags","description":"Get metric tag information - Get metric tag information. Such as the name of the metric tag, the cre","identities":["bot"],"query":{}}

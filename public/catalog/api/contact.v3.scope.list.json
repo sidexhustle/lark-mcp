@@ -1,0 +1,1 @@
+{"name":"contact.v3.scope.list","method":"GET","path":"/open-apis/contact/v3/scopes","description":"Obtain the contacts permission scope - This API is used to obtain the range of contacts data that an","identities":["bot"],"query":{}}

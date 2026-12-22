@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroup.get","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id","description":"Obtains the information of a mailing list","identities":["bot"],"path_params":{}}

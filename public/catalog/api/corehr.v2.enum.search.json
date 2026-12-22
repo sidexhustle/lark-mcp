@@ -1,0 +1,1 @@
+{"name":"corehr.v2.enum.search","method":"POST","path":"/open-apis/corehr/v2/enums/search","description":"Query the enumeration details based on the enumeration's APIName for scenarios like BPM","identities":["bot"],"body":{}}

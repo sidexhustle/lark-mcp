@@ -1,0 +1,1 @@
+{"name":"acs.v1.ruleExternal.get","method":"GET","path":"/open-apis/acs/v1/rule_external","description":"Get rule info - rule info get","identities":["user"],"query":{}}

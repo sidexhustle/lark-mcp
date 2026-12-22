@@ -1,0 +1,1 @@
+{"name":"im.v1.chat.search","method":"GET","path":"/open-apis/im/v1/chats/search","description":"Search for groups visible to a user or bot - Get the list of groups visible to the current identity ","identities":["bot","user"],"query":{}}

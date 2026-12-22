@@ -64,7 +64,12 @@ export class FakeLark implements LarkApi {
   ctx(assets?: Record<string, unknown>): ToolContext {
     const reader: AssetReader = {
       async fetch(path: string) {
-        if (assets && path in assets) return new Response(JSON.stringify(assets[path]), { headers: { "content-type": "application/json" } });
+        if (assets && path in assets) {
+          const value = assets[path];
+          return typeof value === "string"
+            ? new Response(value, { headers: { "content-type": "text/plain; charset=utf-8" } })
+            : new Response(JSON.stringify(value), { headers: { "content-type": "application/json" } });
+        }
         return new Response("not found", { status: 404 });
       },
     };

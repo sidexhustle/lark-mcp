@@ -1,0 +1,1 @@
+{"name":"approval.v4.instance.query","method":"POST","path":"/open-apis/approval/v4/instances/query","description":"The interface queries the list of qualified review instances in the review system through different ","identities":["bot"],"query":{},"body":{}}

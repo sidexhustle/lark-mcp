@@ -1,0 +1,1 @@
+{"name":"corehr.v1.authorization.query","method":"GET","path":"/open-apis/corehr/v1/authorizations/query","description":"User authorization - Batch query user authorization - Batch query the authorization information of a","identities":["bot"],"query":{}}

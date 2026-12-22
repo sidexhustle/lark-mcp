@@ -1,0 +1,1 @@
+{"name":"task.v2.customField.list","method":"GET","path":"/open-apis/task/v2/custom_fields","description":"Get a list of custom fields accessible to the calling identity. If the resource_type and resource_id","identities":["bot","user"],"query":{}}

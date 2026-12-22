@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheet.query","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/query","description":"Get a sheet - This interface is used to get all worksheets and their properties under the spreadshee","identities":["bot","user"],"path_params":{}}

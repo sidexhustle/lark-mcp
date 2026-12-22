@@ -1,0 +1,1 @@
+{"name":"corehr.v2.costCenter.delete","method":"DELETE","path":"/open-apis/corehr/v2/cost_centers/:cost_center_id","description":"delete cost center - Delete cost center records","identities":["bot"],"path_params":{},"body":{"type":"object","properties":{"operation_reason":{"type":"string","description":"Operational reasons"}},"required":["operation_reason"]}}

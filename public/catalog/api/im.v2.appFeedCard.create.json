@@ -1,0 +1,1 @@
+{"name":"im.v2.appFeedCard.create","method":"POST","path":"/open-apis/im/v2/app_feed_card","description":"Create app feed card - The app feed card is a tool that allows applications to directly send message","identities":["bot"],"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"hire.v1.application.getDetail","method":"GET","path":"/open-apis/hire/v1/applications/:application_id/get_detail","description":"Get application detail - Call the interface to obtain the application information and other entity i","identities":["bot"],"path_params":{},"query":{}}

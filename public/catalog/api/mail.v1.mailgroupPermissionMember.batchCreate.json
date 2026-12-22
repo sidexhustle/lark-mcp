@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupPermissionMember.batchCreate","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/permission_members/batch_create","description":"Batch Create Mail Group Permission Members - A single request can add multiple permission members to","identities":["bot"],"path_params":{},"query":{},"body":{}}

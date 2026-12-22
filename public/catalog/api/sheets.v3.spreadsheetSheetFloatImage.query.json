@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFloatImage.query","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/float_images/query","description":"::: noteFor information about floating images, see [Floating image guide]:::This API returns informa","identities":["bot","user"],"path_params":{}}

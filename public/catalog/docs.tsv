@@ -1,0 +1,1316 @@
+1. ISV registration	isv-guides/publish-your-app/step1-complete-the-entry.md
+2	common-capabilities/message-card/message-cards-content/embedded-non-interactive-elements/field.md
+2. Create a store app	isv-guides/publish-your-app/step1-create-a-store-application.md
+3. Fill in app introduction	isv-guides/publish-your-app/step3-fill-in-the-application-introduction.md
+4. Set up payment plans	isv-guides/publish-your-app/step4-set-billing-plans.md
+5. Develop a store app	isv-guides/publish-your-app/step5-develop-store-application.md
+6. Test a store app	isv-guides/publish-your-app/step6-test-the-store-application.md
+7. Release a store app	isv-guides/publish-your-app/step7-publish-the-store-application.md
+Access guide	server-docs/attendance-v1/attendance-development-guidelines.md
+Access to Wiki space information	server-docs/docs/wiki-v2/space/get.md
+Action menu	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/action-menu.md
+Adapt to PC	home/develop-a-gadget-in-5-minutes/adapt-to-pc.md
+Add a Global Comment	server-docs/docs/drive-v1/CommentAPI/create.md
+Add a reaction for a message	server-docs/im-v1/message-reaction/create.md
+Add a reaction for a message	server-docs/im-v1/message-reaction/event/created.md
+Add an existing document to Wiki space	server-docs/docs/wiki-v2/task/move_docs_to_wiki.md
+Add Approved Data in Lark Attendance	server-docs/attendance-v1/Attendance//task/AddApprovalsInLarkAttendance.md
+Add Approved Data in Lark Attendance	server-docs/attendance-v1/user_approval/add-approved-data-in-feishu-attendance2.md
+Add approvers	server-docs/approval-v4/task/approval-task-addsign.md
+Add chat menu	server-docs/group/chat-menu_tree/create.md
+Add chat tab	server-docs/group/chat-tab/create.md
+Add Custom Field To Resource	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/add.md
+Add Dependency	uAjLw4CM/ukTMukTMukTM/task-v2/task/add_dependencies.md
+Add Locked Cells	server-docs/docs/sheets-v3/protect-range/add-locked-cells.md
+Add members to task	uAjLw4CM/ukTMukTMukTM/task-v2/task/add_members.md
+Add New Workforce Types	server-docs/contact-v3/employee_type_enum/events/created.md
+Add permissions	server-docs/docs/drive-v1/permission/permission-member/create.md
+Add reminders to task	uAjLw4CM/ukTMukTMukTM/task-v2/task/add_reminders.md
+Add Rows or Columns	server-docs/docs/sheets-v3/sheet-rowcol/add-rows-or-columns.md
+Add task to tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/task/add_tasklist.md
+Add Tasklist Members	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/add_members.md
+Add User Group	server-docs/contact-v3/group/create.md
+Add User Group Member	server-docs/contact-v3/group/group-member/add.md
+Add users or bots to a group	server-docs/group/chat-member/create.md
+Add View	server-docs/docs/bitable-v1/app-table-view/create.md
+Add Wiki space members	server-docs/docs/wiki-v2/space-member/create.md
+Added application available range check in the historical version group adding interface	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/added-application-available-range-check-in-invitations.md
+Adding management of multiple permissions in the admin console for adding or deleting a reaction to a message APIs	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/breaking-changes-of-adding-or-deleting-reactions-to-messages.md
+Adding or deleting a reaction for a message interfaces prohibit the use of custom emojis from other companies	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/prohibits-the-use-of-reactions-from-other-companies.md
+Additional Communication Permission Controls for Add Users or Bots to a Group API	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/additional-communication-controls-for-add-to-group-api.md
+Adjusting API call limits for custom apps	uAjLw4CM/ukTMukTMukTM/api-call-guide/api-billing.md
+Advanced permission overview	server-docs/docs/bitable-v1/advanced-permission/advanced-permission-guide.md
+Agree to approval task	server-docs/approval-v4/task/approve.md
+API Compatibility of Remote Debug	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/remote-debug-api-available.md
+API Explorer Guide	tools-and-resources/api-explorer-guide.md
+API FAQ	server-docs/docs/wiki-v2/wiki-qa.md
+API Mock​	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-api-mock.md
+App Authentication	home/introduction-to-scope-and-authorization/overview.md
+App availability scope extended	server-docs/application-v6/event/app-availability-scope-extended.md
+App Created	server-docs/application-v6/event/created.md
+App Enabled or Disabled	server-docs/application-v6/event/app-enabled-or-disabled.md
+App First Enabled	server-docs/application-v6/event/app-first-enabled.md
+App has been reviewed	server-docs/application-v6/event/audit.md
+App Icon	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/app-icon.md
+App management and publishing	faq/app-management-and-publishing.md
+App permission	faq/app-permission.md
+App transfer and multi	home/introduction-to-custom-app-development/transfer-owner-and-collaborative-members.md
+App Uninstalled	server-docs/application-v6/event/app-uninstalled.md
+app_ticket Events	server-docs/application-v6/event/app_ticket-events.md
+App.json configuration instructions	uAjLw4CM/uYjL24iN/docs-add-on/03-cloud-doc-block-rapid-development-guide/appjson-configuration-instructions.md
+Append Data	server-docs/docs/sheets-v3/data-operation/append-data.md
+Appendix	home/develop-a-gadget-in-5-minutes/appendix-more-gadget-resources.md
+Application capabilities	home/app-types-introduction/robots-web-applications-and-mini-programs.md
+Application example	home/user-identity-introduction/larkid.md
+Application types	home/app-types-introduction/overview.md
+AppLink application	common-capabilities/applink-protocol/applink-introduction/applink-application.md
+AppLink structure	common-capabilities/applink-protocol/applink-introduction/applink-structure.md
+Apply for API permission	server-docs/getting-started/overview-of-app-scopes.md
+Apply for scopes from the admin	uAjLw4CM/ukTMukTMukTM/application-v6/scope/apply.md
+Apply To Publish an Application	server-docs/application-v6/event/publish_apply.md
+Approval	common-capabilities/message-card/sample-code/approval.md
+Approval access guide	server-docs/approval-v4/development-guide/approval-access-guide.md
+Approval cc status change	server-docs/approval-v4/event/common-event/approval-cc-event.md
+Approval definition updates	server-docs/approval-v4/event/common-event/custom-approval-event.md
+Approval Error Code	server-docs/approval-v4/approval-error-code.md
+Approval for going out	server-docs/approval-v4/event/special-event/out-of-office.md
+Approval Instance Cancel	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/approval-instance-cancel.md
+Approval instance status change	server-docs/approval-v4/event/common-event/approval-instance-event.md
+Approval Task Approve	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/approval-task-approve.md
+Approval Task Reject	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/approval-task-reject.md
+Approval task return	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/approval-task-return.md
+Approval task status change	server-docs/approval-v4/event/common-event/approval-task-event.md
+Approval Task Transfer	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/approval-task-transfer.md
+Article List	common-capabilities/message-card/sample-code/article-list.md
+Associate external options	server-docs/approval-v4/approval/associate-external-options.md
+Attachment Feature Overview	uAjLw4CM/ukTMukTMukTM/task-v2/attachment/attachment-feature-overview.md
+Attachment Field	server-docs/docs/bitable-v1/app-table-field/attachment.md
+Attendance Development Guidelines	server-docs/attendance-v1/Attendance/Development_Guide.md
+Attendance Statistics Development Guide	server-docs/attendance-v1/user_stats_data/attendance-statistic-reference.md
+Authorization credential	faq/authorization-credential.md
+Authorize recording files	server-docs/vc-v1/meeting-recording/set_permission.md
+Automator	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/api/automator.md
+Base add record limit checking rules	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/base-add-record-limit-checking-rules.md
+Base app field changed	server-docs/docs/drive-v1/event/list/bitable_field_changed.md
+Base data structure overview	server-docs/docs/bitable-v1/bitable-structure.md
+Base Extension introduction	uAjLw4CM/uYjL24iN/base-extensions/base-extension-introduction.md
+Base overview	server-docs/docs/bitable-v1/bitable-overview.md
+Base record data structure	uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-table-record/bitable-record-data-structure-overview.md
+Base Record View Extension Development Guide	uAjLw4CM/uYjL24iN/base-extensions/base-automation-extensions/base-record-view-extension-development-guide.md
+Base Table View Extension Development Guide	uAjLw4CM/uYjL24iN/base-extensions/base-view-extensions/base-table-view-extension-development-guide.md
+Basic Recognition	server-docs/ai/optical_char_recognition-v1/image/basic_recognize.md
+Batch add user group members	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/group-member/batch_add.md
+Batch close system status	server-docs/personal_settings-v1/system_status/batch_close.md
+Batch create members	server-docs/docs/bitable-v1/advanced-permission/app-role-member/batch_create.md
+Batch create role members	server-docs/contact-v3/functional_role-member/batch_create.md
+Batch create table	server-docs/docs/bitable-v1/app-table/batch_create.md
+Batch delete members	server-docs/docs/bitable-v1/advanced-permission/app-role-member/batch_delete.md
+Batch delete table	server-docs/docs/bitable-v1/app-table/batch_delete.md
+Batch Get OKR	server-docs/okr-v1/okr/batch_get.md
+Batch Obtain Approval Instance IDs	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/batch-obtain-approval-instance-ids.md
+Batch open system status	server-docs/personal_settings-v1/system_status/batch_open.md
+Batch Query Attendance Records	server-docs/attendance-v1/user_task/query.md
+Batch Query Comments	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-comment/batch_query.md
+Batch query meeting room details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/mget.md
+Batch query room level details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/mget.md
+Batch Query the Attendance Flow Records	server-docs/attendance-v1/Attendance//task/BatchQueryCheckinFlowHistory.md
+Batch Query the User Settings	server-docs/attendance-v1/Attendance//rule/batch-query-user-settings.md
+Batch remove user group members	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/group-member/batch_remove.md
+Batch Set Cell Style	server-docs/docs/sheets-v3/data-operation/batch-set-cell-style.md
+Batch Update Blocks	server-docs/docs/docs/docx-v1/document-block/batch_update.md
+Batch update blocks in group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block/batch_update.md
+Batch update role members scopes	server-docs/contact-v3/functional_role-member/scopes.md
+Bind Exchange account to Lark account	server-docs/calendar-v4/exchange_binding/create.md
+Bitable Record Changed	server-docs/docs/drive-v1/event/list/bitable-record-changed.md
+Block	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/data-structure/block.md
+Bot	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/prompts-use-robot-name-when-robot-add-user-to-group.md
+Bot customized menu	uAjLw4CM/ukTMukTMukTM/bot-v3/bot-customized-menu.md
+Bot Menu Event	uAjLw4CM/ukTMukTMukTM/application-v6/bot/events/menu.md
+Bots added to a group	server-docs/group/chat-member/event/added.md
+Bots removed from a group	server-docs/group/chat-member/event/deleted-2.md
+Browser core upgrade for Lark desktop	faq/breaking-change/browser-core-upgrade-for-lark-desktop.md
+Browser web access guide	common-capabilities/sso/web-application-end-user-consent/guide.md
+Business trip	server-docs/approval-v4/event/special-event/business-trip.md
+Button	common-capabilities/message-card/add-card-interaction/interactive-components/button.md
+Button	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/button.md
+Buttons	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/buttons.md
+Calendar FAQ	server-docs/calendar-v4/calendar-faq.md
+Calendar is changed	server-docs/calendar-v4/calendar/events/changed.md
+Calendar OpenAPI V3 will be offline soon	faq/breaking-change/calendar-openapi-v3-will-be-offline-soon.md
+Calendar overview	server-docs/calendar-v4/calendar-overview.md
+Calendar resources introduction	server-docs/calendar-v4/calendar/introduction.md
+Calling APIs	server-docs/getting-started/api-access-token/get-.md
+Cancel a Subscription to an Approvals Event	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/cancel-a-subscription-to-an-approvals-event.md
+Cancel user migration	server-docs/security_and_compliance-v1/user_migration/cancel.md
+Card callback communication (callback structure)	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-callback-communication.md
+Card callback structure	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/configuring-card-callbacks/card-callback-structure.md
+Card Header	common-capabilities/message-card/message-cards-content/card-header.md
+CC Instance	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/cc-instance.md
+Cc List Query	server-docs/approval-v4/approval（history-version）/v2/approval-search/cc-list-query.md
+change department group to common group	server-docs/contact-v3/department/unbind_department_chat.md
+Change Log	tools-and-resources/development-tools/change-log.md
+Change Names of Workforce Types	server-docs/contact-v3/employee_type_enum/events/updated.md
+Chart	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/chart.md
+Chat ID description	server-docs/group/chat/chat-id-description.md
+Check All Public Mailboxes	server-docs/mail-v1/public_mailbox/list.md
+Checker	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/checker.md
+Choose the right type for your app	home/app-types-introduction/choose-the-right-type-for-your-app.md
+Clear comments	server-docs/approval-v4/instance-comment/remove.md
+Clear Public Mailbox Members	server-docs/mail-v1/public_mailbox-member/clear.md
+Client multi	faq/breaking-change/client-multi-end-consistent-alignment-changes.md
+Cloud doc block data storage	uAjLw4CM/uYjL24iN/docs-add-on/04-cloud-doc-block-data-storage/04-cloud-doc-block-data-storage.md
+Cloud doc block noun explanation	uAjLw4CM/uYjL24iN/docs-add-on/02-cloud-doc-block-noun-explanation.md
+Cloud doc block security configuration	uAjLw4CM/uYjL24iN/docs-add-on/08-cloud-doc-block-security-configuration/cloud-doc-block-security-configuration.md
+Code explanation	home/develop-a-bot-in-5-minutes/configuration.md
+Code explanation	home/integrating-web-apps-in-5-minutes/debug-and-release.md
+Code explanation	home/quick-access-to-base/department-personnel-management-based-on-web-app/sample-code-description.md
+Code explanation	home/quickly-create-a-login-free-web-app/introduction-to-sample-code.md
+Code explanation	home/quickly-develop-a-web-app-nodejs/sample-code-description.md
+Coding	tools-and-resources/development-tools/coding.md
+Collapsible panel	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/containers/collapsible-panel.md
+Column set	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/containers/column-set.md
+Common modules and elements	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/common-components-and-elements.md
+Compile Mode	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-compile-mode.md
+Component overview	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/component-overview.md
+Component overview	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/component-overview.md
+Conditional Formatting User Guide	server-docs/docs/sheets-v3/conditionformat/condition-format-guide.md
+Config card components	ukTMukTMukTM/ucTNwUjL3UDM14yN1ATN/config-card-components.md
+Config more functions in the menu	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/hidemoremenuitems.md
+Configure app data permissions	home/introduction-to-scope-and-authorization/configure-app-data-permissions.md
+Configure callback request address	common-capabilities/message-card/getting-started/message-card-security-verification.md
+Configure card properties	common-capabilities/message-card/getting-started/card-structure/card-configuration.md
+Configure card variables	uAjLw4CM/ukzMukzMukzM/feishu-cards/feishu-card-cardkit/configure-card-variables.md
+Configure multi	common-capabilities/message-card/getting-started/card-structure/configure-multilingual-content.md
+Configure redirect URLs	server-docs/getting-started/authen-v1/redirect-urls.md
+Configure the app availability	home/introduction-to-scope-and-authorization/availability.md
+Configure webpage to open in browser	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/configure-webpage-to-open-in-browser.md
+Configuring Card Interactions	common-capabilities/message-card/add-card-interaction/interaction-module.md
+Contact Scope Description	server-docs/contact-v3/scope_authority.md
+Contact Scope Updated	server-docs/contact-v3/scope/events/updated.md
+Contacts overview	server-docs/contact-v3/resources.md
+Copy App	server-docs/docs/bitable-v1/app/copy.md
+Copy dashboards	server-docs/docs/bitable-v1/app-dashboard/copy.md
+Copy File	server-docs/docs/drive-v1/file/copy.md
+Correction	server-docs/approval-v4/event/special-event/attendance-record-correction.md
+Country/Region Code Reference Table	server-docs/contact-v3/user/country-code-description.md
+Create a badge	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge/create.md
+Create a department	server-docs/contact-v3/department/create.md
+Create a grant list	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge-grant/create.md
+Create a group	server-docs/group/chat/create.md
+Create A Mail Group Permission Member	server-docs/mail-v1/mailgroup-permission_member/create.md
+Create A Mailing List Alias	server-docs/mail-v1/mailgroup-alias/create.md
+Create A Mailing List Member	server-docs/mail-v1/mailgroup-member/create.md
+Create A Member's Email Alias	server-docs/mail-v1/user_mailbox-alias/create.md
+Create a node copy	server-docs/docs/wiki-v2/space-node/copy.md
+Create A Public Mailbox	server-docs/mail-v1/public_mailbox/create.md
+Create A Public Mailbox Alias	server-docs/mail-v1/public_mailbox-alias/create.md
+Create A Public Mailbox Member	server-docs/mail-v1/public_mailbox-member/create.md
+Create a record	server-docs/docs/bitable-v1/app-table-record/create.md
+Create a shared calendar	server-docs/calendar-v4/calendar/create.md
+Create a Shift	server-docs/attendance-v1/Attendance//rule/shift_create.md
+Create a task	common-capabilities/applink-protocol/supported-protocol/open-todo/create-task.md
+Create a test application	home/quickly-develop-three-party-approvals/creating-applications-and-requesting-permissions.md
+Create a third	server-docs/approval-v4/external_approval/create.md
+Create a user	server-docs/contact-v3/user/create.md
+Create ACL	server-docs/calendar-v4/calendar-acl/create.md
+Create Activity Subscription	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist-activity_subscription/create.md
+Create an ACL	server-docs/calendar-v4/calendar-acl/events/created.md
+Create an approval definition	server-docs/approval-v4/approval/create.md
+Create an Approval Definition	server-docs/approval-v4/approval（history-version）/v2/feishu-store-app-integration/create-an-approval-definition.md
+Create an approval instance	server-docs/approval-v4/instance/create.md
+Create an export task	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/export_task/create.md
+Create and update departments	home/synchronize-corporate-organizational-structure-to-feishu/create-and-update-departments.md
+Create and Update three	home/quickly-develop-three-party-approvals/create-and-update-three-party-approval-definitions.md
+Create and update user information	home/synchronize-corporate-organizational-structure-to-feishu/create-and-update-user-information.md
+Create App	server-docs/docs/bitable-v1/app/create.md
+Create app & request permission	home/event-based-messaging/create-app-request-permission.md
+Create app & request permission	home/interactive-message-card-sending/create-app-request-permission.md
+Create app & request permission	home/interactive-session-based-robot/create-app-request-permission.md
+Create app & request permission	home/mass-messaging-to-designated-departments/create-app-request-permission.md
+Create app feed card	uAjLw4CM/ukTMukTMukTM/group/im-v2/app_feed_card/create.md
+Create Approval Instance	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/create-approval-instance.md
+Create Attendance Shift	server-docs/attendance-v1/shift/create.md
+Create Block	server-docs/docs/docs/docx-v1/document-block/create.md
+Create blocks in group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block-children/create.md
+Create Comment	uAjLw4CM/ukTMukTMukTM/task-v2/comment/create.md
+Create comments	server-docs/approval-v4/instance-comment/create.md
+Create Conditional Formatting Rules	server-docs/docs/sheets-v3/conditionformat/condition-format-set.md
+Create Custom Field	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/create.md
+Create Custom Field Option	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field-option/create.md
+Create Document	server-docs/docs/docs/docx-v1/document/create.md
+Create document version	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-version/create.md
+Create event	server-docs/calendar-v4/calendar-event/create.md
+Create event invitees	server-docs/calendar-v4/calendar-event-attendee/create.md
+Create field	server-docs/docs/bitable-v1/app-table-field/create.md
+Create Filter	server-docs/docs/sheets-v3/spreadsheet-sheet-filter/create.md
+Create Filter Condition	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/create.md
+Create Filter View	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/create.md
+Create Floating Image	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/create.md
+Create Folder	server-docs/docs/drive-v1/folder/create_folder.md
+Create Import Task	server-docs/docs/drive-v1/import_task/create.md
+Create Mail Group	server-docs/mail-v1/mailgroup/create.md
+Create meeting chat	uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event-meeting_chat/create.md
+Create meeting minute	uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event-meeting_minute/create.md
+Create meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/create.md
+Create meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/events/created.md
+Create member	server-docs/docs/bitable-v1/advanced-permission/app-role-member/create.md
+Create message card	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/create-message-card.md
+Create nested blocks	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/document-block-descendant/create.md
+Create node	server-docs/docs/wiki-v2/space-node/create.md
+Create OKR progress record	server-docs/okr-v1/progress_record/create.md
+Create online document	server-docs/docs/drive-v1/file/create-online-document.md
+Create or Modify a Schedule	server-docs/attendance-v1/Attendance//task/CreateandEditShifts.md
+Create or modify an Attendance Group	server-docs/attendance-v1/group/create.md
+Create or Modify Attendance Groups	server-docs/attendance-v1/Attendance//rule/group_create_update.md
+Create or modify schedule	server-docs/attendance-v1/user_daily_shift/batch_create.md
+Create records	server-docs/docs/bitable-v1/app-table-record/batch_create.md
+Create role	server-docs/contact-v3/functional_role/create.md
+Create role	server-docs/docs/bitable-v1/advanced-permission/app-role/create.md
+Create room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/create.md
+Create room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/events/created.md
+Create Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/create.md
+Create Spreadsheet	server-docs/docs/sheets-v3/spreadsheet/create.md
+Create Subscription	server-docs/docs/drive-v1/file-subscription/create.md
+Create Subtask	uAjLw4CM/ukTMukTMukTM/task-v2/task-subtask/create.md
+Create system status	server-docs/personal_settings-v1/system_status/create.md
+Create table	server-docs/docs/bitable-v1/app-table/create.md
+Create Task	uAjLw4CM/ukTMukTMukTM/task-v2/task/create.md
+Create Tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/create.md
+Create Timeoff Event	server-docs/calendar-v4/timeoff_event/create.md
+Create Wiki space	server-docs/docs/wiki-v2/space/create.md
+Create Workforce Type	server-docs/contact-v3/employee_type_enum/create.md
+Custom app and marketplace app	home/app-types-introduction/self-built-apps-and-store-apps.md
+Custom app development process	home/introduction-to-custom-app-development/self-built-application-development-process.md
+Custom Field Overview	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/custom-field-overview.md
+Data Formats Supported by Sheets	server-docs/docs/appendix/data-formats-supported-by-sheets.md
+Data Types Supported By Sheets	server-docs/docs/appendix/data-types-supported-by-sheets.md
+Data Validation User Guide (Drop	server-docs/docs/sheets-v3/datavalidation/datavalidation-guide.md
+Date picker	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/date-picker.md
+Date time picker	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/date-time-picker.md
+datePicker	common-capabilities/message-card/add-card-interaction/interactive-components/datepicker.md
+Deactivate Workforce Types	server-docs/contact-v3/employee_type_enum/events/deactivated.md
+Debug Guide	tools-and-resources/development-tools/debug-guide.md
+Debugger	tools-and-resources/development-tools/development-of-block/debugger.md
+Debugging tools	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-debugging-tools.md
+Delay update message card	server-docs/im-v1/message-card/delay-update-message-card.md
+Delete a group	server-docs/group/chat/delete.md
+Delete A Mail Group Permission Member	server-docs/mail-v1/mailgroup-permission_member/delete.md
+Delete A Mailing List Alias	server-docs/mail-v1/mailgroup-alias/delete.md
+Delete A Mailing List Member	server-docs/mail-v1/mailgroup-member/delete.md
+Delete A Member's Email Alias	server-docs/mail-v1/user_mailbox-alias/delete.md
+Delete A Public Mailbox Alias	server-docs/mail-v1/public_mailbox-alias/delete.md
+Delete A Public Mailbox Member	server-docs/mail-v1/public_mailbox-member/delete.md
+Delete a reaction for a message	server-docs/im-v1/message-reaction/delete.md
+Delete a reaction for a message	server-docs/im-v1/message-reaction/event/deleted.md
+Delete a record	server-docs/docs/bitable-v1/app-table-record/delete.md
+Delete a schedule	server-docs/vc-v1/reserve/delete.md
+Delete a Shift	server-docs/attendance-v1/Attendance//rule/shift_delete.md
+Delete ACL	server-docs/calendar-v4/calendar-acl/delete.md
+Delete Activity Subscription	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist-activity_subscription/delete.md
+Delete app feed card	uAjLw4CM/ukTMukTMukTM/group/im-v2/app_feed_card-batch/delete.md
+Delete Attachment	uAjLw4CM/ukTMukTMukTM/task-v2/attachment/delete.md
+Delete Attendance Group	server-docs/attendance-v1/group/delete.md
+Delete Attendance Groups	server-docs/attendance-v1/Attendance//rule/group_delete.md
+Delete Attendance Shift	server-docs/attendance-v1/shift/delete.md
+Delete Blocks	server-docs/docs/docs/docx-v1/document-block/batch_delete.md
+Delete blocks in group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block-children/batch_delete.md
+Delete chat menu	server-docs/group/chat-menu_tree/delete.md
+Delete chat tab	server-docs/group/chat-tab/delete_tabs.md
+Delete Comment	uAjLw4CM/ukTMukTMukTM/task-v2/comment/delete.md
+Delete comments	server-docs/approval-v4/instance-comment/delete.md
+Delete Department	server-docs/contact-v3/department/delete.md
+Delete document version	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-version/delete.md
+Delete Event	server-docs/calendar-v4/calendar-event/delete.md
+Delete event invitees	server-docs/calendar-v4/calendar-event-attendee/batch_delete.md
+Delete field	server-docs/docs/bitable-v1/app-table-field/delete.md
+Delete File/Folder	server-docs/docs/drive-v1/file/delete.md
+Delete Filter	server-docs/docs/sheets-v3/spreadsheet-sheet-filter/delete.md
+Delete Filter Condition	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/delete.md
+Delete Filter View	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/delete.md
+Delete Floating Image	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/delete.md
+Delete group administrators	server-docs/group/chat-member/delete_managers.md
+Delete Mail Group	server-docs/mail-v1/mailgroup/delete.md
+Delete meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/delete.md
+Delete meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/events/deleted.md
+Delete member	server-docs/docs/bitable-v1/advanced-permission/app-role-member/delete.md
+Delete members from roles	server-docs/contact-v3/functional_role-member/batch_delete.md
+Delete message cards that are only visible to certain people	server-docs/im-v1/message-card/delete-message-cards-that-are-only-visible-to-certain-people.md
+Delete OKR progress	server-docs/okr-v1/progress_record/delete.md
+Delete Protection Scopes	server-docs/docs/sheets-v3/protect-range/delete-protection-scopes.md
+Delete records	server-docs/docs/bitable-v1/app-table-record/batch_delete.md
+Delete Reply	server-docs/docs/drive-v1/CommentAPI/delete.md
+Delete role	server-docs/contact-v3/functional_role/delete.md
+Delete role	server-docs/docs/bitable-v1/advanced-permission/app-role/delete.md
+Delete room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/del.md
+Delete room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/events/deleted.md
+Delete Rows or Columns	server-docs/docs/sheets-v3/sheet-rowcol/-delete-rows-or-columns.md
+Delete Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/delete.md
+Delete shared calendar	server-docs/calendar-v4/calendar/delete.md
+Delete system status	server-docs/personal_settings-v1/system_status/delete.md
+Delete Table	server-docs/docs/bitable-v1/app-table/delete.md
+Delete Task	uAjLw4CM/ukTMukTMukTM/task-v2/task/delete.md
+Delete Tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/delete.md
+Delete the grant list	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge-grant/delete.md
+Delete Timeoff Event	server-docs/calendar-v4/timeoff_event/delete.md
+Delete User	server-docs/contact-v3/user/delete.md
+Delete User Group	server-docs/contact-v3/group/delete.md
+Delete View	server-docs/docs/bitable-v1/app-table-view/delete.md
+Delete Wiki space members	server-docs/docs/wiki-v2/space-member/delete.md
+Delete Workforce Type	server-docs/contact-v3/employee_type_enum/delete.md
+Delete Workforce Types	server-docs/contact-v3/employee_type_enum/events/deleted.md
+DeletePermissionMember	server-docs/docs/drive-v1/permission/permission-member/delete.md
+Department Created	server-docs/contact-v3/department/events/created.md
+Department Deleted	server-docs/contact-v3/department/events/deleted.md
+Department Updated	server-docs/contact-v3/department/events/updated.md
+Design Framework	tools-and-resources/design-specification/gadget-design-specification/design-framework.md
+Determine whether a user or bot is in a group	server-docs/group/chat-member/is_in_chat.md
+Determine which API to call	home/synchronize-corporate-organizational-structure-to-feishu/determine-which-api-to-call.md
+Develop Gadget with Taro (Not Recommended)	tools-and-resources/development-tools/develop-gadget-with-taro.md
+Develop Gadget with uni	tools-and-resources/development-tools/develop-gadget-with-uni-app.md
+Developer Tutorials	home/course.md
+Devtools	faq/devtools.md
+Display method of cell reference formula string	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/display-method-of-cell-reference-formula-string.md
+Divider	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/divider.md
+Docs add on introduction	uAjLw4CM/uYjL24iN/docs-add-on/docs-add-on-introduction.md
+Docs Overview	server-docs/docs/docs-overview.md
+Docs Overview and Best Practice	server-docs/docs/docs-faq.md
+Document	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/data-structure/document.md
+Document FAQs	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/faq.md
+Document overview	server-docs/docs/docs/docx-v1/docx-overview.md
+Document Search	server-docs/docs/drive-v1/search/document-search.md
+Document version changes	server-docs/docs/docs/upgraded-docs-openapi-access-guide.md
+download export file	server-docs/docs/drive-v1/export_task/download.md
+Download export file	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/download.md
+Download file	server-docs/im-v1/file/get.md
+Download Files	server-docs/attendance-v1/Attendance//rule/download-file.md
+Download Files	server-docs/docs/drive-v1/download/download.md
+Download image	server-docs/im-v1/image/get.md
+Download Media	server-docs/docs/drive-v1/media/download.md
+Downloads	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/downloads.md
+Edit message	uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/update.md
+Element	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/api/element.md
+Email Address Query	server-docs/mail-v1/user/query.md
+Emoji	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/emoji.md
+Emoji copy	server-docs/im-v1/message-reaction/emojis-introduce.md
+Employee change	server-docs/contact-v3/user/events/updated.md
+Employment	server-docs/contact-v3/user/events/created.md
+Enable or disable application	uAjLw4CM/ukTMukTMukTM/application-v6/application-management/update.md
+Enable Workforce Types	server-docs/contact-v3/employee_type_enum/events/actived.md
+Encyclopedia Card	common-capabilities/message-card/sample-code/encyclopedia-card.md
+End a meeting	server-docs/vc-v1/meeting/end.md
+End of corporate meeting	server-docs/vc-v1/meeting/events/all_meeting_ended.md
+End user consent overview	common-capabilities/sso/end-user-consent-overview.md
+Enhanced Controls for Messenger and Group Chat APIs in Private Chats Based on App's Availability Range	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/app-availability-range-additional-control.md
+Enumerations for fields related to color	uAjLw4CM/ukzMukzMukzM/feishu-cards/enumerations-for-fields-related-to-color.md
+Enumerations for icons	uAjLw4CM/ukzMukzMukzM/feishu-cards/enumerations-for-icons.md
+Error Codes	server-docs/docs/appendix/error-codes.md
+Event Callback Optimization Guide	uAjLw4CM/ukTMukTMukTM/event-subscription-guide/event-callback-optimization-guide.md
+Event invitee resource introduction	server-docs/calendar-v4/calendar-event-attendee/introduction.md
+Event Overview	server-docs/event-subscription/overview-of-event-subscription.md
+Event resource introduction	server-docs/calendar-v4/calendar-event/introduction.md
+Event subscriptions	faq/event-subscriptions.md
+Exchange resource introduction	server-docs/calendar-v4/exchange_binding/introduction.md
+Experience Score	tools-and-resources/development-tools/development-of-gadget-in-tools/experience-score.md
+Experience the app	home/sales-statistics-base-on-spreadsheets/experience-the-app.md
+export app dlp execute log	uAjLw4CM/ukTMukTMukTM/security_and_compliance-v1/app_dlp_execute_log/list.md
+Export meeting details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/meeting_list.md
+Export meeting room reservation data	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/resource_reservation_list.md
+Export participant details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/participant_list.md
+Export participant meeting quality data	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/participant_quality_list.md
+External Approval Create	server-docs/approval-v4/approval（history-version）/v2/third-party-approval-integration/external-approval-create.md
+External Approval Instance Check	server-docs/approval-v4/approval（history-version）/v2/third-party-approval-integration/external-approval-instance-check.md
+External Approval Instance Create	server-docs/approval-v4/approval（history-version）/v2/third-party-approval-integration/external-approval-instance-create.md
+Eye	common-capabilities/message-card/sample-code/eye-catching-notice.md
+FAQ	server-docs/contact-v3/faq.md
+FAQ	server-docs/docs/drive-v1/faq.md
+FAQ	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/faq.md
+FAQ	tools-and-resources/development-tools/faq.md
+FAQ	uAjLw4CM/ukTMukTMukTM/event-subscription-guide/event-subscriptions/faq.md
+FAQ	uAjLw4CM/ukTMukTMukTM/task-v2/faq.md
+FAQ	uAjLw4CM/uYjL24iN/base-extensions/faq.md
+FAQs	server-docs/approval-v4/approval-related-faqs.md
+FAQs	server-docs/approval-v4/event/approval-events-faq.md
+FAQs	server-docs/im-v1/faq.md
+Feedback	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/feedback.md
+Fetch Workforce Type	server-docs/contact-v3/employee_type_enum/list.md
+Field edit development guide	server-docs/docs/bitable-v1/app-table-field/guide.md
+File collaborator added	server-docs/docs/drive-v1/event/list/file-collaborator-add.md
+File collaborator removed	server-docs/docs/drive-v1/event/list/file-collaborator-remove.md
+File deleted completely	server-docs/docs/drive-v1/event/list/file-deleted-completely.md
+File deleted to trash can	server-docs/docs/drive-v1/event/list/delete-file-to-trash-can.md
+File edited	server-docs/docs/drive-v1/event/list/file-edited.md
+File read	server-docs/docs/drive-v1/event/list/file-read.md
+File Recognition	server-docs/ai/speech_to_text-v1/speech/file_recognize.md
+File title updated	server-docs/docs/drive-v1/event/list/file-title-update.md
+Filter User Guide	server-docs/docs/sheets-v3/spreadsheet-sheet-filter/filter-user-guide.md
+Filter View Condition User Guide	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/filter-view-condition-user-guide.md
+Find cells	server-docs/docs/sheets-v3/data-operation/find.md
+Finished recording	server-docs/vc-v1/meeting/events/recording_ready.md
+Float image user guide	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/float-image-user-guide.md
+Form container	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/containers/form-container.md
+Forward a message	uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/forward.md
+Forward a thread	uAjLw4CM/ukTMukTMukTM/reference/im-v1/thread/forward.md
+Fully Update User Information	server-docs/contact-v3/user/update.md
+Function introduction	server-docs/approval-v4/event/function-introduction.md
+Function introduction	server-docs/personal_settings-v1/system_status/overview.md
+Function introduction	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge/quick-start.md
+Function introduction	ukTMukTMukTM/uQjM5YjL0ITO24CNykjN/audit_log/.md
+Gadget	faq/gadget.md
+Gadget end user consent guide	uYjL24iN/ukzMzUjL5MzM14SOzMTN/gadget-incremental-authorization-access-guide.md
+Gadget migration tool (Not Recommended)	tools-and-resources/development-tools/tool-of-transforming-wechat-miniprogram.md
+Gadget Simulator	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-gadget-simulator.md
+General Approval events	server-docs/approval-v4/event/general-approval-events.md
+General parameters	server-docs/getting-started/terminology.md
+Generate CalDAV configuration	server-docs/calendar-v4/setting/generate_caldav_conf.md
+Get a Global Comment	server-docs/docs/drive-v1/CommentAPI/get.md
+Get a list of badges	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge/list.md
+Get a list of geographic locations	server-docs/security_and_compliance-v1/user_migration/get.md
+Get a list of Wiki spaces	server-docs/docs/wiki-v2/space/list.md
+Get A Mail Group Permission Member	server-docs/mail-v1/mailgroup-permission_member/get.md
+Get A Public Mailbox Member	server-docs/mail-v1/public_mailbox-member/get.md
+Get access token	home/quickly-develop-three-party-approvals/get-access-token.md
+Get Activity Subscription	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist-activity_subscription/get.md
+Get alert center history	server-docs/vc-v1/alert/list.md
+Get Allowed Correction Time	server-docs/attendance-v1/user_task_remedy/query_user_allowed_remedys.md
+Get App Info	server-docs/docs/bitable-v1/app/get.md
+Get App Version Information	server-docs/application-v6/application/get.md
+Get Application Information	server-docs/application-v6/application/get-2.md
+Get Application Release Request List	server-docs/application-v6/application/underauditlist.md
+Get Attachment	uAjLw4CM/ukTMukTMukTM/task-v2/attachment/get.md
+Get Attendance Flow Records	server-docs/attendance-v1/Attendance//task/GetCardSwipeHistory.md
+Get Attendance Group Details	server-docs/attendance-v1/Attendance//rule/group.md
+Get Attendance Group Details	server-docs/attendance-v1/group/get.md
+Get Attendance Records	server-docs/attendance-v1/user_task/get.md
+Get Attendance Result	server-docs/attendance-v1/user_task/query-2.md
+Get Attendance Shift Details	server-docs/attendance-v1/shift/get.md
+Get authorization code	common-capabilities/sso/api/obtain-oauth-code.md
+Get behavior audit log	ukTMukTMukTM/uQjM5YjL0ITO24CNykjN/audit_log/audit_data_get.md
+Get Block Access Data	uAjLw4CM/ukTMukTMukTM/workplace-v1/workplace_block_access_data/search.md
+Get chat history	server-docs/im-v1/message/list.md
+Get chat menus	server-docs/group/chat-menu_tree/get.md
+Get Comment	uAjLw4CM/ukTMukTMukTM/task-v2/comment/get.md
+Get Correction Records	server-docs/attendance-v1/user_task_remedy/query.md
+Get custom app app_access_token	server-docs/getting-started/api-access-token/auth-v3/app_access_token_internal.md
+Get custom app tenant_access_token	server-docs/getting-started/api-access-token/auth-v3/tenant_access_token_internal.md
+Get Custom Field	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/get.md
+Get Custom Workplace Access Data	uAjLw4CM/ukTMukTMukTM/workplace-v1/custom_workplace_access_data/search.md
+Get docs content	ukTMukTMukTM/uUDN04SN0QjL1QDN/docs-v1/content/get.md
+Get Document Comments in Pages	server-docs/docs/drive-v1/CommentAPI/list.md
+Get Document Sharing Settings V2	server-docs/docs/drive-v1/permission/permission-public/get-document-sharing-settings-v2.md
+Get document version	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-version/get.md
+Get Event	server-docs/calendar-v4/calendar-event/get.md
+Get Event instances	uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event/instances.md
+Get Event List	server-docs/calendar-v4/calendar-event/list.md
+Get event's outbound IP	server-docs/event-subscription/outbound_ip/list.md
+get export task result	server-docs/docs/drive-v1/export_task/get.md
+Get File Statistics	server-docs/docs/drive-v1/file/get.md
+Get Folder Meta	server-docs/docs/drive-v1/folder/get-folder-meta.md
+Get group share link	server-docs/group/chat/link.md
+Get meeting details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/meeting_list/get.md
+Get meeting room reservation data	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/resource_reservation_list/get.md
+Get minutes meta	server-docs/minutes-v1/minute/get.md
+Get minutes statistics	server-docs/minutes-v1/minute-statistics/get.md
+Get OKR Period List	server-docs/okr-v1/period/list.md
+Get OKR progress records	server-docs/okr-v1/progress_record/get.md
+Get participant details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/participant_list/get.md
+Get participant meeting quality data	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/participant_quality_list/get.md
+Get pins in group	server-docs/im-v1/pin/list.md
+Get Replies List	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-comment-reply/list.md
+Get reserve admin	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/reserve_config-admin/get.md
+Get reserve form	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/reserve_config-form/get.md
+Get reserve limitation	server-docs/vc-v1/reserve_config/reserve_scope.md
+Get Root Folder Meta	server-docs/docs/drive-v1/folder/get-root-folder-meta.md
+Get Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/get.md
+Get sheet	ukTMukTMukTM/uUDN04SN0QjL1QDN/sheets-v3/spreadsheet-sheet/query.md
+Get Shift Details	server-docs/attendance-v1/Attendance//rule/shift_by_id.md
+Get subscription status	server-docs/docs/drive-v1/file-subscription/get.md
+Get Task Details	uAjLw4CM/ukTMukTMukTM/task-v2/task/get.md
+Get Tasklist Details	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/get.md
+Get Tasks of Tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/tasks.md
+Get Temporary Download URL of Media	server-docs/docs/drive-v1/media/batch_get_tmp_download_url.md
+Get Tenant Information	server-docs/tenant-v2/tenant/query.md
+Get the badge detail	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge/get.md
+Get the grant list detail	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge-grant/get.md
+Get the list of child nodes	server-docs/docs/wiki-v2/space-node/list.md
+Get the Range of Contacts Data an App Can Access	server-docs/application-v6/admin/contacts_range_configuration.md
+Get the Range of Contacts Data to Access in an App's Version Release Request	server-docs/application-v6/application/contacts_range_suggest.md
+Get the Shift Information by the Shift Name	server-docs/attendance-v1/Attendance//rule/shift_by_name.md
+Get Third	server-docs/approval-v4/approval（history-version）/v2/third-party-approval-integration/external_status.md
+Get top user list	server-docs/vc-v1/report/get_top_user.md
+Get User Attendance Data	server-docs/attendance-v1/Attendance//task/RetrieveUserApprovals.md
+Get User Attendance Data	server-docs/attendance-v1/user_approval/get-user-attendance-data2.md
+Get User Group	server-docs/contact-v3/group/get.md
+Get User Information	uAjLw4CM/ukTMukTMukTM/reference/authen-v1/user_info/get.md
+Get user migration status	server-docs/security_and_compliance-v1/user_migration/get-2.md
+Get user migration status in batches	server-docs/security_and_compliance-v1/user_migration/search.md
+Get User OKR List	server-docs/okr-v1/user-okr/list.md
+Get Users’ Allowed Correction Time	server-docs/attendance-v1/Attendance//task/query-user-allowed-remedys.md
+Get Users’ Attendance Results	server-docs/attendance-v1/Attendance//task/GetCheckinResults.md
+Get Users’ Correction Records	server-docs/attendance-v1/Attendance//task/GetUsersRemedyRecords.md
+Get View	server-docs/docs/bitable-v1/app-table-view/get.md
+Get Wiki node information	server-docs/docs/wiki-v2/space-node/get_node.md
+Group announcement data structure	uAjLw4CM/ukTMukTMukTM/group/upgraded-group-announcement/data-structure/group-announcement-data-structure.md
+Group Announcement FAQs	uAjLw4CM/ukTMukTMukTM/group/upgraded-group-announcement/group-announcement-faqs.md
+Group announcement overview	uAjLw4CM/ukTMukTMukTM/group/upgraded-group-announcement/group-announcement-overview.md
+Group announcement version changes	uAjLw4CM/ukTMukTMukTM/group/upgraded-group-announcement/group-announcement-version-changes.md
+Group configuration changed	server-docs/group/chat/events/updated.md
+Group disbanded	server-docs/group/chat/events/disbanded.md
+Hide the bottom navigation bar	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/hide-the-bottom-navigation-bar.md
+Hide the navigation bar	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/hide-the-navigation-bar.md
+Hide the navigation bar buttons	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/hide-the-navigation-bar-button.md
+How to choose ID	home/user-identity-introduction/user-id.md
+How to choose which type of Token to use	faq/trouble-shooting/how-to-choose-which-type-of-token-to-use.md
+How to Debug APIs In Monitor of H5	tools-and-resources/development-tools/development-of-h5-in-tools/how-to-debug-apis-in-monitor-of-h5-.md
+how to debug APIs of Gadget	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/how-to-debug-apis-of-gadget.md
+How to efficiently config the mobile homepage	uAjLw4CM/ukzMukzMukzM/how-to-configure-the-mobile-end-homepage.md
+How to enable Bot Ability	faq/trouble-shooting/how-to-enable-bot-ability.md
+How to get ID	home/user-identity-introduction/open-id.md
+How to Obtain App ID	faq/trouble-shooting/how-to-obtain-app-id.md
+How to Obtain OpenID	faq/trouble-shooting/how-to-obtain-openid.md
+How to Obtain Union ID	faq/trouble-shooting/how-to-obtain-union-id.md
+How to Obtain User ID	faq/trouble-shooting/how-to-obtain-user-id.md
+How to request the required scope for the application	faq/trouble-shooting/how-to-fix-the-99991672-error.md
+How to resolve tenant token invalid (999991663) error	faq/trouble-shooting/how-to-fix-99991663-error.md
+How to upgrade to VChart	uAjLw4CM/uYjL24iN/block/component/extend/how-to-upgrade-to-vchart.md
+Identify Japanese driving license in documents	uAjLw4CM/ukTMukTMukTM/document_ai-v1/jp_driving_license/recognize.md
+Image	common-capabilities/message-card/message-cards-content/image-module.md
+Image	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/image.md
+Image picker	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/image-picker.md
+Import Attendance Flow Records	server-docs/attendance-v1/Attendance//task/ImportAttendanceFlowRecords.md
+Import Attendance Records	server-docs/attendance-v1/user_task/batch_create.md
+Input field	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/input.md
+Insert Rows or Columns	server-docs/docs/sheets-v3/sheet-rowcol/insert-rows-or-columns.md
+Instance List Query	server-docs/approval-v4/approval（history-version）/v2/approval-search/instance-list-query.md
+Instant reminder	uAjLw4CM/ukTMukTMukTM/group/im-v2/feed_card/patch.md
+Interactive container	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/containers/interactive-container.md
+Introduction	home/agile-project-cycle-management-based-on-bitable/introduction.md
+Introduction	home/automatic-attendance-management-based-on-approval/introduction.md
+Introduction	home/build-a-beautiful-message-card-in-5-minutes/what-is-a-message-card.md
+Introduction	home/calendar-event-sync/prepare.md
+Introduction	home/develop-a-bot-in-5-minutes/create-an-app.md
+Introduction	home/event-based-messaging/introduction.md
+Introduction	home/integrating-web-apps-in-5-minutes/create-app-and-configuration.md
+Introduction	home/interactive-message-card-sending/introduction.md
+Introduction	home/interactive-session-based-robot/introduction.md
+Introduction	home/management-weekly-report-based-docs/introduction.md
+Introduction	home/mass-messaging-to-designated-departments/introduction.md
+Introduction	home/message-development-tutorial/introduction.md
+Introduction	home/quick-access-to-base/department-personnel-management-based-on-web-app/overview.md
+Introduction	home/quick-access-to-contact-api/introduction.md
+Introduction	home/quickly-build-a-feishu-calendar-schedule/introduction.md
+Introduction	home/quickly-create-a-login-free-web-app/introduction.md
+Introduction	home/quickly-develop-a-web-app-nodejs/introduction.md
+Introduction	home/quickly-develop-interactive-cards/introduction.md
+Introduction	home/quickly-develop-three-party-approvals/introduction.md
+Introduction	home/replace-links-in-documents-after-data-migration/introduction.md
+Introduction	home/sales-statistics-base-on-spreadsheets/sales-statistics-based-on-sheets.md
+Introduction	home/synchronize-corporate-organizational-structure-to-feishu/synchronize-corporate-organizational-structure-to-feishu.md
+Introduction	home/todos-daily-reminder-of-weekly-report/todos-daily-reminder-of-weekly-report-in-wiki.md
+Introduction	server-docs/docs/drive-v1/media/introduction.md
+Introduction	server-docs/docs/drive-v1/media/multipart-upload-media/introduction.md
+Introduction	server-docs/docs/drive-v1/upload/multipart-upload-file-/introduction.md
+Introduction	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/introduction.md
+Introduction of Message cards	common-capabilities/message-card/introduction-of-message-cards.md
+Introduction to access control resources	server-docs/calendar-v4/calendar-acl/introduction.md
+Introduction to leave event resources	server-docs/calendar-v4/timeoff_event/introduction.md
+Invitation revoked	server-docs/group/chat-member/event/withdrawn.md
+Invite participants	server-docs/vc-v1/meeting/invite.md
+iOS cross	uYjL24iN/uMTMuMTMuMTM/faq/cross-domain-cookie.md
+Join meeting	server-docs/vc-v1/meeting/events/join_meeting.md
+Language Recognition	server-docs/ai/translation-v1/text/detect.md
+Lark client web app end user consent guide	uYjL24iN/uMTMuMTMuMTM/development-guide/webapp-incremental-authorization-access-guide.md
+Lark Developer Tool	tools-and-resources/development-tools/ide-with-commands.md
+Leave	server-docs/approval-v4/event/special-event/leave.md
+Leave meeting	server-docs/vc-v1/meeting/events/leave_meeting.md
+List	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/list.md
+List Activity Subscription	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist-activity_subscription/list.md
+List all tables	server-docs/docs/bitable-v1/app-table/list.md
+List Attachment	uAjLw4CM/ukTMukTMukTM/task-v2/attachment/list.md
+List automations	uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-workflow/list.md
+List Comments	uAjLw4CM/ukTMukTMukTM/task-v2/comment/list.md
+List Custom Field	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/list.md
+List dashboards	server-docs/docs/bitable-v1/app-dashboard/list.md
+List document version	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-version/list.md
+List fields	server-docs/docs/bitable-v1/app-table-field/list.md
+List form	server-docs/docs/bitable-v1/form/get.md
+List form fields	server-docs/docs/bitable-v1/form/list.md
+List items in folder	server-docs/docs/drive-v1/folder/list.md
+List meetings of same meeting number	server-docs/vc-v1/meeting/list_by_no.md
+List members	server-docs/docs/bitable-v1/advanced-permission/app-role-member/list.md
+List message reactions	server-docs/im-v1/message-reaction/list.md
+List of APIs	home/sales-statistics-base-on-spreadsheets/list-of-apis.md
+List of cc information	server-docs/approval-v4/approval-search/search_cc.md
+List of enumerated values	ukTMukTMukTM/uQjM5YjL0ITO24CNykjN/audit_log/appendix.md
+List of grants to receive badge	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge-grant/list.md
+List of instances	server-docs/approval-v4/approval-search/query-2.md
+List of tasks	server-docs/approval-v4/approval-search/search.md
+List Permission Members Of A Mail Group	server-docs/mail-v1/mailgroup-permission_member/list.md
+List Public Mailbox Members	server-docs/mail-v1/public_mailbox-member/list.md
+List roles	server-docs/docs/bitable-v1/advanced-permission/app-role/list.md
+List Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/list.md
+List Subtask	uAjLw4CM/ukTMukTMukTM/task-v2/task-subtask/list.md
+List system status	server-docs/personal_settings-v1/system_status/list.md
+List Tasklists	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/list.md
+List tasklists of task	uAjLw4CM/ukTMukTMukTM/task-v2/task/tasklists.md
+List tasks	uAjLw4CM/ukTMukTMukTM/task-v2/task/list.md
+List Tasks of Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/tasks.md
+List User Group	server-docs/contact-v3/group/simplelist.md
+List User Group Member	server-docs/contact-v3/group/group-member/simplelist.md
+List Views	server-docs/docs/bitable-v1/app-table-view/list.md
+Log retrieval	tools-and-resources/log-query-of-apps/open-api-log-query.md
+Login capability	faq/breaking-change/login-capability-related-tokens-will-be-longer.md
+Login Overview	uAjLw4CM/ukTMukTMukTM/reference/authen-v1/login-overview.md
+Login Process	uAjLw4CM/uYjL24iN/mobile-app/mobile-app-overview.md
+Main pages of IDE	tools-and-resources/development-tools/feishu-developer-tools-ide.md
+Markdown	common-capabilities/message-card/message-cards-content/using-markdown-tags.md
+Mass messaging	home/mass-messaging-to-designated-departments/mass-messaging.md
+Meeting ended	server-docs/vc-v1/meeting/events/meeting_ended.md
+Meeting overview	server-docs/vc-v1/meeting/meeting-overview.md
+Meeting record	server-docs/vc-v1/meeting/events/share_ended.md
+Meeting Room Status Changed	server-docs/meeting_room-v1/event/status_changed.md
+Meeting started	server-docs/vc-v1/meeting/events/meeting_started.md
+Member field change event	server-docs/contact-v3/custom_attr/events/updated.md
+Merge Cells	server-docs/docs/sheets-v3/data-operation/merge-cells.md
+Merge forward messages	uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/merge_forward.md
+Message and group scope such as "Update the information of groups created by the app", "Read group information" will be sunset	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/platform-updates-/message-and-group-scope-removed.md
+Message buzzing APIs add "Who can buzz others" group setting control	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/message-buzzing-apis-add-group-setting-control.md
+Message card example	home/interactive-message-card-sending/message-card-reference.md
+Message card example	home/interactive-session-based-robot/message-card-reference.md
+Message card reference	home/event-based-messaging/message-card-reference.md
+Message card reference	home/mass-messaging-to-designated-departments/message-card-reference.md
+Message read	server-docs/im-v1/message/events/message_read.md
+Migrate users	server-docs/security_and_compliance-v1/user_migration/create.md
+MiniProgram	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/api/miniprogram.md
+Modify All Information Of Mail Group	server-docs/mail-v1/mailgroup/update.md
+Modify All Information Of Public Mailbox	server-docs/mail-v1/public_mailbox/update.md
+Modify department information in part	server-docs/contact-v3/department/patch.md
+Modify Protection Scopes	server-docs/docs/sheets-v3/protect-range/modify-protection-scopes.md
+Modify Some Information Of Mail Group	server-docs/mail-v1/mailgroup/patch.md
+Modify Some Information Of Public Mailbox	server-docs/mail-v1/public_mailbox/patch.md
+Modify the badge information	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge/update.md
+Modify the grant list	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge-grant/update.md
+Modify user information in part	server-docs/contact-v3/user/patch.md
+Modify User Settings	server-docs/attendance-v1/Attendance//rule/user-setting-modify.md
+Monitor For H5	tools-and-resources/development-tools/development-of-h5-in-tools/monitor-for-h5.md
+More open capabilities for managing schedules	home/quickly-build-a-feishu-calendar-schedule/more-schedule-api.md
+Move Dimension	server-docs/docs/sheets-v3/sheet-rowcol/move_dimension.md
+Move File/Folder	server-docs/docs/drive-v1/file/move.md
+Move node	server-docs/docs/wiki-v2/space-node/move.md
+Move/Delete Folder	server-docs/docs/drive-v1/folder/move-delete-folder.md
+Multi	common-capabilities/message-card/message-cards-content/column-set.md
+Multi	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/multi-image-laylout.md
+Multi	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/multi-select-dropdown-menu.md
+Multi	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/multi-select-user-picker.md
+Multipart Upload Files (Finish)	server-docs/docs/drive-v1/upload/multipart-upload-file-/upload_finish.md
+Multipart Upload Files (Prepare)	server-docs/docs/drive-v1/upload/multipart-upload-file-/upload_prepare.md
+Multipart Upload Files (Upload)	server-docs/docs/drive-v1/upload/multipart-upload-file-/upload_part.md
+Multipart Upload Media (Finish)	server-docs/docs/drive-v1/media/multipart-upload-media/upload_finish.md
+Multipart Upload Media (Prepare)	server-docs/docs/drive-v1/media/multipart-upload-media/upload_prepare.md
+Multipart Upload Media (Upload)	server-docs/docs/drive-v1/media/multipart-upload-media/upload_part.md
+Native approval access guide	server-docs/approval-v4/development-guide/native-approval-access-guide.md
+Navigation	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/navigation.md
+Note	common-capabilities/message-card/message-cards-content/notes-module.md
+Note	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/note.md
+Notify Approval Status Update	server-docs/attendance-v1/Attendance//task/notify-approval-status-update.md
+Notify Approval Status Update	server-docs/attendance-v1/user_approval/notify-approval-status-update2.md
+Notify Correction Request Submission	server-docs/attendance-v1/Attendance//task/notify-remedy-approval-initiation.md
+Notify of Correction Request Submission	server-docs/attendance-v1/user_task_remedy/create.md
+Notify someone of approval instances	server-docs/approval-v4/instance/cc.md
+npm support	tools-and-resources/development-tools/npm-support.md
+Obtain a Collaborator List	server-docs/docs/drive-v1/permission/permission-member/obtain-a-collaborator-list.md
+Obtain a schedule	server-docs/vc-v1/reserve/get.md
+Obtain access token	home/synchronize-corporate-organizational-structure-to-feishu/obtain-the-application-access-token.md
+Obtain access tokens	server-docs/getting-started/api-access-token/app-access-token-development-guide.md
+Obtain active users and function usage data in the department dimension	server-docs/admin-v1/admin_dept_stat/list.md
+Obtain active users and function usage data in the user dimension	server-docs/admin-v1/admin_user_stat/list.md
+Obtain all blocks of a group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block/list.md
+Obtain All Mailing List Aliases	server-docs/mail-v1/mailgroup-alias/list.md
+Obtain All Member's Email Aliases	server-docs/mail-v1/user_mailbox-alias/list.md
+Obtain All Public Mailbox Aliases	server-docs/mail-v1/public_mailbox-alias/list.md
+Obtain all the child blocks	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block-children/get.md
+Obtain an active meeting	server-docs/vc-v1/reserve/get_active_meeting.md
+Obtain an App Admin’s Management Permissions	server-docs/application-v6/admin/obtain-an-app-admin’s-management-permissions.md
+Obtain app permissions	home/synchronize-corporate-organizational-structure-to-feishu/obtain-app-permissions-and-access-credentials.md
+Obtain App Version List	server-docs/application-v6/application/list.md
+Obtain bulk department information	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/batch.md
+Obtain company assign information	uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query.md
+Obtain Conditional Formatting Rules	server-docs/docs/sheets-v3/conditionformat/condition-format-get.md
+Obtain Custom User Fields	server-docs/contact-v3/custom_attr/list.md
+Obtain details of an approval instance	server-docs/approval-v4/instance/get.md
+Obtain event invitee list	server-docs/calendar-v4/calendar-event-attendee/list.md
+Obtain Filter	server-docs/docs/sheets-v3/spreadsheet-sheet-filter/get.md
+Obtain Filter Condition	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/get.md
+Obtain Filter View	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/get.md
+Obtain Floating Image	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/get.md
+Obtain group announcement information	server-docs/group/chat-announcement/get.md
+Obtain group information	server-docs/group/chat/get.md
+Obtain group member list	server-docs/group/chat-member/get.md
+Obtain groups where the user or bot is a member	server-docs/group/chat/list.md
+Obtain IDs of multiple approval instances	server-docs/approval-v4/instance/list.md
+Obtain Mailing List Member Information	server-docs/mail-v1/mailgroup-member/get.md
+Obtain Mailing List Members In Batch	server-docs/mail-v1/mailgroup-member/list.md
+Obtain Mailing Lists In Batch	server-docs/mail-v1/mailgroup/list.md
+Obtain meeting details	server-docs/vc-v1/meeting/get.md
+Obtain meeting reports	server-docs/vc-v1/report/get_daily.md
+Obtain Metadata	server-docs/docs/drive-v1/file/batch_query.md
+Obtain multiple users' information	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/batch.md
+Obtain OpenAPI audit log	uAjLw4CM/ukTMukTMukTM/security_and_compliance-v1/openapi_log/list_data.md
+Obtain parent department information	server-docs/contact-v3/department/parent.md
+Obtain recording files	server-docs/vc-v1/meeting-recording/get.md
+Obtain resource files in messages	server-docs/im-v1/message/get.md
+Obtain Single Approval Form	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/obtain-single-approval-form.md
+Obtain Single Approval Instance Details	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/obtain-single-approval-instance-details.md
+Obtain single department information	server-docs/contact-v3/department/get.md
+Obtain single user's information	server-docs/contact-v3/user/get.md
+Obtain Spreadsheet Metadata	server-docs/docs/sheets-v3/spreadsheet/obtain-spreadsheet-metadata.md
+Obtain the ACL	server-docs/calendar-v4/calendar-acl/list.md
+Obtain the App Availability in an Organization	server-docs/application-v6/admin/obtain-the-app-availability-in-an-organization.md
+Obtain the Apps Available to a User	server-docs/application-v6/admin/obtain-the-apps-available-to-a-user.md
+Obtain the Apps Installed by an Organization	server-docs/application-v6/admin/obtain-the-apps-installed-by-an-organization.md
+Obtain the basic information of a group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement/get.md
+Obtain the block content in group announcement	ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/chat-announcement-block/get.md
+Obtain the Contacts permission scope	server-docs/contact-v3/scope/list.md
+Obtain the content of the specified message	server-docs/im-v1/message/get-2.md
+Obtain the list of members of group invitees of an event	server-docs/calendar-v4/calendar-event-attendee-chat_member/list.md
+Obtain the list of sub	server-docs/contact-v3/department/children.md
+Obtain the list of users directly under a department	server-docs/contact-v3/user/find_by_department.md
+Obtain user ID via email or mobile number	server-docs/contact-v3/user/batch_get_id.md
+Obtain whether user in app visility white or black list	server-docs/application-v6/admin/check_white_black_list.md
+Obtains the group member speech scopes	server-docs/group/chat/get-2.md
+OKR Development Guide	server-docs/okr-v1/okr-guide.md
+Open a bot	common-capabilities/applink-protocol/supported-protocol/open-a-bot.md
+Open a calendar and support to define view and date	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-calender/open-a-calendar-and-support-to-define-view-and-date.md
+Open a calender	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-calender/open-a-calender.md
+Open a chat page	common-capabilities/applink-protocol/supported-protocol/open-a-chat-page.md
+Open a Gadget	common-capabilities/applink-protocol/supported-protocol/open-a-gadget.md
+Open a workplace	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-a-workplace.md
+Open an Approval page	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-an-approval-page.md
+Open an H5 app	common-capabilities/applink-protocol/supported-protocol/open-an-h5-app.md
+Open docs	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-docs.md
+Open Lark	common-capabilities/applink-protocol/supported-protocol/open-lark.md
+Open scan function	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-scan-function.md
+Open Task	common-capabilities/applink-protocol/supported-protocol/open-todo/open-todo.md
+Open the schedule creation page	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-calender/open-the-schedule-creation-page.md
+Open the SSO login page	common-capabilities/applink-protocol/supported-protocol/open-the-sso-login-page.md
+Open the task details page	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-todo/open-the-task-details-page.md
+Open the task tab page	common-capabilities/applink-protocol/supported-protocol/open-todo/open-the-task-tab-page.md
+Open the third	uAjLw4CM/uYjL24iN/applink-protocol/supported-protocol/open-calender/open.md
+Open web	common-capabilities/applink-protocol/supported-protocol/open-the-web-view-in-feishu-to-access-the-specified-url.md
+OpenAPI calling method update for Contact members and departments	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/update-for-contact-members-and-departments.md
+OpenAPI supporting message cards	common-capabilities/message-card/api-and-resource-reference.md
+Operate Sheets	server-docs/docs/sheets-v3/spreadsheet-sheet/operate-sheets.md
+Other	faq/others.md
+overflow	common-capabilities/message-card/add-card-interaction/interactive-components/overflow.md
+Overflow	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/overflow.md
+Overtime	server-docs/approval-v4/event/special-event/overtime.md
+overview	uAjLw4CM/ukTMukTMukTM/task-v2/comment/overview.md
+Overview	home/develop-a-gadget-in-5-minutes/create-a-custom-app.md
+Overview	home/quick-access-to-base/preparation.md
+Overview	home/quick-start-of-personnel-and-attendance-management-system/overview.md
+Overview	isv-guides/publish-your-app/publishing-guidelines.md
+Overview	server-docs/admin-v1/admin_dept_stat/overview.md
+Overview	server-docs/admin-v1/admin_user_stat/overview.md
+Overview	server-docs/approval-v4/approval-overview.md
+Overview	server-docs/contact-v3/custom_attr/overview.md
+Overview	server-docs/contact-v3/department/field-overview.md
+Overview	server-docs/contact-v3/employee_type_enum/overview.md
+Overview	server-docs/contact-v3/group/group-member/overview.md
+Overview	server-docs/contact-v3/group/overview.md
+Overview	server-docs/contact-v3/scope/overview.md
+Overview	server-docs/contact-v3/user/field-overview.md
+Overview	server-docs/docs/drive-v1/export_task/export-user-guide.md
+Overview	server-docs/docs/drive-v1/import_task/import-user-guide.md
+Overview	server-docs/docs/drive-v1/introduction.md
+Overview	server-docs/docs/sheets-v3/guide/overview.md
+Overview	server-docs/docs/wiki-v2/getting-start.md
+Overview	server-docs/group/overview.md
+Overview	server-docs/im-v1/introduction.md
+Overview	server-docs/mail-v1/mailgroup-alias/overview.md
+Overview	server-docs/mail-v1/mailgroup-member/overview.md
+Overview	server-docs/mail-v1/mailgroup-permission_member/overview.md
+Overview	server-docs/mail-v1/mailgroup/overview.md
+Overview	server-docs/mail-v1/public_mailbox-alias/overview.md
+Overview	server-docs/mail-v1/public_mailbox-member/overview.md
+Overview	server-docs/mail-v1/public_mailbox/overview.md
+Overview	server-docs/mail-v1/user_mailbox-alias/overview.md
+Overview	server-docs/security_and_compliance-v1/user_migration/overview.md
+Overview	uAjLw4CM/ukTMukTMukTM/group/im-v2/overview.md
+Overview	uAjLw4CM/ukTMukTMukTM/reference/attendance-v1/overview.md
+Overview	uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-version/overview.md
+Overview	uAjLw4CM/ukTMukTMukTM/task-v2/overview.md
+Overview	uAjLw4CM/uYjL24iN/docs-add-on/03-cloud-document-widget-quick-development-guide/03-cloud-document-widget-quick-developme.md
+Overview of application seamless login	server-docs/getting-started/authen-v1/build-login-free-system-.md
+Overview of IDE	tools-and-resources/development-tools/overview-of-ide.md
+Overview of message card builder	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/message-card-builder.md
+Page	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/api/page.md
+Patch Activity Subscription	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist-activity_subscription/patch.md
+Patch chat menu item info	server-docs/group/chat-menu_tree/patch.md
+Patch Comment	uAjLw4CM/ukTMukTMukTM/task-v2/comment/patch.md
+Patch Custom Field	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/patch.md
+Patch Custom Field Option	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field-option/patch.md
+Patch form	server-docs/docs/bitable-v1/form/patch-2.md
+Patch form fields	server-docs/docs/bitable-v1/form/patch.md
+Patch Section	uAjLw4CM/ukTMukTMukTM/task-v2/section/patch.md
+Patch system status	server-docs/personal_settings-v1/system_status/patch.md
+Patch Task	uAjLw4CM/ukTMukTMukTM/task-v2/task/patch.md
+Patch Tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/patch.md
+Perform global configuration	home/develop-a-gadget-in-5-minutes/perform-global-configuration.md
+Permanently Delete Public Mailbox Address	server-docs/mail-v1/public_mailbox/delete.md
+Pin a message	server-docs/im-v1/pin/create.md
+Plain text	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/plain-text.md
+Prep work	home/management-weekly-report-based-docs/prep-work.md
+Prep work	home/quickly-develop-three-party-approvals/prep-work.md
+Prep work	home/sales-statistics-base-on-spreadsheets/prep-work.md
+Prep work	home/todos-daily-reminder-of-weekly-report/prep-work.md
+Preparation	home/automatic-attendance-management-based-on-approval/preparation.md
+Preparation	home/build-a-beautiful-message-card-in-5-minutes/preparation.md
+Preparation	home/develop-a-bot-in-5-minutes/coding.md
+Preparation	home/develop-a-gadget-in-5-minutes/implement-page-logic.md
+Preparation	home/integrating-web-apps-in-5-minutes/configuration-of-sso.md
+Preparation	home/message-development-tutorial/determine-the-api-and-event-to-call.md
+Preparation	home/quick-access-to-base/department-personnel-management-based-on-web-app/preparation.md
+Preparation	home/quick-access-to-base/overview.md
+Preparation	home/quick-access-to-contact-api/preparation.md
+Preparation	home/quick-start-of-personnel-and-attendance-management-system/preparation.md
+Preparation	home/quickly-build-a-feishu-calendar-schedule/preparation.md
+Preparation	home/quickly-create-a-login-free-web-app/prep-work.md
+Preparation	home/quickly-develop-a-web-app-nodejs/preparation.md
+Preparation	home/quickly-develop-interactive-cards/preparation.md
+Preparation	home/replace-links-in-documents-after-data-migration/prep-work.md
+Preparation for third	server-docs/approval-v4/development-guide/third-party-approval-integration/tripartite-approval-and-access-preparation.md
+Preparations	home/agile-project-cycle-management-based-on-bitable/list-of-apis.md
+Prepend Data	server-docs/docs/sheets-v3/data-operation/prepend-data.md
+Preview and publish cards	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/preview-and-save-cards.md
+Preview approval instances	server-docs/approval-v4/instance/approval-preview.md
+Process overview	server-docs/getting-started/getting-started.md
+Project Configuration	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-project-configuration.md
+Public App Purchase	server-docs/application-v6/event/public-app-purchase.md
+Publish And Experience Apps	home/quickly-develop-three-party-approvals/publish-and-experience-apps.md
+Pull chat tabs	server-docs/group/chat-tab/list_tabs.md
+QR SDK Documentation	common-capabilities/sso/web-application-sso/qr-sdk-documentation.md
+Query a User's App Access	server-docs/application-v6/appstore-paid-info/query-a-user's-app-access.md
+Query All Blocks	server-docs/docs/docs/docx-v1/document/list.md
+Query all member information under the role	server-docs/contact-v3/functional_role-member/list.md
+Query an App Tenant’s Paid Orders	server-docs/application-v6/appstore-paid-info/query-an-app-tenant’s-paid-orders.md
+Query Attendance Group by Name	server-docs/attendance-v1/group/search.md
+Query Attendance Shift by Name	server-docs/attendance-v1/shift/query.md
+Query availability of the primary calendar	server-docs/calendar-v4/freebusy/list.md
+Query Block	server-docs/docs/docs/docx-v1/document-block/get.md
+Query Block Children	server-docs/docs/docs/docx-v1/document-block/get-2.md
+Query calendar information	server-docs/calendar-v4/calendar/get.md
+Query Document	server-docs/docs/docs/docx-v1/document/get.md
+Query Document Raw Content	server-docs/docs/docs/docx-v1/document/raw_content.md
+Query Drop	server-docs/docs/sheets-v3/datavalidation/query-datavalidation.md
+Query event view	uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event/instance_view.md
+Query export task results	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/get.md
+Query Filter Condition	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/query.md
+Query Filter View	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/query.md
+Query Floating Image	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/query.md
+Query import task result	server-docs/docs/drive-v1/import_task/get.md
+Query meeting room details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/get.md
+Query meeting room event topics and meeting details	server-docs/meeting_room-v1/api-reference/.md
+Query meeting room list	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/list.md
+Query Order Information	server-docs/application-v6/appstore-paid-info/query-order-information.md
+Query primary calendar information	server-docs/calendar-v4/calendar/primary.md
+Query room availability	server-docs/meeting_room-v1/api-reference/query-meeting-room-freebusy.md
+Query room configuration	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/scope_config/get.md
+Query room level details	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/get.md
+Query room level list	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/list.md
+Query Schedule Information	server-docs/attendance-v1/user_daily_shift/query.md
+Query sheet	ukTMukTMukTM/uUDN04SN0QjL1QDN/sheets-v3/spreadsheet-sheet/get.md
+Query statistical data	server-docs/attendance-v1/user_stats_data/query-3.md
+Query Statistics	server-docs/attendance-v1/Attendance//task/query-statistics-data.md
+Query Statistics Configuration	server-docs/attendance-v1/Attendance//task/query-user-statistics-settings.md
+Query Statistics Header	server-docs/attendance-v1/user_stats_data/query-2.md
+Query Statistics Settings	server-docs/attendance-v1/user_stats_data/query.md
+Query Task Status	server-docs/docs/drive-v1/file/async-task/task_check.md
+Query tenant authorization status	uAjLw4CM/ukTMukTMukTM/application-v6/scope/list.md
+Query the binding status of the Exchange account	server-docs/calendar-v4/exchange_binding/get.md
+Query the calendar list	server-docs/calendar-v4/calendar/list.md
+Query the number of pushers and readers of batch messages	server-docs/im-v1/batch_message/read_user.md
+Query the overall progress of a batch message	server-docs/im-v1/batch_message/get_progress.md
+Query the read status of message	server-docs/im-v1/message/read_users.md
+Query the Schedule Information	server-docs/attendance-v1/Attendance//task/GetScheduledShifts.md
+Query The Specified Mail Group	server-docs/mail-v1/mailgroup/get.md
+Query The Specified Public Mailbox	server-docs/mail-v1/public_mailbox/get.md
+Query the Statistics Table Header	server-docs/attendance-v1/Attendance//task/query-statistics-header.md
+Query the user's task list	server-docs/approval-v4/approval-search/query.md
+Questions on authentication	faq/server-side-develop/questions-on-authentication.md
+Questions on bot	faq/server-side-develop/questions-on-bot.md
+Questions on error codes	faq/server-side-develop/questions-on-error-codes.md
+Questions on Message Card	faq/server-side-develop/questions-on-message-card.md
+Questions on open capabilities	faq/server-side-develop/questions-on-open-capabilities.md
+Questions related to ISV	faq/questions-related-to-isv.md
+Quick approval callback	server-docs/approval-v4/external_approval/quick-approval-callback.md
+Quick Start	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/quick-start.md
+Rate limits	server-docs/getting-started/frequency-control.md
+Re	server-docs/getting-started/api-access-token/auth-v3/app_ticket_resend.md
+Reading a Single Range	server-docs/docs/sheets-v3/data-operation/reading-a-single-range.md
+Reading Multiple Ranges	server-docs/docs/sheets-v3/data-operation/reading-multiple-ranges.md
+Real machine preview	tools-and-resources/development-tools/development-of-block/real-machine-preview.md
+Real Machine Preview	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-real-machine-preview.md
+Recall message	server-docs/im-v1/message/delete.md
+Recall message	server-docs/im-v1/message/events/recalled.md
+Recall messages in batches	server-docs/im-v1/batch_message/delete.md
+Receive comments	server-docs/approval-v4/instance-comment/list.md
+Receive message	server-docs/im-v1/message/events/receive.md
+Received message content	server-docs/im-v1/message-content-description/message_content.md
+Recognize business cards in pictures	uAjLw4CM/ukTMukTMukTM/document_ai-v1/business_card/recognize.md
+recognize invoice	uAjLw4CM/ukTMukTMukTM/document_ai-v1/invoice/recognize.md
+Record filter guide	uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-table-record/record-filter-guide.md
+Recording overview	server-docs/vc-v1/meeting-recording/recording-overview.md
+Refuse to approve tasks	server-docs/approval-v4/task/reject.md
+Related documents	home/develop-a-bot-in-5-minutes/release.md
+Related documents	home/integrating-web-apps-in-5-minutes/related-documents.md
+Related documents	home/quickly-create-a-login-free-web-app/related-documents.md
+Release Address From Recycle Bin	server-docs/mail-v1/user_mailbox/delete.md
+Remote Debugging	tools-and-resources/development-tools/development-of-gadget-in-tools/gadget-debugging/feishu-developer-tools-remote-debugging.md
+Remove an ACL	server-docs/calendar-v4/calendar-acl/events/deleted.md
+Remove Conditional Formatting Rules	server-docs/docs/sheets-v3/conditionformat/condition-format-delete.md
+Remove Custom Field From Resource	uAjLw4CM/ukTMukTMukTM/task-v2/custom_field/remove.md
+Remove Dependency	uAjLw4CM/ukTMukTMukTM/task-v2/task/remove_dependencies.md
+Remove members from task	uAjLw4CM/ukTMukTMukTM/task-v2/task/remove_members.md
+Remove participants	server-docs/vc-v1/meeting/kickout.md
+Remove task from tasklist	uAjLw4CM/ukTMukTMukTM/task-v2/task/remove_tasklist.md
+Remove task reminders	uAjLw4CM/ukTMukTMukTM/task-v2/task/remove_reminders.md
+Remove Tasklist Members	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/remove_members.md
+Remove the Drop	server-docs/docs/sheets-v3/datavalidation/delete-datavalidation.md
+Remove User Group Member	server-docs/contact-v3/group/group-member/remove.md
+Remove users or bots from a group	server-docs/group/chat-member/delete.md
+Replace cells	server-docs/docs/sheets-v3/data-operation/replace.md
+Reply meeting room event instance	server-docs/meeting_room-v1/api-reference/reply-meeting-room-event-instance.md
+Reply message	server-docs/im-v1/message/reply.md
+reset user enterprise email password	server-docs/admin-v1/password/reset.md
+Resource introduction	server-docs/approval-v4/approval/overview-of-approval-resources.md
+Resource introduction	server-docs/approval-v4/external_approval/overview.md
+Resource introduction	server-docs/approval-v4/external_instance/overview.md
+Resource introduction	server-docs/approval-v4/external_task/overview.md
+Resource introduction	server-docs/approval-v4/file/overview.md
+Resource introduction	server-docs/approval-v4/instance-comment/overview.md
+Resource introduction	server-docs/approval-v4/instance/overview-approval-instance.md
+Resource introduction	server-docs/approval-v4/task/introduction.md
+Resource introduction	server-docs/contact-v3/functional_role-member/resource-introduction.md
+Resource introduction	server-docs/contact-v3/functional_role/resource-introduction.md
+Resource introduction	server-docs/group/chat-announcement/intro.md
+Resource introduction	server-docs/group/chat-member/intro.md
+Resource introduction	server-docs/group/chat-menu_tree/overview.md
+Resource introduction	server-docs/group/chat/intro.md
+Resource introduction	server-docs/im-v1/message-card/overview.md
+Resource introduction	server-docs/im-v1/message-reaction/overview-of-message-reaction-resources.md
+Resource introduction	server-docs/im-v1/message/intro.md
+Resource introduction	server-docs/vc-v1/report/meeting-report-overview.md
+Resource introduction	server-docs/vc-v1/reserve/schedule-meeting-overview.md
+Resource introduction	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/export/export-overview.md
+Resource introduction	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/meeting-room-data/resource-introduction.md
+Resource introduction	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/room-level-overview.md
+Resource introduction	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/room-overview.md
+Resource introduction	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/scope_config/room-configuration-overview.md
+Restore deleted users	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/resurrect.md
+Resubmit the task for approval	server-docs/approval-v4/task/resubmit.md
+Retrieve Protection Scopes	server-docs/docs/sheets-v3/protect-range/retrieve-protection-scopes.md
+Retrieve the result of Wiki task	server-docs/docs/wiki-v2/task/get.md
+Return approval task	server-docs/approval-v4/task/specified_rollback.md
+Review custom apps	best-practices/intro-to-custom-app-review.md
+Revoke approval instances	server-docs/approval-v4/instance/cancel.md
+Revoke group pinning	server-docs/group/chat/delete_top_notice.md
+Rich text	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/rich-text.md
+Run	home/sales-statistics-base-on-spreadsheets/run.md
+Sample Codes	tools-and-resources/development-tools/development-of-gadget-in-tools/automated-testing/sample-codes.md
+Schedule a meeting	server-docs/vc-v1/reserve/apply.md
+Schedule is changed	server-docs/calendar-v4/calendar-event/events/changed.md
+Scheduled offline of Docs 1.0 creation capability	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/docs-create-ability-offline.md
+Scheduled sunsetting of selected legacy H5 SDK domains	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/scheduled-sunsetting-of-selected-legacy-h5-sdk-domains.md
+SDK Guide	uAjLw4CM/uYjL24iN/mobile-app/sdk.md
+Search and view departmental information	home/mass-messaging-to-designated-departments/search-and-view-departmental-information.md
+Search App Admin List	server-docs/application-v6/admin/search-app-admin-list.md
+Search Calendar	server-docs/calendar-v4/calendar/search.md
+Search Event	server-docs/calendar-v4/calendar-event/search.md
+Search for departments	server-docs/contact-v3/department/search.md
+Search for groups visible to a user or bot	server-docs/group/chat/search.md
+Search meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/search.md
+Search records	uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-table-record/search.md
+Search room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/search.md
+Search Users	server-docs/historic-version//user/search-users.md
+Search Wiki	server-docs/docs/wiki-v2/search_wiki.md
+Search Workplace Access Data	uAjLw4CM/ukTMukTMukTM/workplace-v1/workplace_access_data/search.md
+Section Feature Overview	uAjLw4CM/ukTMukTMukTM/task-v2/section/section-feature-overview.md
+Selection	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/selection.md
+SelectMenu	common-capabilities/message-card/add-card-interaction/interactive-components/selectmenu.md
+Send and update approval bot messages	home/quickly-develop-three-party-approvals/send-and-update-approval-bot-messages.md
+Send Bot messages	server-docs/approval-v4/message/send-bot-messages.md
+Send buzz messages in apps	server-docs/im-v1/buzz-messages/urgent_app.md
+Send message	server-docs/im-v1/message/create.md
+Send Message	uAjLw4CM/ukTMukTMukTM/reference/mail-v1/user_mailbox-message/send.md
+Send message cards that are only visible to certain people	server-docs/im-v1/message-card/send-message-cards-that-are-only-visible-to-certain-people.md
+Send message cards with app bots	common-capabilities/message-card/getting-started/quick-start.md
+Send message cards with custom bot	uAjLw4CM/ukzMukzMukzM/feishu-cards/quick-start/send-feishu-cards-with-app-bots.md
+Send message using card ID	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/send-message-card/send-message-using-card-id.md
+Send messages in batches	server-docs/im-v1/batch_message/send-messages-in-batches.md
+Send messages using card JSON data	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/send-message-card/send-messages-using-card-json-data.md
+Sent message content	server-docs/im-v1/message-content-description/create_json.md
+Separator	common-capabilities/message-card/message-cards-content/divider-line-module.md
+Server Error Codes	server-docs/getting-started/server-error-codes.md
+Server SDK	ukTMukTMukTM/uETO1YjLxkTN24SM5UjN.md
+Set Cell Style	server-docs/docs/sheets-v3/data-operation/set-cell-style.md
+Set Drop	server-docs/docs/sheets-v3/datavalidation/set-dropdown.md
+Set IP allowlist	server-docs/getting-started/ip-allowlist.md
+Set meeting host	server-docs/vc-v1/meeting/set_host.md
+Set room configuration	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/scope_config/create.md
+Set screen orientation	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/orientation.md
+Set the navigation bar color	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/set-navigation-bar-color.md
+Set up and send interactive message cards	home/interactive-message-card-sending/set-up-interactive-message-cards-and-send-them.md
+Share app	best-practices/access-the-sharing-function.md
+Share started	server-docs/vc-v1/meeting/events/share_started.md
+sheets	server-docs/docs/sheets-v3/guide/sheets-faq.md
+Shift swap	server-docs/approval-v4/event/special-event/shift-change.md
+Simulator	tools-and-resources/development-tools/development-of-block/block-simulator.md
+Single	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/single-select-dropdown-menu.md
+Single	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/single-select-user-picker.md
+Solve or Restore a Comment	server-docs/docs/drive-v1/CommentAPI/patch.md
+Some APIs under message and group domain add unsupported message type verification	faq/breaking-change/unsupported-message-type-verification.md
+Sort chat menus	server-docs/group/chat-menu_tree/sort.md
+Sort chat tab	server-docs/group/chat-tab/sort_tabs.md
+Specify group administrators	server-docs/group/chat-member/add_managers.md
+Split Cells	server-docs/docs/sheets-v3/data-operation/split-cells.md
+Stability and Security Requirements	isv-guides/management-practice/stability-and-security-requirements.md
+Start of corporate meeting	server-docs/vc-v1/meeting/events/all_meeting_started.md
+Start recording	server-docs/vc-v1/meeting-recording/start.md
+Start recording	server-docs/vc-v1/meeting/events/recording_started.md
+Status of third	server-docs/approval-v4/external_task/list.md
+Step 1: Create a message card	home/build-a-beautiful-message-card-in-5-minutes/build-static-cards.md
+Step 1: Create a test app	home/automatic-attendance-management-based-on-approval/step-1-create-a-test-application.md
+Step 1: Create a test app	home/integrating-web-apps-in-5-minutes/step-1-create-enterprise-self-built-applications.md
+Step 1: Create a test app	home/quick-access-to-contact-api/step-1-create-a-test-application.md
+Step 1: Create a test app	home/quickly-create-a-login-free-web-app/try-the-web-app-on-feishu.md
+Step 1: Create a test app	home/quickly-develop-a-web-app-nodejs/step-1-create-app.md
+Step 1: Create an App	home/develop-a-gadget-in-5-minutes/create-an-app.md
+Step 1: Create and configure an app	home/develop-a-bot-in-5-minutes/step-1-create-app-and-enable-robot-capabilities.md
+Step 1: Create and configure an app	home/quick-access-to-base/department-personnel-management-based-on-web-app/step-1-create-and-configure-an-application.md
+Step 1: Create and configure an app	home/quick-start-of-personnel-and-attendance-management-system/step-1-create-and-configure-an-application.md
+Step 1: Create and configure an app	home/quickly-develop-interactive-cards/step-one-create-and-configure-the-application.md
+Step 1: Create and configure an App	home/replace-links-in-documents-after-data-migration/list-of-apis.md
+Step 1: Create and configure an application	home/management-weekly-report-based-docs/step-1-create-and-configure-an-application.md
+Step 1: Create and configure an application	home/quick-access-to-base/step-1-create-and-configure-an-application.md
+Step 1: Create and configure an application	home/quickly-build-a-feishu-calendar-schedule/step-1-create-and-configure-an-application.md
+Step 1: Create and configure the application	home/agile-project-cycle-management-based-on-bitable/prep-work.md
+Step 1: Create and configure the application	home/calendar-event-sync/determine-which-api-needs-to-be-called.md
+Step 1: Create and configure the application	home/message-development-tutorial/turn-on-app-permissions.md
+Step 1: Create and configure the application	home/todos-daily-reminder-of-weekly-report/list-of-apis.md
+Step 2: Add events	server-docs/event-subscription/event-subscription-configure-/subscription-event-case.md
+Step 2: Add the robot to the group	home/management-weekly-report-based-docs/step-2-add-the-robot-to-the-group.md
+Step 2: Add the robot to the group	home/todos-daily-reminder-of-weekly-report/run.md
+Step 2: Build message cards	home/quick-start-of-personnel-and-attendance-management-system/step-2-build-a-message-card.md
+Step 2: Build message cards	home/quickly-develop-interactive-cards/step-2-build-the-message-card.md
+Step 2: Create Base	home/agile-project-cycle-management-based-on-bitable/run.md
+Step 2: Create custom approval	home/automatic-attendance-management-based-on-approval/step-2-create-a-custom-approval.md
+Step 2: Download and configure the sample code	home/develop-a-bot-in-5-minutes/step-3-configure-application-credentials.md
+Step 2: Download and configure the sample code	home/message-development-tutorial/robot-creates-group-chat.md
+Step 2: Download and run sample code	home/quick-access-to-base/department-personnel-management-based-on-web-app/step-2-download-and-run-sample-code.md
+Step 2: Download and run sample code	home/quick-access-to-base/step-2-download-and-run-sample-code.md
+Step 2: Download and run sample code	home/quickly-develop-a-web-app-nodejs/step-2-download-and-run-sample-code.md
+Step 2: Download and run the code sample	home/replace-links-in-documents-after-data-migration/run.md
+Step 2: Download and run the sample code	home/integrating-web-apps-in-5-minutes/step-3-start-the-local-service.md
+Step 2: Obtain access credentials	home/quickly-build-a-feishu-calendar-schedule/step-2-obtain-access-credentials.md
+Step 2: Query calendar information and subscribe to calendar schedule change events	home/calendar-event-sync/subscribe-to-events.md
+Step 2: Start the local service	home/quick-access-to-contact-api/step-2-start-the-local-service.md
+Step 2: Start the local service	home/quickly-create-a-login-free-web-app/start-the-local-service.md
+Step 2：Create App	home/build-a-beautiful-message-card-in-5-minutes/create-app.md
+Step 3: Configure card request address	home/build-a-beautiful-message-card-in-5-minutes/add-interaction.md
+Step 3: Configure event subscription	home/develop-a-bot-in-5-minutes/step-5-configure-event-subscription.md
+Step 3: Configure event subscription	home/quick-access-to-contact-api/step-3-configure-the-event-subscription-request-address.md
+Step 3: Configure the web app	home/integrating-web-apps-in-5-minutes/step-4-configure-the-home-page-address.md
+Step 3: Configure web app URL	home/quickly-create-a-login-free-web-app/configure-the-web-application-access-address.md
+Step 3: Create a custom approval instance	home/quick-start-of-personnel-and-attendance-management-system/step-3-create-a-custom-approval-instance.md
+Step 3: Create a group chat and send an alert	home/message-development-tutorial/the-robot-sends-an-alarm-notification.md
+Step 3: Create a weekly report template	home/management-weekly-report-based-docs/step-3-create-a-weekly-report-template.md
+Step 3: Develop gadget	home/develop-a-gadget-in-5-minutes/draw-a-personal-signature-page.md
+Step 3: Download and configure the sample code	home/quickly-develop-interactive-cards/step-3-download-and-configure-the-project.md
+Step 3: Download and run the sample code	home/agile-project-cycle-management-based-on-bitable/experience-the-app.md
+Step 3: Download and run the sample code	home/todos-daily-reminder-of-weekly-report/download-and-run-the-sample-code.md
+Step 3: Experience	home/replace-links-in-documents-after-data-migration/experience-the-app.md
+Step 3: Experience the effect	home/quick-access-to-base/department-personnel-management-based-on-web-app/step-3-experience-the-effect.md
+Step 3: Experience the effect	home/quick-access-to-base/step-3-experience-the-effect.md
+Step 3: Get calendar information	home/calendar-event-sync/calendar-sync.md
+Step 3: Get the main calendar of the application	home/quickly-build-a-feishu-calendar-schedule/step-3-get-the-main-calendar-of-the-application.md
+Step 3: Receive events	server-docs/event-subscription/event-subscription-configure-/encrypt-key-encryption-configuration-case.md
+Step 3: Start and configure the web app	home/quickly-develop-a-web-app-nodejs/step-3-start-and-configure-the-web-app.md
+Step 3: Start the local service	home/automatic-attendance-management-based-on-approval/step-3-start-the-local-service.md
+Step 4: Configure event subscription	home/automatic-attendance-management-based-on-approval/step-4-configure-the-event.md
+Step 4: Debuging the Gadget	home/develop-a-gadget-in-5-minutes/preview-and-debug.md
+Step 4: Download and configure the project	home/quick-start-of-personnel-and-attendance-management-system/step-4-download-and-configure-the-project.md
+Step 4: Download and run the sample code	home/management-weekly-report-based-docs/run.md
+Step 4: Experience	home/agile-project-cycle-management-based-on-bitable/experience-the-effect.md
+Step 4: Experience the bot	home/develop-a-bot-in-5-minutes/step-9-experience-the-robot.md
+Step 4: Experience the effect	home/integrating-web-apps-in-5-minutes/step-7-experience-the-web-application.md
+Step 4: Experience the effect	home/quick-access-to-contact-api/step-4-experience-the-effect.md
+Step 4: Experience the effect	home/quickly-develop-a-web-app-nodejs/step-4-experience-the-effect.md
+Step 4: Experience the effect	home/todos-daily-reminder-of-weekly-report/experience-the-app.md
+Step 4: Experience the web app	home/quickly-create-a-login-free-web-app/experience-the-web-application.md
+Step 4: Get schedule information	home/calendar-event-sync/event-sync.md
+Step 4: Listen for message card callback	home/message-development-tutorial/monitor-and-interact-with-messages-in-the-group.md
+Step 4: Send message card	home/build-a-beautiful-message-card-in-5-minutes/send-message-card.md
+Step 4: Start local service	home/quickly-develop-interactive-cards/step-4-start-local-service.md
+Step 4: View user or conference room schedule free/busy	home/quickly-build-a-feishu-calendar-schedule/step-4-view-user-or-conference-room-schedule-freebusy.md
+Step 5: Configure event subscriptions	home/quickly-develop-interactive-cards/step-5-configure-event-subscription.md
+Step 5: Create an Agenda	home/quickly-build-a-feishu-calendar-schedule/step-5-create-an-agenda.md
+Step 5: Experience the effect	home/automatic-attendance-management-based-on-approval/step-5-experience-the-effect.md
+Step 5: Experience the effect	home/management-weekly-report-based-docs/experience-the-app.md
+Step 5: Listen to group messages	home/message-development-tutorial/modify-the-group-name-after-solving-the-problem.md
+Step 5: Publish the Gadget	home/develop-a-gadget-in-5-minutes/upload-project-and-release.md
+Step 5: Respond to user actions	home/build-a-beautiful-message-card-in-5-minutes/feedback-on-user-behavior.md
+Step 5: Start the project and service	home/quick-start-of-personnel-and-attendance-management-system/step-5-start-the-project-and-service.md
+Step 6: Add schedule participants	home/quickly-build-a-feishu-calendar-schedule/step-6-add-schedule-participants.md
+Step 6: Configure event subscription	home/quick-start-of-personnel-and-attendance-management-system/step-6-configure-event-subscription.md
+Step 6: Experience the effect	home/quickly-develop-interactive-cards/step-6-experience-the-effect.md
+Step 6: Obtain group historical messages for review	home/message-development-tutorial/obtain-chat-history-of-messages-for-review.md
+Step 7: Experience the effect	home/quick-start-of-personnel-and-attendance-management-system/step-7-experience-the-effect.md
+Step2: Create a gadget project	home/develop-a-gadget-in-5-minutes/create-a-gadget-project.md
+Stop recording	server-docs/vc-v1/meeting-recording/stop.md
+Stop recording	server-docs/vc-v1/meeting/events/recording_ended.md
+Store app development guide	server-docs/approval-v4/development-guide/store-app-development-guide.md
+Store applications get app_access_token	server-docs/getting-started/api-access-token/auth-v3/app_access_token.md
+Store applications get tenant_access_token	server-docs/getting-started/api-access-token/auth-v3/tenant_access_token.md
+Stream Recognition	server-docs/ai/speech_to_text-v1/speech/stream_recognize.md
+Style	tools-and-resources/design-specification/gadget-design-specification/visual-specifications/style.md
+Subscribe ACL Event	server-docs/calendar-v4/calendar-acl/subscription.md
+Subscribe Calendar	server-docs/calendar-v4/calendar/subscribe.md
+Subscribe Calendar Changes	server-docs/calendar-v4/calendar/subscription.md
+Subscribe Docs events	server-docs/docs/drive-v1/event/subscribe.md
+Subscribe Event Changes	server-docs/calendar-v4/calendar-event/subscription.md
+Subscribe to an Approvals Event	server-docs/approval-v4/approval（history-version）/v2/feishu-native-approval/subscribe-to-an-approvals-event-.md
+Subscribe to approval events	server-docs/approval-v4/event/event-interface/subscribe.md
+Subscribe to Events	server-docs/docs/events.md
+Subscribe to user	home/interactive-session-based-robot/subscribe-to-user-group-entry-events-and-send.md
+Subscribe to user group entry events and send	home/event-based-messaging/subscribe-to-user-group-entry-events-and-send.md
+Subscription steps	server-docs/approval-v4/event/subscription-steps.md
+Swipe to close the app	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/slide-to-close-apps.md
+Sync instances	server-docs/approval-v4/external_instance/create.md
+Synchronous Three	home/quickly-develop-three-party-approvals/three-party-approval-instance-synchronization.md
+Table	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/table.md
+Task Feature Overview	uAjLw4CM/ukTMukTMukTM/task-v2/task/overview.md
+Task List Query	server-docs/approval-v4/approval（history-version）/v2/approval-search/task-list-query.md
+Tasklist Features Overview	uAjLw4CM/ukTMukTMukTM/task-v2/tasklist/overview.md
+Termination	server-docs/contact-v3/user/events/deleted.md
+Test companies and users	home/introduction-to-custom-app-development/testing-enterprise-and-personnel-functions.md
+Text	common-capabilities/message-card/message-cards-content/embedded-non-interactive-elements/text.md
+Text + Button	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/combinations/text-button.md
+Text + Date picker	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/combinations/text-date-picker.md
+Text + Image	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/combinations/text-image.md
+Text + Option picker	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/combinations/text-option-picker.md
+Text + Overflow button	ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/component-list/combinations/text-overflow-button.md
+Text Translation	server-docs/ai/translation-v1/text/translate.md
+The administrative scope of a member under a query role	server-docs/contact-v3/functional_role-member/get.md
+The API for updating departments now supports "Department supervisor" and "Department HRBP" data clearance	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/department-supervisor-and-department-hrbp-data-clearance.md
+The msg of the successful response of the message and group business domain OpenAPIs are changed from "ok" to "success"	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/the-msg-of-successfully-response-of-apis-are-changed.md
+The sending messages OpenAPIs of historical versions no longer support the bot to reply to users' @ messages when it is not in the group	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/reply-to-mentioned-messages-when-not-in-the-group.md
+The Token API no longer supports using GET requests	faq/breaking-change/the-token-api-no-longer-supports-using-get-requests.md
+Third	server-docs/meeting_room-v1/event/third-room-event-changes.md
+Thread Introduction	uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/thread-introduction.md
+Three	home/quickly-develop-three-party-approvals/three-party-approval-example-verification.md
+Three	home/quickly-develop-three-party-approvals/three-party-expedited-approval.md
+Three	server-docs/approval-v4/development-guide/third-party-approval-integration/three-party-approval-access-guide.md
+Time selector	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/interactive-components/time-selector.md
+Title	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/title.md
+Transfer Ownership	server-docs/docs/drive-v1/permission/permission-member/transfer-ownership.md
+Transfer the approval task	server-docs/approval-v4/task/transfer.md
+Unbind meeting chat	uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event-meeting_chat/delete.md
+Unbind the Exchange account	server-docs/calendar-v4/exchange_binding/delete.md
+Understand the card structure	common-capabilities/message-card/getting-started/card-structure/card-content.md
+Unit limit is now set at 1,000	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/unit-limit-is-now-set-at-1000.md
+Unpin a message	server-docs/im-v1/pin/delete.md
+Unsubscribe ACL Event	server-docs/calendar-v4/calendar-acl/unsubscription.md
+Unsubscribe Calendar	server-docs/calendar-v4/calendar/unsubscribe.md
+Unsubscribe Calendar Changes	server-docs/calendar-v4/calendar/unsubscription.md
+Unsubscribe Event Changes	server-docs/calendar-v4/calendar-event/unsubscription.md
+Unsubscribe from approval events	server-docs/approval-v4/event/event-interface/unsubscribe.md
+Upcoming Message History Visibility Controls on Messenger Events and APIs	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/visibility-control-of-historical-messages.md
+Update a record	server-docs/docs/bitable-v1/app-table-record/update.md
+Update a schedule	server-docs/vc-v1/reserve/update.md
+Update app availability	uAjLw4CM/ukTMukTMukTM/application-v6/application-visibility/patch.md
+Update app feed card	uAjLw4CM/ukTMukTMukTM/group/im-v2/app_feed_card-batch/update.md
+Update App Name	server-docs/docs/bitable-v1/app/update.md
+Update application information	server-docs/application-v6/application/patch-2.md
+Update Block	server-docs/docs/docs/docx-v1/document-block/patch.md
+Update Bot messages	server-docs/approval-v4/message/update-bot-messages.md
+Update calendar information	server-docs/calendar-v4/calendar/patch.md
+Update chat tab	server-docs/group/chat-tab/update_tabs.md
+Update Conditional Formatting Rules	server-docs/docs/sheets-v3/conditionformat/condition-format-update.md
+Update data table	server-docs/docs/bitable-v1/app-table/patch.md
+Update department information in whole	server-docs/contact-v3/department/update.md
+Update DepartmentID	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/update_department_id.md
+Update document sharing settings	server-docs/docs/drive-v1/permission/permission-public/patch.md
+Update Drop	server-docs/docs/sheets-v3/datavalidation/update-datavalidation.md
+Update Event	server-docs/calendar-v4/calendar-event/patch.md
+Update feed card button	uAjLw4CM/ukTMukTMukTM/group/im-v2/chat_button/update.md
+Update Feishu card	uAjLw4CM/ukzMukzMukzM/feishu-cards/update-feishu-card.md
+Update field	server-docs/docs/bitable-v1/app-table-field/update.md
+Update Filter	server-docs/docs/sheets-v3/spreadsheet-sheet-filter/update.md
+Update Filter Condition	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/spreadsheet-sheet-filter_view-condition/update.md
+Update Filter View	server-docs/docs/sheets-v3/spreadsheet-sheet-filter_view/patch.md
+Update Floating Image	server-docs/docs/sheets-v3/spreadsheet-sheet-float_image/patch.md
+Update group announcement info	server-docs/group/chat-announcement/patch.md
+Update group information	server-docs/group/chat/update.md
+Update group pinning	server-docs/group/chat/put_top_notice.md
+Update meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/events/updated.md
+Update meeting room	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room/patch.md
+Update OKR progress	server-docs/okr-v1/progress_record/update.md
+Update records	server-docs/docs/bitable-v1/app-table-record/batch_update.md
+Update Reply	server-docs/docs/drive-v1/CommentAPI/update.md
+Update reserve admin	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/reserve_config-admin/patch.md
+Update reserve form	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/reserve_config-form/patch.md
+Update reserve limitation	server-docs/vc-v1/reserve_config/patch.md
+Update role	server-docs/docs/bitable-v1/advanced-permission/app-role/update.md
+Update role name	server-docs/contact-v3/functional_role/update.md
+Update room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/events/updated.md
+Update room level	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/room_level/patch.md
+Update room reserve limitation	uAjLw4CM/ukTMukTMukTM/reference/vc-v1/reserve_config/events/updated.md
+Update Rows or Columns	server-docs/docs/sheets-v3/sheet-rowcol/update-rows-or-columns.md
+Update Sheet Properties	server-docs/docs/sheets-v3/spreadsheet-sheet/update-sheet-properties.md
+Update Spreadsheet Properties	server-docs/docs/sheets-v3/spreadsheet/update-spreadsheet-properties.md
+Update Statistics Settings	server-docs/attendance-v1/Attendance//task/update-user-stats-settings.md
+Update Statistics Settings	server-docs/attendance-v1/user_stats_data/update.md
+update subscription status	server-docs/docs/drive-v1/file-subscription/patch.md
+Update the contacts permission scope an app can access	uAjLw4CM/ukTMukTMukTM/application-v6/application-contacts_range/patch.md
+Update the message card sent by the app	server-docs/im-v1/message-card/patch.md
+Update title	server-docs/docs/wiki-v2/space-node/update_title.md
+Update User Group	server-docs/contact-v3/group/patch.md
+Update UserID	uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/update_user_id.md
+Update version information	server-docs/application-v6/application/patch.md
+Update View	server-docs/docs/bitable-v1/app-table-view/patch.md
+Update Wiki space settings	server-docs/docs/wiki-v2/space-setting/update.md
+Update Workflow status	uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-workflow/update.md
+Update Workforce Type	server-docs/contact-v3/employee_type_enum/update.md
+UpdatePermissionMember	server-docs/docs/drive-v1/permission/permission-member/update.md
+Updates group speech scopes	server-docs/group/chat/update-2.md
+Upgraded Group Announcement and API Changes	uAjLw4CM/ugTN1YjL4UTN24CO1UjN/breaking-change/launching-the-upgraded-group-announcement.md
+Upload a badge image	uAjLw4CM/ukTMukTMukTM/reference/admin-v1/badge_image/create.md
+Upload Attachment	uAjLw4CM/ukTMukTMukTM/task-v2/attachment/upload.md
+Upload file	server-docs/im-v1/file/create.md
+Upload files	server-docs/approval-v4/file/upload-files.md
+Upload Files	server-docs/attendance-v1/Attendance//rule/file_upload.md
+Upload Files	server-docs/docs/drive-v1/upload/upload_all.md
+Upload image	server-docs/im-v1/image/create.md
+Upload Media	server-docs/docs/drive-v1/media/upload_all.md
+Upload progress record image	server-docs/okr-v1/image/upload.md
+User and bot chat first created	server-docs/group/chat-member/event/bot-events.md
+User identification concepts	home/user-identity-introduction/introduction.md
+User list	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/user-list.md
+User profile	uAjLw4CM/ukzMukzMukzM/feishu-cards/card-components/content-components/user-profile.md
+User task status change event	server-docs/attendance-v1/event/user-task-status-change-event.md
+UserFeedback	tools-and-resources/userfeedback.md
+Users join a group	server-docs/group/chat-member/event/added-2.md
+Users leave a group	server-docs/group/chat-member/event/deleted.md
+Users or bots join a group voluntarily	server-docs/group/chat-member/me_join.md
+VChart Component	uAjLw4CM/uYjL24iN/block/component/extend/vchart-component.md
+VChart Component	uYjL24iN/uUTM5UjL1ETO14SNxkTN/extension/vcharts-component.md
+Verify App Admin	server-docs/application-v6/admin/verify-app-admin.md
+Verify instances	server-docs/approval-v4/external_instance/check.md
+Video Conferencing overview	server-docs/vc-v1/video-conferencing-overview.md
+View approval definitions	server-docs/approval-v4/approval/get.md
+View synchronized organizational structure	home/synchronize-corporate-organizational-structure-to-feishu/view-the-synchronized-organization-structure.md
+Vote	common-capabilities/message-card/sample-code/vote.md
+web	uYjL24iN/uMTMuMTMuMTM/web-app-open-ability/web-meta.md
+Withdraw Application Release Application	server-docs/application-v6/event/publish_revoke.md
+Write Data to a Single Range	server-docs/docs/sheets-v3/data-operation/write-data-to-a-single-range.md
+Write Data to Multiple Ranges	server-docs/docs/sheets-v3/data-operation/write-data-to-multiple-ranges.md
+Write Images	server-docs/docs/sheets-v3/data-operation/write-images.md

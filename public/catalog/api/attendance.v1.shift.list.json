@@ -1,0 +1,1 @@
+{"name":"attendance.v1.shift.list","method":"GET","path":"/open-apis/attendance/v1/shifts","description":"Fake duty settings in Feishu personnel management background - [Shift configuration] page turn query","identities":["bot"],"query":{}}

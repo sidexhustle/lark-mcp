@@ -1,0 +1,1 @@
+{"name":"directory.v1.collaborationTenant.list","method":"GET","path":"/open-apis/directory/v1/collaboration_tenants","description":"Query the list of trusted parties by Admin - When creating a rule, you need to know the tenant key o","identities":["bot","user"],"query":{}}

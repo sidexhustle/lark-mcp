@@ -1,0 +1,1 @@
+{"name":"okr.v1.progressRecord.get","method":"GET","path":"/open-apis/okr/v1/progress_records/:progress_id","description":"Get OKR progress records - Obtain OKR progress record details according to ID","identities":["bot","user"],"path_params":{},"query":{}}

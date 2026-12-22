@@ -1,0 +1,1 @@
+{"name":"mail.v1.userMailboxAlias.create","method":"POST","path":"/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/aliases","description":"User Mailbox - Create A Member's Email Alias - Creates a member's email alias","identities":["bot"],"path_params":{},"body":{}}

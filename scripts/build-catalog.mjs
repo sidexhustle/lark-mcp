@@ -8,7 +8,8 @@ const VERSION = "0.5.1";
 const PACKAGE_NAME = "@larksuiteoapi/lark-mcp";
 const ROOT = resolve(import.meta.dirname, "..");
 const CATALOG_DIR = join(ROOT, "public", "catalog");
-const APIS_DIR = join(CATALOG_DIR, "apis");
+const API_DIR = join(CATALOG_DIR, "api");
+const tsvField = (value) => String(value).replace(/[\t\r\n]+/g, " ").trim();
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: "utf8", stdio: options.capture ? "pipe" : "inherit", ...options.spawn });
@@ -153,9 +154,8 @@ async function main() {
 
     const apis = await loadApis(packageDir);
     await rm(CATALOG_DIR, { recursive: true, force: true });
-    await mkdir(APIS_DIR, { recursive: true });
+    await mkdir(API_DIR, { recursive: true });
 
-    const grouped = new Map();
     const searchApis = [];
     let maxApiFileBytes = 0;
     for (const api of apis) {
@@ -167,33 +167,32 @@ async function main() {
       if (schema.params) entry.query = compactSchema(zodToJsonSchema(schema.params, { $refStrategy: "none", target: "jsonSchema7" }));
       if (schema.data) entry.body = compactSchema(zodToJsonSchema(schema.data, { $refStrategy: "none", target: "jsonSchema7" }));
 
-      const project = String(api.project || "other").replace(/[^a-zA-Z0-9_-]/g, "_");
-      if (!grouped.has(project)) grouped.set(project, {});
-      grouped.get(project)[api.name] = entry;
-      searchApis.push([api.name, entry.method, entry.path, entry.description, identities]);
+      if (!/^[A-Za-z0-9_.]+$/.test(api.name)) throw new Error(`Unexpected API name: ${api.name}`);
+      // One small file per API so `lark_api_describe` parses only what it needs.
+      const text = JSON.stringify({ name: api.name, ...entry });
+      await writeFile(join(API_DIR, `${api.name}.json`), text);
+      maxApiFileBytes = Math.max(maxApiFileBytes, Buffer.byteLength(text));
+      searchApis.push([api.name, entry.method, entry.path, identities.join(","), entry.description]);
     }
     if (!searchApis.some((row) => row[0] === "im.v1.message.create")) {
       throw new Error("Sanity check failed: im.v1.message.create is missing");
     }
 
-    for (const [project, entries] of [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-      const text = JSON.stringify(Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))));
-      await writeFile(join(APIS_DIR, `${project}.json`), text);
-      maxApiFileBytes = Math.max(maxApiFileBytes, Buffer.byteLength(text));
-    }
 
     const docs = await fetchDocs();
-    // Doc URLs share a long prefix; store only the suffix to keep the index small and fast to parse.
-    const docRows = docs.filter((doc) => doc.url.startsWith(DOC_BASE)).map((doc) => [doc.title, doc.url.slice(DOC_BASE.length)]);
-    const index = {
-      v: 2,
-      source: `${PACKAGE_NAME}@${VERSION} (MIT); Lark English documentation`,
-      doc_base: DOC_BASE,
-      apis: [...searchApis].sort((a, b) => a[0].localeCompare(b[0])),
-      docs: docRows,
-    };
-    const indexText = JSON.stringify(index);
-    await writeFile(join(CATALOG_DIR, "index.json"), indexText);
+    // Plain TSV (no JSON parsing at runtime): the Worker scans one lower-cased string with indexOf.
+    // apis.tsv: name, method, path, identities (comma separated), description
+    const apisText = searchApis
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map((row) => row.map(tsvField).join("\t"))
+      .join("\n");
+    await writeFile(join(CATALOG_DIR, "apis.tsv"), `${apisText}\n`);
+    // docs.tsv: title, URL suffix relative to https://open.larksuite.com/document/
+    const docsText = docs
+      .filter((doc) => doc.url.startsWith(DOC_BASE))
+      .map((doc) => [tsvField(doc.title), tsvField(doc.url.slice(DOC_BASE.length))].join("\t"))
+      .join("\n");
+    await writeFile(join(CATALOG_DIR, "docs.tsv"), `${docsText}\n`);
     const notice = [
       `@larksuiteoapi/lark-mcp ${VERSION}`,
       `Source package: https://www.npmjs.com/package/@larksuiteoapi/lark-mcp`,
@@ -212,9 +211,8 @@ async function main() {
     ].join("\n");
     await writeFile(join(CATALOG_DIR, "NOTICE.txt"), notice);
 
-    const indexBytes = Buffer.byteLength(indexText);
     console.log(`Catalog: ${apis.length} APIs, ${docs.length} docs`);
-    console.log(`index.json: ${indexBytes} bytes; largest API file: ${maxApiFileBytes} bytes`);
+    console.log(`apis.tsv: ${Buffer.byteLength(apisText)} bytes; docs.tsv: ${Buffer.byteLength(docsText)} bytes; largest API file: ${maxApiFileBytes} bytes`);
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

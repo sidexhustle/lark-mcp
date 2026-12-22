@@ -1,0 +1,1 @@
+{"name":"corehr.v1.preHire.get","method":"GET","path":"/open-apis/corehr/v1/pre_hires/:pre_hire_id","description":"Deprecated Version (Not Recommended)-Feishu People-Pre hire-Query individual candidates-Query a sing","identities":["bot"],"path_params":{"type":"object","properties":{"pre_hire_id":{"type":"string","description":"Onboarding ID"}},"required":["pre_hire_id"]}}

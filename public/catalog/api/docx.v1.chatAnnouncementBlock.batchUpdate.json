@@ -1,0 +1,1 @@
+{"name":"docx.v1.chatAnnouncementBlock.batchUpdate","method":"PATCH","path":"/open-apis/docx/v1/chats/:chat_id/announcement/blocks/batch_update","description":"Batch update blocks in group announcement","identities":["bot","user"],"path_params":{"type":"object","properties":{"chat_id":{"type":"string"}},"required":["chat_id"]},"query":{},"body":{}}

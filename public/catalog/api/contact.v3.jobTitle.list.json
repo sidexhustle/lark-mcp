@@ -1,0 +1,1 @@
+{"name":"contact.v3.jobTitle.list","method":"GET","path":"/open-apis/contact/v3/job_titles","description":"Call this interface to obtain the job title information of the current tenant, including the job tit","identities":["bot","user"],"query":{}}

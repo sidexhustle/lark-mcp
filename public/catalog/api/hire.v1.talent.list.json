@@ -1,0 +1,1 @@
+{"name":"hire.v1.talent.list","method":"GET","path":"/open-apis/hire/v1/talents","description":"Get talent list - Get talent list","identities":["bot"],"query":{}}

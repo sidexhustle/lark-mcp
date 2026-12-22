@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupPermissionMember.create","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/permission_members","description":"Create A Mail Group Permission Member - Adds a member with custom permission to the mailing list, wh","identities":["bot"],"path_params":{},"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v1.jobData.delete","method":"DELETE","path":"/open-apis/corehr/v1/job_datas/:job_data_id","description":"Delete job information - Delete job information","identities":["bot"],"path_params":{"type":"object","properties":{"job_data_id":{"type":"string","description":"ID of the job information to be deleted"}},"required":["job_data_id"]}}

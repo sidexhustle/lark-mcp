@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupMember.batchCreate","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/members/batch_create","description":"You can add multiple members to a mail group at a time","identities":["bot"],"path_params":{},"query":{},"body":{}}

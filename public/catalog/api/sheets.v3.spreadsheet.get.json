@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheet.get","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token","description":"Get spreadsheet information - This interface is used to obtain basic information for the spreadsheet","identities":["bot","user"],"path_params":{},"query":{}}

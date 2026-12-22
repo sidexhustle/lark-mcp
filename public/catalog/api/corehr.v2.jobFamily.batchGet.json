@@ -1,0 +1,1 @@
+{"name":"corehr.v2.jobFamily.batchGet","method":"POST","path":"/open-apis/corehr/v2/job_families/batch_get","description":"Get job family information in batches according to conditions - Batch query the detailed information","identities":["bot"],"body":{}}

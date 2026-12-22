@@ -1,0 +1,1 @@
+{"name":"hire.v1.evaluation.list","method":"GET","path":"/open-apis/hire/v1/evaluations","description":"Get resume evaluation information list - Batch get resume evaluation information","identities":["bot"],"query":{}}

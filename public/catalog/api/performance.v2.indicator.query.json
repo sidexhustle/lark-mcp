@@ -1,0 +1,1 @@
+{"name":"performance.v2.indicator.query","method":"POST","path":"/open-apis/performance/v2/indicators/query","description":"Get the evaluation question configuration - Get scoring queations","identities":["bot"],"query":{},"body":{}}

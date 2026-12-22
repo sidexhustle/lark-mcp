@@ -1,0 +1,1 @@
+{"name":"corehr.v2.workforcePlan.list","method":"GET","path":"/open-apis/corehr/v2/workforce_plans","description":"Get a list of workforce plan based on incoming filters","identities":["bot"],"query":{}}

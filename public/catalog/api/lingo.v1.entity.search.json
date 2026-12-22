@@ -1,0 +1,1 @@
+{"name":"lingo.v1.entity.search","method":"POST","path":"/open-apis/lingo/v1/entities/search","description":"Passing in keywords, performing fuzzy matching to search for corresponding entity words","identities":["bot","user"],"query":{},"body":{}}

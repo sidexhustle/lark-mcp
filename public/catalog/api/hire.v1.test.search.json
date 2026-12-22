@@ -1,0 +1,1 @@
+{"name":"hire.v1.test.search","method":"POST","path":"/open-apis/hire/v1/tests/search","description":"Get a list of written exams - Batch obtain the written examination information of talents in a deliv","identities":["bot"],"query":{},"body":{}}

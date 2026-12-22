@@ -1,0 +1,1 @@
+{"name":"corehr.v1.person.get","method":"GET","path":"/open-apis/corehr/v1/persons/:person_id","description":"Get personal information - Obtain personal information with ID","identities":["bot"],"path_params":{"type":"object","properties":{"person_id":{"type":"string","description":"Person ID"}},"required":["person_id"]},"query":{}}

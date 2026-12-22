@@ -1,0 +1,1 @@
+{"name":"lingo.v1.entity.delete","method":"DELETE","path":"/open-apis/lingo/v1/entities/:entity_id","description":"Delete the exemption entry - Delete the existing entries by entity_id, do not need Lingo moderator r","identities":["bot"],"path_params":{"type":"object","properties":{"entity_id":{"type":"string","description":"Entry ID"}},"required":["entity_id"]},"query":{}}

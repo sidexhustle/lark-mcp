@@ -1,0 +1,1 @@
+{"name":"hire.v1.offer.get","method":"GET","path":"/open-apis/hire/v1/offers/:offer_id","description":"Get offer details - Get offer details based on offer ID","identities":["bot"],"path_params":{},"query":{}}

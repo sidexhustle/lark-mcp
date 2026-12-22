@@ -1,0 +1,1 @@
+{"name":"performance.v1.semester.list","method":"GET","path":"/open-apis/performance/v1/semesters","description":"Obtain cycle - Obtain basic information about the cycle","identities":["bot"],"query":{}}

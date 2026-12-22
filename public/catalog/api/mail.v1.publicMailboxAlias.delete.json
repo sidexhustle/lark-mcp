@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailboxAlias.delete","method":"DELETE","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id/aliases/:alias_id","description":"Delete A Public Mailbox Alias - Deletes a public mailbox alias","identities":["bot"],"path_params":{}}

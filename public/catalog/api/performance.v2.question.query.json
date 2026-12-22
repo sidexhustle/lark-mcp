@@ -1,0 +1,1 @@
+{"name":"performance.v2.question.query","method":"POST","path":"/open-apis/performance/v2/questions/query","description":"Get evaluation template configuration - Get tag - based questions","identities":["bot"],"query":{},"body":{}}

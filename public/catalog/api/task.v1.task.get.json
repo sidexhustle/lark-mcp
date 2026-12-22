@@ -1,0 +1,1 @@
+{"name":"task.v1.task.get","method":"GET","path":"/open-apis/task/v1/tasks/:task_id","description":"Obtain task details - This API is used to obtain task details, including the title, description, tim","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_id":{"type":"string","description":"Task ID"}},"required":["task_id"]},"query":{}}

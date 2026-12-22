@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFloatImage.delete","method":"DELETE","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/float_images/:float_image_id","description":"Delete Floating Image - This API is used to delete the floating image with the specified float_image","identities":["bot","user"],"path_params":{}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v1.transferType.query","method":"GET","path":"/open-apis/corehr/v1/transfer_types/query","description":"Get a list of change types - Get a list of change types","identities":["bot"],"query":{}}

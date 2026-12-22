@@ -1,0 +1,1 @@
+{"name":"vc.v1.reserve.delete","method":"DELETE","path":"/open-apis/vc/v1/reserves/:reserve_id","description":"Delete a schedule - Deletes a schedule","identities":["bot","user"],"path_params":{}}

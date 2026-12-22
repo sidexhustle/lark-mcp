@@ -1,0 +1,1 @@
+{"name":"performance.v2.reviewTemplate.query","method":"POST","path":"/open-apis/performance/v2/review_templates/query","description":"Get label fill in question configuration - Get review templates","identities":["bot"],"query":{},"body":{}}

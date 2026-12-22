@@ -1,0 +1,1 @@
+{"name":"vc.v1.roomLevel.list","method":"GET","path":"/open-apis/vc/v1/room_levels","description":"This API is used to query meeting room level list at a specified meeting room level","identities":["bot"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupManager.batchDelete","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/managers/batch_delete","description":"Email-Mail Group-Mail Group Manager-Batch Delete Mail Group Managers-Batch delete mail group manager","identities":["bot"],"path_params":{},"query":{},"body":{}}

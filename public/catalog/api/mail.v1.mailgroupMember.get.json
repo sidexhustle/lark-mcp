@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupMember.get","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/members/:member_id","description":"Obtain Mailing List Member Information - Obtains the information of a mailing list member","identities":["bot"],"path_params":{},"query":{}}

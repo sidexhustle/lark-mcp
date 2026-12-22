@@ -1,0 +1,1 @@
+{"name":"corehr.v2.process.get","method":"GET","path":"/open-apis/corehr/v2/processes/:process_id","description":"Get process detail - Get process detail by process_id(This function is not controlled by the scope o","identities":["bot"],"path_params":{"type":"object","properties":{"process_id":{"type":"string","description":"Process ID"}},"required":["process_id"]},"query":{}}

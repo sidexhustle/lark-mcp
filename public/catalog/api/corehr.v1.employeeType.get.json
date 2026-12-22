@@ -1,0 +1,1 @@
+{"name":"corehr.v1.employeeType.get","method":"GET","path":"/open-apis/corehr/v1/employee_types/:employee_type_id","description":"Obtain workforce type information with ID","identities":["bot"],"path_params":{"type":"object","properties":{"employee_type_id":{"type":"string","description":"Employee type ID"}},"required":["employee_type_id"]}}

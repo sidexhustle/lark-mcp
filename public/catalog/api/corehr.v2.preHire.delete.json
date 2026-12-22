@@ -1,0 +1,1 @@
+{"name":"corehr.v2.preHire.delete","method":"DELETE","path":"/open-apis/corehr/v2/pre_hires/:pre_hire_id","description":"delete prehire (recommend) - Deleting employees who are not yet hired, once deleted, their informati","identities":["bot"],"path_params":{"type":"object","properties":{"pre_hire_id":{"type":"string"}},"required":["pre_hire_id"]}}

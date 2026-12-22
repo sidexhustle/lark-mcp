@@ -1,0 +1,1 @@
+{"name":"wiki.v2.spaceMember.list","method":"GET","path":"/open-apis/wiki/v2/spaces/:space_id/members","description":"Obtain Wiki space members - Obtain Wiki space members","identities":["bot","user"],"path_params":{"type":"object","properties":{"space_id":{"type":"string","description":"Wiki Workspace ID"}},"required":["space_id"]},"query":{}}

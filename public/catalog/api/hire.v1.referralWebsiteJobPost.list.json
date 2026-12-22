@@ -1,0 +1,1 @@
+{"name":"hire.v1.referralWebsiteJobPost.list","method":"GET","path":"/open-apis/hire/v1/referral_websites/job_posts","description":"Get candidates - Referral - Obtain Job List of Referral Official Website - Obtain the job list of th","identities":["bot"],"query":{}}

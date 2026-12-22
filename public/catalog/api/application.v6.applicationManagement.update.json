@@ -1,0 +1,1 @@
+{"name":"application.v6.applicationManagement.update","method":"PUT","path":"/open-apis/application/v6/applications/:app_id/management","description":"built apps and store apps that have been installed in the enterprise","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_id":{"type":"string","description":"App ID"}},"required":["app_id"]},"body":{}}

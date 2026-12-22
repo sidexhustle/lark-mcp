@@ -1,0 +1,1 @@
+{"name":"task.v2.tasklist.list","method":"GET","path":"/open-apis/task/v2/tasklists","description":"List all the tasklists the calling identity has read permission","identities":["bot","user"],"query":{}}

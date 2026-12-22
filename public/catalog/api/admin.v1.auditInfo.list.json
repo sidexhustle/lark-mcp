@@ -1,0 +1,1 @@
+{"name":"admin.v1.auditInfo.list","method":"GET","path":"/open-apis/admin/v1/audit_infos","description":"Get behavior audit log","identities":["bot"],"query":{}}

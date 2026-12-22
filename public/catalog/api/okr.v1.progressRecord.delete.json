@@ -1,0 +1,1 @@
+{"name":"okr.v1.progressRecord.delete","method":"DELETE","path":"/open-apis/okr/v1/progress_records/:progress_id","description":"Delete OKR progress - Delete OKR progress","identities":["bot","user"],"path_params":{"type":"object","properties":{"progress_id":{"type":"string","description":"progress id"}},"required":["progress_id"]}}

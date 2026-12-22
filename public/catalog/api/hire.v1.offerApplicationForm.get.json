@@ -1,0 +1,1 @@
+{"name":"hire.v1.offerApplicationForm.get","method":"GET","path":"/open-apis/hire/v1/offer_application_forms/:offer_application_form_id","description":"Get offer application form template infomation - Get offer application form template infomation","identities":["bot"],"path_params":{}}

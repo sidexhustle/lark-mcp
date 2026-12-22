@@ -1,0 +1,1 @@
+{"name":"personal_settings.v1.systemStatus.list","method":"GET","path":"/open-apis/personal_settings/v1/system_statuses","description":"Personal Settings-System status-List system status-List system statuses with a tenant-wide dimension","identities":["bot"],"query":{}}

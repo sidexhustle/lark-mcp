@@ -1,0 +1,1 @@
+{"name":"auth.v3.auth.appTicketResend","method":"POST","path":"/open-apis/auth/v3/app_ticket/resend","description":"Get Access Tokens - Retrieve app_ticket","identities":[],"body":{"type":"object","properties":{"app_id":{"type":"string"},"app_secret":{"type":"string"}},"required":["app_id","app_secret"]}}

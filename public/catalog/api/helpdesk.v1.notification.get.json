@@ -1,0 +1,1 @@
+{"name":"helpdesk.v1.notification.get","method":"GET","path":"/open-apis/helpdesk/v1/notifications/:notification_id","description":"Help Desk-Notification-Query notification-Query push details","identities":["user"],"path_params":{"type":"object","properties":{"notification_id":{"type":"string","description":"Unique ID"}},"required":["notification_id"]},"query":{}}

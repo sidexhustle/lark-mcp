@@ -1,0 +1,1 @@
+{"name":"calendar.v4.calendar.primary","method":"POST","path":"/open-apis/calendar/v4/calendars/primary","description":"Call this interface to get the main calendar information of the current identity (application or use","identities":["bot","user"],"query":{}}

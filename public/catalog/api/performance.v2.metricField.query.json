@@ -1,0 +1,1 @@
+{"name":"performance.v2.metricField.query","method":"POST","path":"/open-apis/performance/v2/metric_fields/query","description":"Get indicator field information - Get the field base information of the indicator","identities":["bot"],"body":{}}

@@ -1,0 +1,1 @@
+{"name":"approval.v4.externalTask.list","method":"GET","path":"/open-apis/approval/v4/external_tasks","description":"This API is used to obtain the third - party approval status. After a user enters the query conditio","identities":["bot"],"query":{},"body":{}}

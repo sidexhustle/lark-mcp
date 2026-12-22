@@ -1,0 +1,1 @@
+{"name":"aily.v1.ailySession.create","method":"POST","path":"/open-apis/aily/v1/sessions","description":"Create session - This API is used to create a session with a Feishu smart partner application; when ","identities":["bot","user"],"body":{}}

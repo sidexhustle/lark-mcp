@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appTableView.get","method":"GET","path":"/open-apis/bitable/v1/apps/:app_token/tables/:table_id/views/:view_id","description":"Get View - This interface gets existing views based on view_id","identities":["bot","user"],"path_params":{}}

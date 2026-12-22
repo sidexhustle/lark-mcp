@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFloatImage.patch","method":"PATCH","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/float_images/:float_image_id","description":"Update Floating Image - ::: noteFor information about how to update a floating image, see [Floating ","identities":["bot","user"],"path_params":{},"body":{}}

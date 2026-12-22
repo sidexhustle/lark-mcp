@@ -1,0 +1,1 @@
+{"name":"hire.v1.questionnaire.list","method":"GET","path":"/open-apis/hire/v1/questionnaires","description":"Get a list of interview satisfaction questionnaires - Get a list of interview satisfaction questionn","identities":["bot"],"query":{}}

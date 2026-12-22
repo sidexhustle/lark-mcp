@@ -1,0 +1,1 @@
+{"name":"contact.v3.jobTitle.get","method":"GET","path":"/open-apis/contact/v3/job_titles/:job_title_id","description":"Call this interface to obtain the information of the specified job title, including the job title's ","identities":["bot","user"],"path_params":{}}

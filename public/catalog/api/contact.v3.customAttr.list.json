@@ -1,0 +1,1 @@
+{"name":"contact.v3.customAttr.list","method":"GET","path":"/open-apis/contact/v3/custom_attrs","description":"Obtain custom user fields - Call this interface to query the configuration information of custom use","identities":["bot"],"query":{}}

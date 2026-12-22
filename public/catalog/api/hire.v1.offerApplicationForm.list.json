@@ -1,0 +1,1 @@
+{"name":"hire.v1.offerApplicationForm.list","method":"GET","path":"/open-apis/hire/v1/offer_application_forms","description":"Get offer application form list - Get offer application form list","identities":["bot"],"query":{}}

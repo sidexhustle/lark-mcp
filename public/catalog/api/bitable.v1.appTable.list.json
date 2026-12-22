@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appTable.list","method":"GET","path":"/open-apis/bitable/v1/apps/:app_token/tables","description":"According to app_token, get all tables under app","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_token":{"type":"string","description":"Base unique App identifier"}},"required":["app_token"]},"query":{}}

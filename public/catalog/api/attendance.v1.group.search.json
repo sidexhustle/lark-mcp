@@ -1,0 +1,1 @@
+{"name":"attendance.v1.group.search","method":"POST","path":"/open-apis/attendance/v1/groups/search","description":"Query the summary information of the attendance group by the name of the attendance group. The query","identities":["bot"],"body":{"type":"object","properties":{"group_name":{"type":"string","description":"Attendance group name"}},"required":["group_name"]}}

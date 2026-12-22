@@ -1,0 +1,1 @@
+{"name":"calendar.v4.setting.generateCaldavConf","method":"POST","path":"/open-apis/calendar/v4/settings/generate_caldav_conf","description":"Call this interface to generate a CalDAV account password for the current user, which is used to syn","identities":["user"],"body":{}}

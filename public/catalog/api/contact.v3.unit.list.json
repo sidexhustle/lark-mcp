@@ -1,0 +1,1 @@
+{"name":"contact.v3.unit.list","method":"GET","path":"/open-apis/contact/v3/unit","description":"Call this interface to obtain the unit list in the current tenant. The list mainly contains the ID, ","identities":["bot"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"vc.v1.room.mget","method":"POST","path":"/open-apis/vc/v1/rooms/mget","description":"This API is used to query multi specified meeting room details by room IDs","identities":["bot"],"query":{},"body":{"type":"object","properties":{"room_ids":{"type":"array","items":{"type":"string"},"description":"Room IDs"}},"required":["room_ids"]}}

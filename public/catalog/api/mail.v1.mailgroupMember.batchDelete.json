@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupMember.batchDelete","method":"DELETE","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/members/batch_delete","description":"Multiple members of a mail group can be deleted in one request","identities":["bot"],"path_params":{},"body":{}}

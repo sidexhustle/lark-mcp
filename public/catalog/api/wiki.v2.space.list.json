@@ -1,0 +1,1 @@
+{"name":"wiki.v2.space.list","method":"GET","path":"/open-apis/wiki/v2/spaces","description":"Get a list of Wiki spaces - This interface is used to get a list of Wiki spaces that have permission","identities":["bot","user"],"query":{}}

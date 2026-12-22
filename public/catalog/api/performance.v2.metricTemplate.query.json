@@ -1,0 +1,1 @@
+{"name":"performance.v2.metricTemplate.query","method":"POST","path":"/open-apis/performance/v2/metric_templates/query","description":"Get indicator template information - Get information on the indicator template","identities":["bot"],"query":{},"body":{}}

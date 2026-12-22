@@ -1,0 +1,1 @@
+{"name":"bitable.v1.app.copy","method":"POST","path":"/open-apis/bitable/v1/apps/:app_token/copy","description":"Copy a base app, you can specify to copy to a folder with permissions","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_token":{"type":"string","description":"Base unique App identifier"}},"required":["app_token"]},"body":{}}

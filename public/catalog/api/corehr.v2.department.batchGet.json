@@ -1,0 +1,1 @@
+{"name":"corehr.v2.department.batchGet","method":"POST","path":"/open-apis/corehr/v2/departments/batch_get","description":"Get department list - Batch query department information.Compared with the historical version of the","identities":["bot"],"query":{},"body":{}}

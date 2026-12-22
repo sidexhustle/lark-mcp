@@ -1,0 +1,1 @@
+{"name":"report.v1.ruleView.remove","method":"POST","path":"/open-apis/report/v1/rules/:rule_id/views/remove","description":"Report-Rule view-Remove rule board-Remove rule board","identities":["bot"],"path_params":{"type":"object","properties":{"rule_id":{"type":"string","description":"Reporting tule ID"}},"required":["rule_id"]},"query":{},"body":{}}

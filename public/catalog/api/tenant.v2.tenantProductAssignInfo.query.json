@@ -1,0 +1,1 @@
+{"name":"tenant.v2.tenantProductAssignInfo.query","method":"GET","path":"/open-apis/tenant/v2/tenant/assign_info_list/query","description":"Obtain company assign information - Obtain the seat list to be allocated under the tenant, including","identities":["bot"]}

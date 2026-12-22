@@ -1,0 +1,1 @@
+{"name":"bitable.v1.app.create","method":"POST","path":"/open-apis/bitable/v1/apps","description":"Create a Base App - Create a base app in user - defined folder","identities":["bot","user"],"body":{}}

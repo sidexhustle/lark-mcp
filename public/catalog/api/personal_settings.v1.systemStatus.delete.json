@@ -1,0 +1,1 @@
+{"name":"personal_settings.v1.systemStatus.delete","method":"DELETE","path":"/open-apis/personal_settings/v1/system_statuses/:system_status_id","description":"Delete system status - Delete a system status of the full - tenant dimension","identities":["bot"],"path_params":{}}

@@ -1,0 +1,1 @@
+{"name":"wiki.v2.spaceNode.copy","method":"POST","path":"/open-apis/wiki/v2/spaces/:space_id/nodes/:node_token/copy","description":"Create a node copy - This interface is used for creating a copy of a node to a specified location","identities":["bot","user"],"path_params":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appRole.list","method":"GET","path":"/open-apis/bitable/v1/apps/:app_token/roles","description":"Get all roles according to app_token","identities":["bot","user"],"path_params":{},"query":{}}

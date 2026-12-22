@@ -1,0 +1,1 @@
+{"name":"baike.v1.entity.get","method":"GET","path":"/open-apis/baike/v1/entities/:entity_id","description":"Get entity - Pull the corresponding entity details through the entity id","identities":["bot","user"],"path_params":{},"query":{}}

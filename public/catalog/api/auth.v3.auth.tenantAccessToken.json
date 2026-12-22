@@ -1,0 +1,1 @@
+{"name":"auth.v3.auth.tenantAccessToken","method":"POST","path":"/open-apis/auth/v3/tenant_access_token","description":"Get Access Tokens - Store applications get tenant_access_token","identities":[],"body":{"type":"object","properties":{"app_access_token":{"type":"string"},"tenant_key":{"type":"string"}},"required":["app_access_token","tenant_key"]}}

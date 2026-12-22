@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroup.create","method":"POST","path":"/open-apis/mail/v1/mailgroups","description":"Create Mail Group - Creates a mailing list","identities":["bot"],"body":{}}

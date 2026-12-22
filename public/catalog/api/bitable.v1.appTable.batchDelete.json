@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appTable.batchDelete","method":"POST","path":"/open-apis/bitable/v1/apps/:app_token/tables/batch_delete","description":"Base-Table-Batch delete table-Batch delete table","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_token":{"type":"string","description":"Base unique App identifier"}},"required":["app_token"]},"body":{}}

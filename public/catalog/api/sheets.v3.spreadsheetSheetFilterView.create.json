@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterView.create","method":"POST","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views","description":"Create Filter View - ::: noteFor range settings, see: [User guide for using filter conditions in the","identities":["bot","user"],"path_params":{},"body":{}}

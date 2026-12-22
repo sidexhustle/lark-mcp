@@ -1,0 +1,1 @@
+{"name":"corehr.v1.jobData.get","method":"GET","path":"/open-apis/corehr/v1/job_datas/:job_data_id","description":"Get job information - Obtain employee job information with ID","identities":["bot"],"path_params":{"type":"object","properties":{"job_data_id":{"type":"string","description":"Job Information ID"}},"required":["job_data_id"]},"query":{}}

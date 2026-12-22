@@ -1,0 +1,1 @@
+{"name":"base.v2.appRole.list","method":"GET","path":"/open-apis/base/v2/apps/:app_token/roles","description":"Get all roles according to app_token","identities":["bot","user"],"path_params":{"type":"object","properties":{"app_token":{"type":"string","description":"Base unique device identifier [app_token description]"}},"required":["app_token"]},"query":{}}

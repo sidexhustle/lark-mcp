@@ -1,0 +1,1 @@
+{"name":"contact.v3.employeeTypeEnum.delete","method":"DELETE","path":"/open-apis/contact/v3/employee_type_enums/:enum_id","description":"Delete workforce types - Call this interface to delete the specified custom workforce type","identities":["bot"],"path_params":{}}

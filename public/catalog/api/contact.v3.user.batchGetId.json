@@ -1,0 +1,1 @@
+{"name":"contact.v3.user.batchGetId","method":"POST","path":"/open-apis/contact/v3/users/batch_get_id","description":"User - Obtain user ID via email or mobile number - Call this interface to obtain the ID (including u","identities":["bot"],"query":{},"body":{}}

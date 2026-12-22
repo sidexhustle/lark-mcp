@@ -1,0 +1,1 @@
+{"name":"helpdesk.v1.notification.create","method":"POST","path":"/open-apis/helpdesk/v1/notifications","description":"Create notification - The API is called to create a push, which is in draft status after being creat","identities":["user"],"query":{},"body":{}}

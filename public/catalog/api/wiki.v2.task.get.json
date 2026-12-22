@@ -1,0 +1,1 @@
+{"name":"wiki.v2.task.get","method":"GET","path":"/open-apis/wiki/v2/tasks/:task_id","description":"This method is used to retrieve the result of a wiki task","identities":["bot","user"],"path_params":{},"query":{"type":"object","properties":{"task_type":{"type":"string","description":"Task type Options:move(MoveDocsToWiki Task)"}},"required":["task_type"]}}

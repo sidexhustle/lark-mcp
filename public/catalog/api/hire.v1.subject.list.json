@@ -1,0 +1,1 @@
+{"name":"hire.v1.subject.list","method":"GET","path":"/open-apis/hire/v1/subjects","description":"Get subject list - Get subject list","identities":["bot"],"query":{}}

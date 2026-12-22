@@ -1,0 +1,1 @@
+{"name":"apaas.v1.app.list","method":"GET","path":"/open-apis/apaas/v1/apps","description":"Query application basic information - Query basic information of applications under a tenant, such a","identities":["user"],"query":{}}

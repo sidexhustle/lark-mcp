@@ -1,0 +1,1 @@
+{"name":"lingo.v1.classification.list","method":"GET","path":"/open-apis/lingo/v1/classifications","description":"Get Lingo classification data, Baike currently supports primary classification and sub - classificat","identities":["bot","user"],"query":{}}

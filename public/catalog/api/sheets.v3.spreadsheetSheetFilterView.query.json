@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterView.query","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views/query","description":"This API is used to query the basic information of all filter views in a sheet, including their IDs,","identities":["bot","user"],"path_params":{}}

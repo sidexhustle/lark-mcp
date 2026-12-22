@@ -1,0 +1,1 @@
+{"name":"hire.v2.interviewRecord.list","method":"GET","path":"/open-apis/hire/v2/interview_records","description":"Batch Get Interview Feedback Details（new version） - Batch get interview feedback","identities":["bot","user"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"acs.v1.user.get","method":"GET","path":"/open-apis/acs/v1/users/:user_id","description":"User Management - Get individual user information","identities":["bot"],"path_params":{"type":"object","properties":{"user_id":{"type":"string","description":"User ID"}},"required":["user_id"]},"query":{}}

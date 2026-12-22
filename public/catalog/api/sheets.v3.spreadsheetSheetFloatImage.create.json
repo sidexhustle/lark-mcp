@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFloatImage.create","method":"POST","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/float_images","description":"Create Floating Image - ::: noteFor information about the settings of a floating image, see [Floatin","identities":["bot","user"],"path_params":{},"body":{}}

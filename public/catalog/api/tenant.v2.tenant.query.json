@@ -1,0 +1,1 @@
+{"name":"tenant.v2.tenant.query","method":"GET","path":"/open-apis/tenant/v2/tenant/query","description":"Obtain company information - Obtains company information such as the company name and the company ID","identities":["bot"]}

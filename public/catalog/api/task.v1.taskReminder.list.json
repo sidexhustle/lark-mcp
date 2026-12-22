@@ -1,0 +1,1 @@
+{"name":"task.v1.taskReminder.list","method":"GET","path":"/open-apis/task/v1/tasks/:task_id/reminders","description":"Returns a reminder time list. The result can be displayed by pages. A maximum of 50 entries are supp","identities":["bot","user"],"path_params":{},"query":{}}

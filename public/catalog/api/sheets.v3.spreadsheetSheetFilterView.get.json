@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterView.get","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views/:filter_view_id","description":"Obtain Filter View - This API is used to obtain the name and range of a specified filter view ID","identities":["bot","user"],"path_params":{}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v1.preHire.delete","method":"DELETE","path":"/open-apis/corehr/v1/pre_hires/:pre_hire_id","description":"Delete pending staff - Delete pending staff","identities":["bot"],"path_params":{"type":"object","properties":{"pre_hire_id":{"type":"string","description":"Information ID of the candidate to be deleted"}},"required":["pre_hire_id"]}}

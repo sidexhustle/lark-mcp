@@ -1,0 +1,1 @@
+{"name":"docx.v1.document.create","method":"POST","path":"/open-apis/docx/v1/documents","description":"Create a document - Create a document whose type is `docx`. This API supports specifying the documen","identities":["bot","user"],"body":{}}

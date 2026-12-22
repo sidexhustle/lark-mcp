@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheet.create","method":"POST","path":"/open-apis/sheets/v3/spreadsheets","description":"Create a spreadsheet - Use this API to create an online spreadsheet under the specified directory. T","identities":["bot","user"],"body":{}}

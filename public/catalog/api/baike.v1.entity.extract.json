@@ -1,0 +1,1 @@
+{"name":"baike.v1.entity.extract","method":"POST","path":"/open-apis/baike/v1/entities/extract","description":"Extract physical words in the text that could become Baike entries and recommend possible aliases (d","identities":["bot","user"],"body":{}}

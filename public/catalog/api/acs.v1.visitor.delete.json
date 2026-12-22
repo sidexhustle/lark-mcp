@@ -1,0 +1,1 @@
+{"name":"acs.v1.visitor.delete","method":"DELETE","path":"/open-apis/acs/v1/visitors/:visitor_id","description":"Delete visitor - visitor delete","identities":["user"],"path_params":{"type":"object","properties":{"visitor_id":{"type":"string","description":"visitor id"}},"required":["visitor_id"]},"query":{}}

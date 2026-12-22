@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupPermissionMember.list","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/permission_members","description":"List Permission Members Of A Mail Group - Obtains the list of members who can send emails to mailing","identities":["bot"],"path_params":{},"query":{}}

@@ -1,0 +1,1 @@
+{"name":"calendar.v4.calendar.list","method":"GET","path":"/open-apis/calendar/v4/calendars","description":"Call this interface to page through and query the calendar list of the current identity (application","identities":["bot","user"],"query":{}}

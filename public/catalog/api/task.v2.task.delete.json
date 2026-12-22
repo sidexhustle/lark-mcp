@@ -1,0 +1,1 @@
+{"name":"task.v2.task.delete","method":"DELETE","path":"/open-apis/task/v2/tasks/:task_guid","description":"Delete Task - Delete a task.Tasks can no longer be restored after deletion","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_guid":{"type":"string","description":"GUID of task to delete"}},"required":["task_guid"]}}

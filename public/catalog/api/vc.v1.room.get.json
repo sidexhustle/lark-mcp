@@ -1,0 +1,1 @@
+{"name":"vc.v1.room.get","method":"GET","path":"/open-apis/vc/v1/rooms/:room_id","description":"This API is used to query a specified meeting room details by room ID","identities":["bot"],"path_params":{"type":"object","properties":{"room_id":{"type":"string","description":"Room ID"}},"required":["room_id"]},"query":{}}

@@ -1,0 +1,1 @@
+{"name":"contact.v3.workCity.list","method":"GET","path":"/open-apis/contact/v3/work_cities","description":"Call this interface to obtain information about all work cities under the current tenant, including ","identities":["bot","user"],"query":{}}

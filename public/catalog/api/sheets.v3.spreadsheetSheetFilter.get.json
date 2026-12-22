@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilter.get","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter","description":"Obtain Filter - This API is used to obtain the filter details for a sheet","identities":["bot","user"],"path_params":{}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v2.workforcePlanDetail.batch","method":"POST","path":"/open-apis/corehr/v2/workforce_plan_details/batch","description":"Query workforce plan details (not supports custom organization) - Query the workforce plan detail, i","identities":["bot"],"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"auth.v3.auth.appAccessToken","method":"POST","path":"/open-apis/auth/v3/app_access_token","description":"Get Access Tokens - Store applications get app_access_token","identities":[],"body":{"type":"object","properties":{"app_id":{"type":"string"},"app_secret":{"type":"string"},"app_ticket":{"type":"string"}},"required":["app_id","app_secret","app_ticket"]}}

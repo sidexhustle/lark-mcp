@@ -1,0 +1,1 @@
+{"name":"corehr.v2.employee.create","method":"POST","path":"/open-apis/corehr/v2/employees","description":"Support for adding all personnel information in a single interface, including basic personnel inform","identities":["bot"],"query":{},"body":{}}

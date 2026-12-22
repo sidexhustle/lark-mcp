@@ -1,0 +1,1 @@
+{"name":"passport.v1.session.query","method":"POST","path":"/open-apis/passport/v1/sessions/query","description":"Obtain desensitized user login information in batches - This interface is used to query the user's l","identities":["bot"],"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"application.v5.application.recommend","method":"GET","path":"/open-apis/application/v5/applications/recommend","description":"Workplace-My favorite-获取企业推荐的应用","identities":["user"],"query":{}}

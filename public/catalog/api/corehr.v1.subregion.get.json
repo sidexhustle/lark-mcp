@@ -1,0 +1,1 @@
+{"name":"corehr.v1.subregion.get","method":"GET","path":"/open-apis/corehr/v1/subregions/:subregion_id","description":"Query single city/region information - Query single city/region information","identities":["bot"],"path_params":{"type":"object","properties":{"subregion_id":{"type":"string","description":"City/Region ID"}},"required":["subregion_id"]}}

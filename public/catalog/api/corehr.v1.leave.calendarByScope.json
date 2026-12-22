@@ -1,0 +1,1 @@
+{"name":"corehr.v1.leave.calendarByScope","method":"GET","path":"/open-apis/corehr/v1/leaves/calendar_by_scope","description":"Get the work calendar id according to the scope of the calendar.The scope of application includes wo","identities":["bot","user"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"verification.v1.verification.get","method":"GET","path":"/open-apis/verification/v1/verification","description":"Obtain verification information","identities":["bot"]}

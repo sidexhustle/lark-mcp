@@ -1,0 +1,1 @@
+{"name":"task.v1.task.batchDeleteCollaborator","method":"POST","path":"/open-apis/task/v1/tasks/:task_id/batch_delete_collaborator","description":"This API is to delete multiple collaborators from a task","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_id":{"type":"string","description":"Task ID"}},"required":["task_id"]},"query":{},"body":{}}

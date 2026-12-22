@@ -1,0 +1,1 @@
+{"name":"performance.v2.activity.query","method":"POST","path":"/open-apis/performance/v2/activity/query","description":"Get information about the project - Obtain project information, such as project name, project model,","identities":["bot"],"query":{},"body":{}}

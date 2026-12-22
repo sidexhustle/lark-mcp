@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupMember.create","method":"POST","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/members","description":"Create A Mailing List Member - Adds a member to a mailing list","identities":["bot"],"path_params":{},"query":{},"body":{}}

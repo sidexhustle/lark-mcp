@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupManager.list","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/managers","description":"Obtain Mailing List Managers In Batch - Obtains the list of mailing list managers by pages","identities":["bot"],"path_params":{},"query":{}}

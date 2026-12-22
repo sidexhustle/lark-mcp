@@ -1,0 +1,1 @@
+{"name":"im.v2.tag.patch","method":"PATCH","path":"/open-apis/im/v2/tags/:tag_id","description":"Update a tag - Modify the name of the tag in different languages","identities":["bot"],"path_params":{"type":"object","properties":{"tag_id":{"type":"string"}},"required":["tag_id"]},"body":{}}

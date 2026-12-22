@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupAlias.list","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/aliases","description":"Obtain All Mailing List Aliases - Obtains all mailing list aliases","identities":["bot"],"path_params":{}}

@@ -1,0 +1,1 @@
+{"name":"hire.v1.externalApplication.delete","method":"DELETE","path":"/open-apis/hire/v1/external_applications/:external_application_id","description":"Get candidates - External system information - External application info - Delete External Applicati","identities":["bot"],"path_params":{},"query":{}}

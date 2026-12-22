@@ -1,0 +1,1 @@
+{"name":"application.v6.scope.list","method":"GET","path":"/open-apis/application/v6/scopes","description":"Call this interface to query the status of the current app applying for authorization from the tenan","identities":["bot"]}

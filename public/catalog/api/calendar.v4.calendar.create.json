@@ -1,0 +1,1 @@
+{"name":"calendar.v4.calendar.create","method":"POST","path":"/open-apis/calendar/v4/calendars","description":"Create a shared calendar - Call this interface to create a shared calendar for the current identity ","identities":["bot","user"],"body":{}}

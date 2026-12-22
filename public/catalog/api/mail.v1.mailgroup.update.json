@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroup.update","method":"PUT","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id","description":"Modify All Information Of Mail Group - Updates all information of a mailing list","identities":["bot"],"path_params":{},"body":{}}

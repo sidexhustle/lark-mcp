@@ -1,0 +1,1 @@
+{"name":"compensation.v1.itemCategory.list","method":"GET","path":"/open-apis/compensation/v1/item_categories","description":"Batch query compensation component type - Batch query compensation component type","identities":["bot"],"query":{}}

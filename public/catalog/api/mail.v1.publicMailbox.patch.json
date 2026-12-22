@@ -1,0 +1,1 @@
+{"name":"mail.v1.publicMailbox.patch","method":"PATCH","path":"/open-apis/mail/v1/public_mailboxes/:public_mailbox_id","description":"Modify Some Information Of Public Mailbox - Updates some fields of a public mailbox. The fields not ","identities":["bot"],"path_params":{},"body":{}}

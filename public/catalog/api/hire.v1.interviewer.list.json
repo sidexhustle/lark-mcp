@@ -1,0 +1,1 @@
+{"name":"hire.v1.interviewer.list","method":"GET","path":"/open-apis/hire/v1/interviewers","description":"Paged to query the list of interviewers, the interface will only return the data of the user who has","identities":["bot"],"query":{}}

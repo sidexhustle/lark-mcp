@@ -1,0 +1,1 @@
+{"name":"mail.v1.mailgroupPermissionMember.get","method":"GET","path":"/open-apis/mail/v1/mailgroups/:mailgroup_id/permission_members/:permission_member_id","description":"Get A Mail Group Permission Member - Obtains the information of a member who can send emails to mail","identities":["bot"],"path_params":{},"query":{}}

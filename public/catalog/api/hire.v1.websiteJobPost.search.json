@@ -1,0 +1,1 @@
+{"name":"hire.v1.websiteJobPost.search","method":"POST","path":"/open-apis/hire/v1/websites/:website_id/job_posts/search","description":"Get candidates - Website - Search for Job List of Official Recruitment Website - Search for Job List","identities":["bot"],"path_params":{},"query":{},"body":{}}

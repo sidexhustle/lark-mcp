@@ -1,0 +1,1 @@
+{"name":"wiki.v1.node.search","method":"POST","path":"/open-apis/wiki/v1/nodes/search","description":"Wiki-Search Wiki","identities":["user"],"query":{},"body":{"type":"object","properties":{"query":{"type":"string"},"space_id":{"type":"string"},"node_id":{"type":"string"}},"required":["query"]}}

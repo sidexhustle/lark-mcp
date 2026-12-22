@@ -1,0 +1,1 @@
+{"name":"vc.v1.room.patch","method":"PATCH","path":"/open-apis/vc/v1/rooms/:room_id","description":"Update meeting room - This API is used to update a specified meeting room details","identities":["bot"],"path_params":{"type":"object","properties":{"room_id":{"type":"string","description":"Room ID"}},"required":["room_id"]},"query":{},"body":{}}

@@ -1,0 +1,1 @@
+{"name":"corehr.v2.person.patch","method":"PATCH","path":"/open-apis/corehr/v2/persons/:person_id","description":"update person information - Update personal information","identities":["bot"],"path_params":{},"query":{},"body":{}}

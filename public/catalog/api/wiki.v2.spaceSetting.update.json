@@ -1,0 +1,1 @@
+{"name":"wiki.v2.spaceSetting.update","method":"PUT","path":"/open-apis/wiki/v2/spaces/:space_id/setting","description":"Update Wiki space settings - Update the public settings of the Wiki space according to space_id","identities":["bot","user"],"path_params":{},"body":{}}

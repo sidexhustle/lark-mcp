@@ -1,0 +1,1 @@
+{"name":"search.v2.dataSource.list","method":"GET","path":"/open-apis/search/v2/data_sources","description":"Search-Search Connector-Data source-Batch get data sources","identities":["bot"],"query":{}}

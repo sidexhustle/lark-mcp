@@ -1,0 +1,1 @@
+{"name":"search.v2.schema.patch","method":"PATCH","path":"/open-apis/search/v2/schemas/:schema_id","description":"Search-Search Connector-Data schema-Modify data schema","identities":["bot"],"path_params":{"type":"object","properties":{"schema_id":{"type":"string","description":"Unique identification of user-defined data schema"}},"required":["schema_id"]},"body":{}}

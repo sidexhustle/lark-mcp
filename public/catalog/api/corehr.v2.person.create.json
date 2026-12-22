@@ -1,0 +1,1 @@
+{"name":"corehr.v2.person.create","method":"POST","path":"/open-apis/corehr/v2/persons","description":"Create person information - Create personal information","identities":["bot"],"query":{},"body":{}}

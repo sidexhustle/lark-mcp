@@ -1,0 +1,1 @@
+{"name":"corehr.v2.employee.batchGet","method":"POST","path":"/open-apis/corehr/v2/employees/batch_get","description":"Batch access to employee information through employee ID - Batch access to employee information thro","identities":["bot"],"query":{},"body":{}}

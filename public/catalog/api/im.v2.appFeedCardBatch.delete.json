@@ -1,0 +1,1 @@
+{"name":"im.v2.appFeedCardBatch.delete","method":"DELETE","path":"/open-apis/im/v2/app_feed_card/batch","description":"Delete app feed card - This interface is used to delete application information flow cards","identities":["bot"],"query":{},"body":{}}

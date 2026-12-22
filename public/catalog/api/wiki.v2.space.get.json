@@ -1,0 +1,1 @@
+{"name":"wiki.v2.space.get","method":"GET","path":"/open-apis/wiki/v2/spaces/:space_id","description":"This interface is used to query the information of the Wiki space according to the Wiki space ID.Spa","identities":["bot","user"],"path_params":{},"query":{}}

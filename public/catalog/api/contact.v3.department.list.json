@@ -1,0 +1,1 @@
+{"name":"contact.v3.department.list","method":"GET","path":"/open-apis/contact/v3/departments","description":"Get Department Information List - This API is used to obtain the list of sub - departments of a depa","identities":["bot","user"],"query":{}}

@@ -1,0 +1,1 @@
+{"name":"application.v5.application.favourite","method":"GET","path":"/open-apis/application/v5/applications/favourite","description":"Workplace-My favorite-获取用户常用的应用","identities":["user"],"query":{}}

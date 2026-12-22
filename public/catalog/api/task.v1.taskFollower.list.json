@@ -1,0 +1,1 @@
+{"name":"task.v1.taskFollower.list","method":"GET","path":"/open-apis/task/v1/tasks/:task_id/followers","description":"Obtain a follower list","identities":["bot","user"],"path_params":{"type":"object","properties":{"task_id":{"type":"string","description":"Task ID"}},"required":["task_id"]},"query":{}}

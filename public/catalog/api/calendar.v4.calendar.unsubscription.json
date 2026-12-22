@@ -1,0 +1,1 @@
+{"name":"calendar.v4.calendar.unsubscription","method":"POST","path":"/open-apis/calendar/v4/calendars/unsubscription","description":"Call this interface to unsubscribe the current user identity from the [Calendar Change Event]","identities":["user"]}

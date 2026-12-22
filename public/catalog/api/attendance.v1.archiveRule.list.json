@@ -1,0 +1,1 @@
+{"name":"attendance.v1.archiveRule.list","method":"GET","path":"/open-apis/attendance/v1/archive_rule","description":"Query all archiving rules, corresponding to the background fake attendance management - attendance s","identities":["bot","user"],"query":{}}

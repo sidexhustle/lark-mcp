@@ -1,0 +1,1 @@
+{"name":"vc.v1.roomLevel.search","method":"GET","path":"/open-apis/vc/v1/room_levels/search","description":"This API is used to search meeting room level. Support custom room level ID to search","identities":["bot"],"query":{"type":"object","properties":{"custom_level_ids":{"type":"string","description":"Custom room level IDs"}},"required":["custom_level_ids"]}}

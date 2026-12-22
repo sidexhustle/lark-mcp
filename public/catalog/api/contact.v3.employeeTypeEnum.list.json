@@ -1,0 +1,1 @@
+{"name":"contact.v3.employeeTypeEnum.list","method":"GET","path":"/open-apis/contact/v3/employee_type_enums","description":"Call this interface to query all workforce type information under the current tenant, including enum","identities":["bot"],"query":{}}

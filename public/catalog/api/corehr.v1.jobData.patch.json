@@ -1,0 +1,1 @@
+{"name":"corehr.v1.jobData.patch","method":"PATCH","path":"/open-apis/corehr/v1/job_datas/:job_data_id","description":"Update job information - Update job data","identities":["bot"],"path_params":{"type":"object","properties":{"job_data_id":{"type":"string","description":"Job Information ID"}},"required":["job_data_id"]},"query":{},"body":{}}

@@ -40,7 +40,7 @@ export interface ToolResult {
   isError?: boolean;
 }
 
-/** Read-only access to bundled static files (e.g. `/catalog/index.json`). */
+/** Read-only access to bundled static files (e.g. `/catalog/apis.tsv`). */
 export interface AssetReader {
   fetch(path: string): Promise<Response>;
 }

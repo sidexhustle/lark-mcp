@@ -1,0 +1,1 @@
+{"name":"cardkit.v1.card.idConvert","method":"POST","path":"/open-apis/cardkit/v1/cards/id_convert","description":"Deprecated Version (Not Recommended)-Convert ID-ID Convert","identities":["bot"],"body":{"type":"object","properties":{"message_id":{"type":"string","description":"Message ID. Get via [Send Message]"}},"required":["message_id"]}}

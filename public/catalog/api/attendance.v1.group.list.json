@@ -1,0 +1,1 @@
+{"name":"attendance.v1.group.list","method":"GET","path":"/open-apis/attendance/v1/groups","description":"Turn the page to get a list of all attendance groups. Include attendance group name and attendance g","identities":["bot"],"query":{}}

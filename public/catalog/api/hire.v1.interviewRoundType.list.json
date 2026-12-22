@@ -1,0 +1,1 @@
+{"name":"hire.v1.interviewRoundType.list","method":"GET","path":"/open-apis/hire/v1/interview_round_types","description":"Get a list of interview rounds - Get a list of interview rounds","identities":["bot"],"query":{}}

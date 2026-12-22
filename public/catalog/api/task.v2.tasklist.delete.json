@@ -1,0 +1,1 @@
+{"name":"task.v2.tasklist.delete","method":"DELETE","path":"/open-apis/task/v2/tasklists/:tasklist_guid","description":"Delete Tasklist - Delete a tasklist.After a tasklist is deleted, no action can be performed on the t","identities":["bot","user"],"path_params":{}}

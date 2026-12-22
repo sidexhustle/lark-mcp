@@ -112,7 +112,7 @@ describe("Website authentication", () => {
     expect(root.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(root.headers.get("Cache-Control")).toBe("no-store");
 
-    const catalog = await callWorker("/catalog/index.json");
+    const catalog = await callWorker("/catalog/apis.tsv");
     expect(catalog.status).not.toBe(200);
   });
 

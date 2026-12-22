@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterView.delete","method":"DELETE","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views/:filter_view_id","description":"Delete Filter View - This API is used to delete the filter view corresponding to the specified ID","identities":["bot","user"],"path_params":{}}

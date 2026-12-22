@@ -1,0 +1,1 @@
+{"name":"bitable.v1.appTableView.list","method":"GET","path":"/open-apis/bitable/v1/apps/:app_token/tables/:table_id/views","description":"Get all views of the data table based on app_token and table_id","identities":["bot","user"],"path_params":{},"query":{}}

@@ -1,0 +1,1 @@
+{"name":"sheets.v3.spreadsheetSheetFilterViewCondition.query","method":"GET","path":"/open-apis/sheets/v3/spreadsheets/:spreadsheet_token/sheets/:sheet_id/filter_views/:filter_view_id/conditions/query","description":"::: noteFor filter condition explanations, see [User guide for using filter conditions in the filter","identities":["bot","user"],"path_params":{}}
