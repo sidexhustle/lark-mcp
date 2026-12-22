@@ -19,8 +19,8 @@ import { handleWeb } from "./web/routes";
 import { errorPage } from "./web/views";
 
 const STATIC: Record<string, string> = {
-  "/app.css": "public, max-age=300",
-  "/app.js": "public, max-age=300",
+  "/app.css": "no-cache",
+  "/app.js": "no-cache",
   "/favicon.svg": "public, max-age=86400",
   "/robots.txt": "public, max-age=86400",
 };
