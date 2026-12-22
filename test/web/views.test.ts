@@ -75,7 +75,7 @@ describe("web forms and pages", () => {
   it("renders consent variants", () => {
     const base = { clientName: "Test", clientId: "id", redirectUri: "https://client.example/cb", redirectHost: "client.example", requestToken: "req" };
     const readOnly = consentPage({ ...base, clientKind: "dcr", needsPassword: false, writeRequested: false });
-    expect(readOnly).toContain("Read-only access");
+    expect(readOnly).toContain("read-only access");
     expect(readOnly).not.toContain('name="password"');
     expect(readOnly).toContain('value="approve"');
     expect(readOnly).toContain('value="deny"');
@@ -85,6 +85,10 @@ describe("web forms and pages", () => {
     expect(write).toContain('name="allow_write"');
     expect(write).toContain('name="password"');
     expect(write).toContain('name="csrf"');
+    // Browsers only submit controls inside the <form>: the write opt-in must be part of it.
+    const formHtml = write.slice(write.indexOf("<form"), write.indexOf("</form>"));
+    for (const field of ['name="allow_write"', 'name="password"', 'name="csrf"', 'name="request"']) expect(formHtml).toContain(field);
+    expect(formHtml).toMatch(/value="deny"[^>]*formnovalidate/);
   });
 
   it("renders dashboard states and client setup", () => {

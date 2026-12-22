@@ -1,7 +1,8 @@
 import { runCron } from "./cron";
 import type { Env } from "./env";
 import { ConfigError } from "./lib/crypto";
-import { HttpError, html, json, text, withCors } from "./lib/http";
+import { clientIp, HttpError, html, json, text, withCors } from "./lib/http";
+import { ipBucket } from "./lib/throttle";
 import { handleMcpPost } from "./mcp/server";
 import { verifyAccessToken } from "./oauth/tokens";
 import {
@@ -40,7 +41,7 @@ function originAllowed(request: Request): boolean {
 }
 
 async function limited(env: Env, request: Request, bucket: string): Promise<boolean> {
-  const { success } = await env.RL_API.limit({ key: `${bucket}:${request.headers.get("CF-Connecting-IP") ?? ""}` });
+  const { success } = await env.RL_API.limit({ key: `${bucket}:${ipBucket(clientIp(request))}` });
   return !success;
 }
 

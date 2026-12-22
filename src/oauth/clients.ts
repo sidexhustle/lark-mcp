@@ -1,6 +1,7 @@
 import type { Env } from "../env";
 import { randomToken, safeEqual, sha256Hex } from "../lib/crypto";
 import { nowSec } from "../lib/encoding";
+import { countAttempts } from "../lib/throttle";
 
 export type AuthMethod = "none" | "client_secret_post" | "client_secret_basic";
 
@@ -101,10 +102,12 @@ function rowToClient(row: ClientRow): OAuthClient {
 
 // ------------------------------------------------------------------ dynamic client registration (RFC 7591)
 
-const MAX_DCR_PER_DAY = 50;
+/** Registrations allowed per source (IPv4 address or IPv6 /64) per day. */
+const MAX_DCR_PER_SOURCE_PER_DAY = 20;
+/** Never-authorized registrations kept; older ones are evicted instead of refusing new clients. */
 const MAX_UNUSED_DCR = 200;
 
-export async function registerClient(env: Env, body: unknown): Promise<Record<string, unknown>> {
+export async function registerClient(env: Env, body: unknown, source: string): Promise<Record<string, unknown>> {
   if (!body || typeof body !== "object" || Array.isArray(body)) throw new OAuthError("invalid_client_metadata", "Expected a JSON object");
   const m = body as Record<string, unknown>;
   const uris = m.redirect_uris;
@@ -127,15 +130,9 @@ export async function registerClient(env: Env, body: unknown): Promise<Record<st
   if (!responseTypes.every((r) => r === "code")) throw new OAuthError("invalid_client_metadata", "Only the code response type is supported");
 
   const now = nowSec();
-  const counts = await env.DB.prepare(
-    `SELECT
-       (SELECT COUNT(*) FROM oauth_clients WHERE kind = 'dcr' AND created_at > ?) AS recent,
-       (SELECT COUNT(*) FROM oauth_clients c WHERE c.kind = 'dcr' AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.client_id)) AS unused`,
-  )
-    .bind(now - 86_400)
-    .first<{ recent: number; unused: number }>();
-  if ((counts?.recent ?? 0) >= MAX_DCR_PER_DAY || (counts?.unused ?? 0) >= MAX_UNUSED_DCR) {
-    throw new OAuthError("temporarily_unavailable", "Too many client registrations; try again later", 429);
+  const [count] = await countAttempts(env, [[`dcr:${source}`, 86_400]]);
+  if (count! > MAX_DCR_PER_SOURCE_PER_DAY) {
+    throw new OAuthError("temporarily_unavailable", "Too many client registrations from this network; try again tomorrow", 429);
   }
 
   const clientId = randomToken("lmcp_c_", 16);
@@ -148,6 +145,15 @@ export async function registerClient(env: Env, body: unknown): Promise<Record<st
      VALUES (?, 'dcr', ?, ?, ?, ?, ?, ?, NULL, ?)`,
   )
     .bind(clientId, secret ? await sha256Hex(secret) : null, method, name, clientUri, JSON.stringify(uris), JSON.stringify(grants), now)
+    .run();
+  // Bound storage by evicting the oldest registrations that never obtained a grant.
+  await env.DB.prepare(
+    `DELETE FROM oauth_clients WHERE client_id IN (
+       SELECT c.client_id FROM oauth_clients c
+       WHERE c.kind = 'dcr' AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.client_id)
+       ORDER BY c.created_at DESC, c.client_id LIMIT -1 OFFSET ?)`,
+  )
+    .bind(MAX_UNUSED_DCR)
     .run();
   return {
     client_id: clientId,

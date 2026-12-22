@@ -1,6 +1,7 @@
 import type { Env } from "../env";
 import { getKeys, signState, verifyState } from "../lib/crypto";
-import { HttpError, html, json, readForm, readJson, redirect } from "../lib/http";
+import { clientIp, HttpError, html, json, readForm, readJson, redirect } from "../lib/http";
+import { ipBucket } from "../lib/throttle";
 import { READ_SCOPE, WRITE_SCOPE } from "../mcp/registry";
 import { checkPassword, createSession, csrfValid, getSession, isPasswordSet } from "../web/auth";
 import { consentPage, errorPage } from "../web/views";
@@ -68,7 +69,7 @@ function oauthErrorResponse(e: OAuthError): Response {
 export async function handleRegister(request: Request, env: Env): Promise<Response> {
   try {
     const body = await readJson(request, 16_384);
-    return json(await registerClient(env, body), 201, NO_STORE);
+    return json(await registerClient(env, body, ipBucket(clientIp(request))), 201, NO_STORE);
   } catch (e) {
     if (e instanceof OAuthError) return oauthErrorResponse(e);
     if (e instanceof HttpError) return oauthErrorResponse(new OAuthError("invalid_client_metadata", e.message, e.status));
@@ -182,21 +183,23 @@ export async function handleAuthorizePost(request: Request, env: Env, origin: st
   }
   if (!redirectUriMatches(client.redirect_uris, req.r)) return html(errorPage("Invalid redirect", "The redirect address is no longer registered."), 400);
 
+  // Denying needs no authentication: it only sends the registered client an access_denied error.
+  if (form.get("decision") !== "approve") {
+    return redirect(withParams(req.r, { error: "access_denied", error_description: "The owner denied the request", state: req.s, iss: origin }), 303);
+  }
+
   let setCookie: string | undefined;
   const session = await getSession(env, request);
   if (session) {
     if (!csrfValid(session, form.get("csrf"))) return renderConsent(env, request, client, req, token, "Your session changed. Please try again.", 400);
   } else {
-    const { success } = await env.RL_AUTH.limit({ key: `authz:${request.headers.get("CF-Connecting-IP") ?? ""}` });
+    const { success } = await env.RL_AUTH.limit({ key: `authz:${ipBucket(clientIp(request))}` });
     const result = success ? await checkPassword(env, request, form.get("password")) : "throttled";
     if (result === "throttled") return renderConsent(env, request, client, req, token, "Too many attempts. Wait a few minutes and try again.", 429);
     if (result === "bad") return renderConsent(env, request, client, req, token, "Incorrect password.", 200);
     setCookie = await createSession(env);
   }
   const extra = setCookie ? { "Set-Cookie": setCookie } : undefined;
-  if (form.get("decision") !== "approve") {
-    return redirect(withParams(req.r, { error: "access_denied", error_description: "The owner denied the request", state: req.s, iss: origin }), 303, extra);
-  }
   const requested = req.sc.split(" ");
   const scopes = [READ_SCOPE, ...(requested.includes(WRITE_SCOPE) && form.get("allow_write") === "1" ? [WRITE_SCOPE] : [])];
   const code = await issueCode(env, { clientId: client.client_id, redirectUri: req.r, codeChallenge: req.cc, scope: scopes.join(" "), resource: req.rs });

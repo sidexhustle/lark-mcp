@@ -33,6 +33,16 @@ describe("Website authentication", () => {
     expect(again.status).toBe(303);
   });
 
+  it("counts password attempts before checking them, so concurrent bursts cannot exceed the limit", async () => {
+    await setupPassword();
+    const attempts = await Promise.all(
+      Array.from({ length: 16 }, (_, i) => callWorker("/login", form({ password: `wrong-password-${i}xyz` }), `2001:db8:abcd:12::${i + 1}`)),
+    );
+    const checked = attempts.filter((r) => r.status === 401).length;
+    expect(checked).toBeLessThanOrEqual(10);
+    expect(attempts.filter((r) => r.status === 429).length).toBeGreaterThanOrEqual(6);
+  });
+
   it("wrong login passwords throttle and login next is open-redirect safe", async () => {
     await setupPassword();
     let status = 0;

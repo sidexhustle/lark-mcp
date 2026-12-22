@@ -346,15 +346,15 @@ async function advanceAuthorization(env: Env, keys: Keys, flow: FlowRow, deviceC
     encrypt(keys, r.accessToken, AAD.access),
     r.refreshToken ? encrypt(keys, r.refreshToken, AAD.refresh) : Promise.resolve(null),
   ]);
-  const switchedAccount = !!conn.open_id && conn.open_id !== info.open_id;
+  // Always start a new generation: late writes from refreshes that began before this
+  // authorization (generation-guarded) are dropped instead of overwriting the new tokens.
   const res = await env.DB.prepare(
-    `UPDATE lark_connection SET status = 'connected', generation = generation + ?, open_id = ?, user_name = ?, email = ?, avatar_url = ?, tenant_key = ?,
+    `UPDATE lark_connection SET status = 'connected', generation = generation + 1, open_id = ?, user_name = ?, email = ?, avatar_url = ?, tenant_key = ?,
        access_token_enc = ?, access_expires_at = ?, refresh_token_enc = ?, refresh_expires_at = ?, scope = ?, authorized_at = ?,
        last_refresh_at = ?, last_error = NULL, lease_id = NULL, lease_until = NULL, tat_enc = NULL, tat_expires_at = NULL, updated_at = ?
      WHERE id = 1 AND generation = ?`,
   )
     .bind(
-      switchedAccount ? 1 : 0,
       info.open_id,
       info.name ?? info.en_name ?? null,
       info.email ?? info.enterprise_email ?? null,

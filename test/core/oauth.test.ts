@@ -66,12 +66,73 @@ describe("OAuth server security", () => {
     expect(r.status).toBe(400);
   });
 
-  it("confidential registration returns a secret and registration caps are enforced", async () => {
+  it("confidential registration returns a secret", async () => {
     const r = await register("client_secret_post", "https://example.com/callback");
     expect(r.client_secret).toMatch(/^lmcp_cs_/);
-    await env.DB.prepare("DELETE FROM oauth_grants").run();
-    await env.DB.prepare("UPDATE oauth_clients SET created_at = 0").run();
-    await env.DB.prepare("UPDATE oauth_clients SET created_at = 2147483647").run();
+    expect(r.token_endpoint_auth_method).toBe("client_secret_post");
+  });
+
+  it("limits registrations per source network and evicts old unused clients instead of refusing", async () => {
+    const reg = (ip: string) =>
+      callWorker("/oauth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ redirect_uris: ["http://127.0.0.1/cb"], token_endpoint_auth_method: "none" }),
+      }, ip);
+    for (let i = 0; i < 20; i++) expect((await reg(`2001:db8:1:2::${i + 1}`)).status).toBe(201);
+    // Same /64 → same quota bucket.
+    expect((await reg("2001:db8:1:2:ffff::9")).status).toBe(429);
+    // Another network is unaffected.
+    expect((await reg("198.51.100.7")).status).toBe(201);
+
+    const stmts = [];
+    for (let i = 0; i < 230; i++) {
+      stmts.push(env.DB.prepare("INSERT INTO oauth_clients (client_id, kind, auth_method, redirect_uris, grant_types, created_at) VALUES (?, 'dcr', 'none', '[]', '[]', ?)").bind(`old_${i}`, 1000 + i));
+    }
+    await env.DB.batch(stmts);
+    const fresh = await (await reg("198.51.100.8")).json() as { client_id: string };
+    const { n } = (await env.DB.prepare("SELECT COUNT(*) AS n FROM oauth_clients").first<{ n: number }>())!;
+    expect(n).toBeLessThanOrEqual(200);
+    expect(await env.DB.prepare("SELECT 1 FROM oauth_clients WHERE client_id = ?").bind(fresh.client_id).first()).not.toBeNull();
+    expect(await env.DB.prepare("SELECT 1 FROM oauth_clients WHERE client_id = 'old_0'").first()).toBeNull();
+  });
+
+  it("deny needs no password and still returns state and iss", async () => {
+    await setupPassword();
+    const c = await register("none", "http://127.0.0.1:7000/cb");
+    const page = await callWorker(`/oauth/authorize?client_id=${c.client_id}&redirect_uri=http://127.0.0.1:7000/cb&response_type=code&code_challenge_method=S256&code_challenge=${"b".repeat(43)}&state=s9`);
+    const request = hidden(await page.text(), "request");
+    const r = await callWorker("/oauth/authorize", form({ request, decision: "deny" }));
+    expect(r.status).toBe(303);
+    const loc = new URL(r.headers.get("Location")!);
+    expect(loc.searchParams.get("error")).toBe("access_denied");
+    expect(loc.searchParams.get("state")).toBe("s9");
+    expect(loc.searchParams.get("iss")).toBe(testOrigin);
+  });
+
+  it("a browser submission of the consent form (checkbox left checked) grants write access", async () => {
+    const password = "correct-horse-123";
+    await setupPassword(password);
+    const c = await register("none", "http://127.0.0.1:7001/cb");
+    const verifier = "v".repeat(50);
+    const page = await callWorker(`/oauth/authorize?client_id=${c.client_id}&redirect_uri=http://127.0.0.1:7001/cb&response_type=code&code_challenge_method=S256&code_challenge=${await pkceChallenge(verifier)}&scope=lark.read%20lark.write`);
+    const html = await page.text();
+    // Collect exactly what a browser would submit: controls inside the <form> element.
+    const formHtml = html.slice(html.indexOf("<form"), html.indexOf("</form>"));
+    const fields: Record<string, string> = {};
+    for (const m of formHtml.matchAll(/<input([^>]*)>/g)) {
+      const attrs = m[1]!;
+      const name = /name="([^"]+)"/.exec(attrs)?.[1];
+      if (!name || (/type="checkbox"/.test(attrs) && !/\bchecked\b/.test(attrs))) continue;
+      fields[name] = (/value="([^"]*)"/.exec(attrs)?.[1] ?? "").replace(/&#x2F;/g, "/").replace(/&amp;/g, "&");
+    }
+    fields.password = password;
+    fields.decision = "approve";
+    const approved = await callWorker("/oauth/authorize", form(fields));
+    expect(approved.status).toBe(303);
+    const code = new URL(approved.headers.get("Location")!).searchParams.get("code")!;
+    const token = await callWorker("/oauth/token", form({ grant_type: "authorization_code", code, code_verifier: verifier, client_id: c.client_id, redirect_uri: "http://127.0.0.1:7001/cb" }));
+    expect(((await token.json()) as { scope: string }).scope).toBe("lark.read lark.write");
   });
 
   it("authorize rejects unknown client and unregistered redirect without redirecting", async () => {

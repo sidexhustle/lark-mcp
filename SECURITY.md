@@ -45,7 +45,9 @@ The server assumes Cloudflare is a trusted hosting provider and a committed D1 d
 
 ### Password and abuse limits
 
-The password hash uses PBKDF2-SHA256 with 20,000 iterations and a random 16-byte salt. An HMAC pepper derived from `MASTER_KEY` is applied before PBKDF2 derivation. Online guessing is limited per IP and globally, with fixed-window counters in D1 and a Cloudflare rate-limit binding.
+The password hash is PBKDF2-SHA256 (5,000 iterations, random 16-byte salt) over an HMAC of the password keyed with a 256-bit pepper derived from `MASTER_KEY`. Because the pepper exists only in the Worker secret, a copy of the D1 database alone does not allow offline guessing at any iteration count; the iteration count is a second layer kept small to fit the Workers Free 10 ms CPU budget (hashes using other parameters are upgraded on the next successful sign-in). Online guessing is limited per client network (IPv4 address or IPv6 /64: 10 failures per 15 minutes) and globally (50 per hour). Each attempt is counted atomically in D1 before the password is checked, so concurrent bursts cannot exceed the limits; a Cloudflare rate-limit binding adds a per-location limit in front of D1.
+
+Dynamic client registration is unauthenticated by design (RFC 7591). It is limited to 20 registrations per client network per day, and only 200 never-authorized registrations are kept: older unused ones are evicted rather than refusing new clients, so nobody can lock legitimate clients out.
 
 ### Lark credentials
 

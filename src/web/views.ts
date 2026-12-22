@@ -254,11 +254,8 @@ export function consentPage(m: {
     ? `<input type="hidden" name="csrf" value="${esc(m.csrf)}">`
     : "";
   const write = m.writeRequested
-    ? `<label class="check"><input type="checkbox" name="allow_write" value="1" checked> Allow changes (send messages, create and edit content)</label>`
-    : `<p><strong>Read-only access</strong></p>`;
-  const accessText = m.writeRequested
-    ? "Read Lark data; allow changes (send messages, create and edit content)"
-    : "Read Lark data";
+    ? `<label class="check"><input type="checkbox" name="allow_write" value="1" checked> Also allow changes (send messages, create and edit content)</label>`
+    : `<p class="muted">The application asked for read-only access.</p>`;
   const body = `<main class="shell narrow">
   <h1>Authorize ${esc(m.clientName)}</h1>
   ${error}
@@ -267,16 +264,16 @@ export function consentPage(m: {
     <p><span class="label">Client ID</span><code>${esc(m.clientId)}</code></p>
     ${host}
     <p><span class="label">Redirect host</span><strong>${esc(m.redirectHost)}</strong></p>
-    <p>It will grant access to the owner's Lark account through this server. <span class="muted">Redirect: ${esc(m.redirectUri)}</span></p>
-    <p><strong>${esc(accessText)}</strong></p>
-    ${write}
+    <p>Approving lets this application use the owner's Lark account through this server. <span class="muted">Redirect: ${esc(m.redirectUri)}</span></p>
+    <p><strong>Access: read Lark data</strong></p>
     <form method="post" action="/oauth/authorize">
       <input type="hidden" name="request" value="${esc(m.requestToken)}">
       ${csrf}
+      ${write}
       ${password}
       <div class="actions">
         <button type="submit" name="decision" value="approve" class="primary">Approve</button>
-        <button type="submit" name="decision" value="deny" class="secondary">Deny</button>
+        <button type="submit" name="decision" value="deny" class="secondary" formnovalidate>Deny</button>
       </div>
     </form>
   </section>

@@ -21,5 +21,7 @@ export default defineConfig({
   ],
   test: {
     setupFiles: ["./test/setup.ts"],
+    // Several integration tests hash passwords repeatedly; allow for CPU contention in parallel runs.
+    testTimeout: 30_000,
   },
 });

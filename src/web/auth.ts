@@ -2,6 +2,7 @@ import type { Env } from "../env";
 import { getKeys, hashPassword, passwordNeedsRehash, randomToken, safeEqual, sha256Hex, verifyPassword } from "../lib/crypto";
 import { nowSec } from "../lib/encoding";
 import { clientIp, getCookie } from "../lib/http";
+import { countAttempts, ipBucket } from "../lib/throttle";
 
 export const SESSION_COOKIE = "__Host-lmcp_session";
 const SESSION_TTL = 30 * 86_400;
@@ -70,35 +71,30 @@ export async function setInitialPassword(env: Env, password: string): Promise<bo
 
 export type PasswordCheck = "ok" | "bad" | "throttled";
 
-async function failureCount(env: Env, key: string): Promise<number> {
-  const row = await env.DB.prepare("SELECT count, reset_at FROM throttle WHERE key = ?").bind(key).first<{ count: number; reset_at: number }>();
-  return row && row.reset_at > nowSec() ? row.count : 0;
-}
-
-async function recordFailure(env: Env, key: string, window: number): Promise<D1PreparedStatement> {
-  const now = nowSec();
-  return env.DB.prepare(
-    `INSERT INTO throttle (key, count, reset_at) VALUES (?, 1, ?)
-     ON CONFLICT (key) DO UPDATE SET count = CASE WHEN reset_at < ? THEN 1 ELSE count + 1 END,
-                                     reset_at = CASE WHEN reset_at < ? THEN ? ELSE reset_at END`,
-  ).bind(key, now + window, now, now, now + window);
-}
-
-/** Verifies the owner password with per-IP and global failure throttling. */
+/**
+ * Verifies the owner password. The attempt is counted (per IP bucket and globally) before the
+ * password is checked, so concurrent bursts cannot exceed the limits.
+ */
 export async function checkPassword(env: Env, request: Request, password: string | null): Promise<PasswordCheck> {
-  const ipKey = `pw:ip:${clientIp(request)}`;
-  const [ipFails, allFails] = await Promise.all([failureCount(env, ipKey), failureCount(env, "pw:all")]);
-  if (ipFails >= IP_FAILURES.limit || allFails >= GLOBAL_FAILURES.limit) return "throttled";
+  const ipKey = `pw:ip:${ipBucket(clientIp(request))}`;
+  const [ipCount, allCount] = await countAttempts(env, [
+    [ipKey, IP_FAILURES.window],
+    ["pw:all", GLOBAL_FAILURES.window],
+  ]);
+  if (ipCount! > IP_FAILURES.limit || allCount! > GLOBAL_FAILURES.limit) return "throttled";
   const row = await env.DB.prepare("SELECT value FROM settings WHERE key = ?").bind(PASSWORD_KEY).first<{ value: string }>();
   if (row && password && password.length <= MAX_PASSWORD && (await verifyPassword(await getKeys(env), password, row.value))) {
-    if (ipFails) await env.DB.prepare("DELETE FROM throttle WHERE key = ?").bind(ipKey).run();
+    // Successful attempts do not count towards the limits.
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM throttle WHERE key = ?").bind(ipKey),
+      env.DB.prepare("UPDATE throttle SET count = count - 1 WHERE key = 'pw:all' AND count > 0"),
+    ]);
     if (passwordNeedsRehash(row.value)) {
       const hash = await hashPassword(await getKeys(env), password);
       await env.DB.prepare("UPDATE settings SET value = ?, updated_at = ? WHERE key = ? AND value = ?").bind(hash, nowSec(), PASSWORD_KEY, row.value).run();
     }
     return "ok";
   }
-  await env.DB.batch([await recordFailure(env, ipKey, IP_FAILURES.window), await recordFailure(env, "pw:all", GLOBAL_FAILURES.window)]);
   return "bad";
 }
 

@@ -1,5 +1,6 @@
 import type { Env } from "../env";
-import { HttpError, html, json, readForm, readJson, redirect, sameOrigin } from "../lib/http";
+import { clientIp, HttpError, html, json, readForm, readJson, redirect, sameOrigin } from "../lib/http";
+import { ipBucket } from "../lib/throttle";
 import { cancelConnect, connectionView, disconnect, flowView, loadConnection, loadFlow, pollConnect, startConnect } from "../lark/connection";
 import { isValidScope } from "../lark/scopes";
 import { listAuthorizedClients, revokeClient } from "../oauth/tokens";
@@ -37,7 +38,7 @@ function parseAddScopes(raw: string | null): string[] {
 }
 
 async function ipAllowed(env: Env, request: Request, bucket: string): Promise<boolean> {
-  const { success } = await env.RL_AUTH.limit({ key: `${bucket}:${request.headers.get("CF-Connecting-IP") ?? ""}` });
+  const { success } = await env.RL_AUTH.limit({ key: `${bucket}:${ipBucket(clientIp(request))}` });
   return success;
 }
 
