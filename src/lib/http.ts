@@ -10,7 +10,9 @@ export class HttpError extends Error {
 
 const BASE_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  // "same-origin" keeps URLs private from other sites while letting browsers send a real Origin
+  // header on our own form posts ("no-referrer" makes them send "Origin: null").
+  "Referrer-Policy": "same-origin",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Cache-Control": "no-store",
 };
@@ -137,7 +139,9 @@ export function getCookie(request: Request, name: string): string | undefined {
 /** True when a state-changing browser request comes from our own origin (or a non-browser client without Origin). */
 export function sameOrigin(request: Request, origin: string): boolean {
   const o = request.headers.get("Origin");
-  if (o) return o === origin;
   const site = request.headers.get("Sec-Fetch-Site");
-  return !site || site === "same-origin" || site === "none";
+  if (o && o !== "null") return o === origin;
+  // Privacy settings can make browsers send "Origin: null"; Fetch Metadata still tells us the source.
+  if (site) return site === "same-origin" || (site === "none" && !o);
+  return !o;
 }

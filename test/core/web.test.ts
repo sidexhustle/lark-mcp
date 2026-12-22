@@ -33,6 +33,22 @@ describe("Website authentication", () => {
     expect(again.status).toBe(303);
   });
 
+  it("accepts browser form posts that send Origin: null with same-origin fetch metadata", async () => {
+    await setupPassword();
+    const post = (headers: Record<string, string>) => {
+      const init = form({ password: "correct-horse-123" });
+      const h = new Headers(init.headers);
+      h.delete("Origin");
+      for (const [k, v] of Object.entries(headers)) h.set(k, v);
+      return callWorker("/login", { ...init, headers: h }, "203.0.113.50");
+    };
+    expect((await post({ Origin: "null", "Sec-Fetch-Site": "same-origin" })).status).toBe(303);
+    expect((await post({ "Sec-Fetch-Site": "same-origin" })).status).toBe(303);
+    expect((await post({ Origin: "null", "Sec-Fetch-Site": "cross-site" })).status).toBe(403);
+    expect((await post({ Origin: "null" })).status).toBe(403);
+    expect((await post({ Origin: "https://evil.example", "Sec-Fetch-Site": "cross-site" })).status).toBe(403);
+  });
+
   it("counts password attempts before checking them, so concurrent bursts cannot exceed the limit", async () => {
     await setupPassword();
     const attempts = await Promise.all(
