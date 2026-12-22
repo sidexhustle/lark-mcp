@@ -1,0 +1,1 @@
+{"security_and_compliance.v1.openapiLog.listData":{"method":"POST","path":"/open-apis/security_and_compliance/v1/openapi_logs/list_data","description":"Obtain OpenAPI audit log - This api is used to obtain OpenAPI audit log","identities":["bot"],"body":{}}}

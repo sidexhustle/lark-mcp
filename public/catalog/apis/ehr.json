@@ -1,0 +1,1 @@
+{"ehr.v1.employee.list":{"method":"GET","path":"/open-apis/ehr/v1/employees","description":"Employee directory information batch retrieval - You can batch retrieve employee directory fields wi","identities":["bot"],"query":{}}}

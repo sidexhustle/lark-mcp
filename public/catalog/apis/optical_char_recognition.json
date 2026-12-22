@@ -1,0 +1,1 @@
+{"optical_char_recognition.v1.image.basicRecognize":{"method":"POST","path":"/open-apis/optical_char_recognition/v1/image/basic_recognize","description":"Basic picture recognition interface, recognize the text in the picture, and return the text list by ","identities":["bot"],"body":{}}}

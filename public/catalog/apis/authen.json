@@ -1,0 +1,1 @@
+{"authen.v1.userInfo.get":{"method":"GET","path":"/open-apis/authen/v1/user_info","description":"Get User Information - Get related user info via `user_access_token`","identities":["user"]}}
